@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘 아침 뭐 먹지?</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#f5c542">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 바쁜 아침 식탁 메모처럼 짧고 다정하게
+   IDEA: 냉장고에 붙여 둔 아침 접시 카드 + 이번 주 아침표
+   PICTURE: 오늘 세트가 채운 네 칸 아침 접시
+   COLOUR and TYPE: 노른자 노랑 바탕 띠, 흰 접시, 짙은 갈색 글자 · 제목 Jua
+   LAYOUT: 휴대폰 한 줄, 오늘 → 다른 세트 → 이번 주 → 장보기 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16130e);--ink:light-dark(#2a2118,#f3ece0);--sub:light-dark(#6f6457,#b3a898);--line:light-dark(#ece4d6,#342c22);--yolk:light-dark(#ffcc3a,#4a3810);--yolkink:light-dark(#3d2a00,#ffd977);--card:light-dark(#ffffff,#211c15);--soft:light-dark(#fff6da,#2a2214);--go:light-dark(#2a2118,#ffd977);--ongo:light-dark(#ffffff,#2a2118);--ok:light-dark(#2f7a3b,#8fd49a);--warn:light-dark(#b0461f,#ffab84);
+--c:light-dark(#f2d9a6,#6b5428);--p:light-dark(#ffd75e,#8a6a12);--f:light-dark(#f5a38c,#7d3a28);--d:light-dark(#cfe3f5,#2f4a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+.top{background:var(--yolk);color:var(--yolkink);padding:22px 16px 18px}
+.w{max-width:620px;margin:0 auto}
+h1,h2,.nm{font-family:Jua,inherit;font-weight:400}
+h1{font-size:34px;line-height:1.05;margin:0}
+.date{margin:6px 0 0;font-size:15px}
+.band{padding:18px 16px}
+h2{font-size:24px;margin:8px 0 10px}
+.today{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:-6px}
+.today svg{width:150px;height:150px}
+.nm{font-size:26px;line-height:1.1;margin:0 0 4px}
+.time{font-size:14px;color:var(--sub);margin:0}
+.time b{color:var(--warn);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+th{font-weight:600;color:var(--sub);font-size:13px;text-align:right;padding:4px 0 4px 8px}
+th:first-child{text-align:left}
+td{border-top:1px solid var(--line);padding:7px 0 7px 8px;text-align:right;white-space:nowrap}
+td:first-child{text-align:left;white-space:normal;padding-left:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.nut{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nut span{font-size:13px;border-radius:8px;padding:3px 8px;border:1px solid var(--line);color:var(--sub)}
+.nut span.on{border-color:var(--ok);color:var(--ok);font-weight:600}
+.nut span.na{border-color:var(--warn);color:var(--warn);font-weight:600}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.m{font-size:13px;color:var(--sub)}
+.m b{display:block;font-size:18px;color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.tipbox{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
+.prep{background:var(--soft);border:1.5px dashed var(--warn);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.prep b{color:var(--warn)}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.seg{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;color:var(--sub)}
+.seg span{margin-right:4px}
+.seg button{min-width:64px}
+.seg button[aria-pressed=true]{background:var(--go);color:var(--ongo);border-color:var(--go);font-weight:600}
+.h2row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.h2row h2{margin:8px 0 10px}
+#upd{font-size:14px;padding:0 12px;border-color:var(--go);color:var(--ink);font-weight:600}
+.sday{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:18px;margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.sday:first-child{margin-top:4px}
+.sday small{font-size:13px;color:var(--sub);font-weight:400}
+.sday span{margin-left:auto;font-size:13px;color:var(--warn);font-weight:600}
+.use{color:var(--warn);font-weight:600}
+button.go{background:var(--go);color:var(--ongo);border-color:var(--go);font-weight:600}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.sc{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:left;min-height:0;display:block}
+.sc[aria-pressed=true]{border-color:var(--go);border-width:2.5px}
+.sc .nm{font-size:20px}
+.sc ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--sub)}
+@media(min-width:600px){.sc{flex-basis:44%}}
+.week{width:100%}
+.wr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.wr.now{background:var(--soft);border-radius:10px;padding-inline:8px}
+.wr .d{font-family:Jua,inherit;font-size:22px}
+.wr select{width:100%;font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 8px}
+.wr small{display:block;color:var(--warn);font-size:13px;margin-top:2px}
+.it{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;background:var(--card)}
+.it .ck{flex:none;width:44px;height:44px;padding:0;font-size:20px;font-weight:700}
+.it.done{opacity:.6}.it.done .ck{background:var(--ok);border-color:var(--ok);color:var(--ongo)}.it.done .pn{text-decoration:line-through}
+.it .tx{flex:1;font-size:14.5px;line-height:1.5}
+.pn{font-weight:600;font-size:16px}
+.need{color:var(--warn);font-weight:600;white-space:nowrap}
+.it a{color:var(--ink);font-size:14px;white-space:nowrap}
+.lk{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.small{font-size:13.5px;color:var(--sub);line-height:1.6}
+footer{padding:10px 16px 40px}
+@media(max-width:480px){.today{grid-template-columns:1fr;justify-items:start}.today svg{width:130px;height:130px;justify-self:center}h1{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){.sc{transition:border-color .2s}}
+.wk{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;min-height:76px}
+.day.now{border:2.5px solid var(--go);background:var(--soft)}
+.day .dn{font-family:Jua,inherit;font-size:26px;line-height:1;text-align:center}
+.day .dn small{display:block;font-family:inherit;font-size:12px;color:var(--warn);margin-top:4px;font-weight:600}
+.day .nm{font-size:20px;margin:0}
+.day .li{display:block;font-size:13.5px;color:var(--sub);margin-top:2px}
+.day .tg{display:inline-block;font-size:12.5px;color:var(--warn);font-weight:600;margin-top:2px}
+.day .pr{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+.wtot{background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:14px}
+.wt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.wt span{font-size:13px;color:var(--sub)}
+.wt b{display:block;font-size:22px;color:var(--ink,inherit);font-family:Jua,inherit;font-weight:400;margin-top:2px}
+.wt small{display:block;font-size:12.5px}
+.cost{font-size:14px;margin-top:12px;line-height:1.6}
+.day svg{width:44px;height:44px}
+.dtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dtop h2{margin:0}
+[hidden]{display:none!important}
+.pgh{font-weight:600;font-size:15px;margin:14px 0 6px}
+.pgh:first-child{margin-top:4px}
+.pgrid{display:grid;margin-bottom:4px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pk{text-align:left;padding:10px 12px;border-radius:14px;min-height:64px;display:block;position:relative;padding-right:36px}
+.pk .nm{font-size:17px;display:block;line-height:1.2}
+.pk small{display:block;font-size:12.5px;color:var(--sub);margin-top:3px}
+.pk::after{content:"";position:absolute;right:10px;top:10px;width:20px;height:20px;border:2px solid var(--sub);border-radius:6px}
+.pk[aria-pressed=true]{border-color:var(--ok);background:var(--soft)}
+.pk[aria-pressed=true]::after{content:"✓";background:var(--ok);border-color:var(--ok);color:var(--ongo);font-size:14px;font-weight:700;text-align:center;line-height:20px}
+@media(min-width:600px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.alt{display:block;margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--soft);font-size:13.5px}
+.alt a{white-space:nowrap}
+.rk{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--ok);border:1px solid var(--ok);border-radius:6px;padding:0 5px;white-space:nowrap}
+</style></head><body>
+<header class="top"><div class="w"><h1>오늘 아침 뭐 먹지?</h1><p class="date" id="date">가볍게, 단백질은 든든하게</p><p class="date" id="cloud" hidden style="font-size:13px;margin-top:2px"></p></div></header>
+<main id="home">
+<section class="band" style="padding-top:22px"><div class="w">
+  <h2 style="margin-top:0">이번 주 메뉴 고르기</h2>
+  <p class="small" style="margin:0 0 8px">먹고 싶은 세트를 눌러 고른 뒤 ‘고른 메뉴로 일주일 짜기’를 누르세요. 어느 세트든 영양은 맞춰 두었어요.</p>
+  <div id="pick"></div>
+  <div class="btns"><button id="all" type="button">모두 고르기</button><button id="none" type="button">모두 빼기</button></div>
+  <div class="btns"><button class="go" id="compose" type="button">고른 메뉴로 일주일 짜기</button><button id="shuffle" type="button">순서 다시 섞기</button></div>
+  <p class="small" id="pmsg" role="status" style="margin:6px 0 0"></p>
+</div></section>
+<section class="band"><div class="w">
+  <h2 style="margin-top:0">이번 주 아침</h2>
+  <div id="prep"></div>
+  <div class="wtot" id="wtot"></div>
+  <div class="wk" id="week" style="margin-top:10px"></div>
+  <div class="btns"><button id="reset" type="button" hidden>처음 추천 아침표로 되돌리기</button></div>
+</div></section>
+<section class="band"><div class="w">
+  <div class="h2row"><h2>이번 주 쿠팡 장보기</h2><button id="upd" type="button">↻ 가격 갱신 요청</button></div>
+  <p class="small" id="updmsg" role="status" style="margin:0 0 8px" hidden></p>
+  <p class="small" style="margin:-4px 0 8px"><b>가격 확인 2026년 12월 4일</b> · 쿠팡 검색 결과에서 로켓배송 상품 중 단위가격이 가장 싼 것을 골랐고, ‘상품 바로 열기’를 누르면 그 상품이 열려요. 일반배송이 훨씬 싸면 아래에 함께 적었어요.</p>
+  <div class="seg" role="group" aria-label="아침 먹는 어른 수"><span>아침 먹는 어른</span><button type="button" data-ad="1">1명</button><button type="button" data-ad="2">2명</button></div>
+  <p class="small" id="shopnote" style="margin:0 0 10px"></p>
+  <div id="shop"></div>
+  <div class="btns"><button class="go" id="copy" type="button">살 것 목록 복사</button><span class="small" id="copied" role="status" style="align-self:center"></span></div>
+</div></section>
+</main>
+<main id="detail" hidden>
+<section class="band" style="padding-top:18px"><div class="w">
+  <div class="dtop"><button id="close" type="button">← 이번 주로</button><h2 id="dtitle"></h2></div>
+  <div class="today" id="today"></div>
+  <div id="dprep"></div>
+</div></section>
+<section class="band"><div class="w">
+  <h2 id="rtitle">다른 세트로 바꾸기</h2>
+  <p class="small" style="margin:0 0 8px">누르면 이 요일 세트가 바뀌고 장보기 목록도 따라 바뀌어요.</p>
+  <div class="rail" id="rail"></div>
+  <div class="btns"><button id="prev" type="button">← 이전</button><button id="next" type="button">다음 →</button></div>
+</div></section>
+</main>
+<footer><div class="w small">
+  <p><b>아침 단백질 목표</b>: 어른 15g · 의준 12g · 유주 9g(하루 필요량의 약 4분의 1). 세트마다 이 목표를 넘기고 과일을 한 가지 이상 넣었어요. 냉동 주먹밥·과일의 단백질은 계산에서 뺐고, 통밀빵·오트밀·우유는 일반 수치로 어림했어요.</p>
+  <p><b>가격</b>: 2026년 12월 4일 값이에요. 쿠팡 검색 결과에서 로켓배송 중 단위가격이 가장 싼 것을 골랐어요(묶음은 상하기 전에 먹을 수 있는 양으로). 쿠팡 가격은 자주 바뀌니 장바구니에서 확인하세요.</p>
+  <p><b>재료값</b>: 위 쿠팡 가격을 실제로 먹는 양만큼 나눈 값이에요(남는 묶음은 다음 주로). 통밀빵 1봉 18장, 바나나 1.5kg 9개, 귤 2kg 25개, 사과 2.5kg 14개, 생달걀 1개 250원으로 어림했어요. 간장·기름은 뺐어요.</p>
+</div></footer>
+<script>
+{
+const P={
+egg:{s:'구운란',n:'곰곰 맥반석 구운란 30구',u:'개',pk:30,pr:'8,980원 (1구 299원)',rk:1,cp:'1354181605/2382768229/70378249265',why:'껍질만 까면 끝 · 1개 단백질 약 6g',pro:6,g:'p'},
+raw:{s:'생달걀',n:'생달걀',u:'개',pk:30,pr:'',why:'집에 있는 달걀',pro:6,g:'p',home:1},
+greek:{s:'그릭요거트',n:'매일바이오 그릭요거트 무가당 플레인 400g×6',u:'g',pk:2400,pr:'18,480원 (10g 77원)',rk:1,cp:'7216495213/19224585335/93030784162',why:'100g에 단백질 7.1g · 당 1.7g · 한 통씩 따서 먹기 좋은 400g · 유통기한 확인',pro:.071,g:'p'},
+soy:{s:'두유',n:'서울우유 고칼슘 무가당 블랙9곡 두유 190mL×32',u:'팩',pk:32,pr:'14,800원 (100mL 243원)',rk:1,cp:'7158530191/20259922938/86469812958',why:'1팩 칼슘 250mg · 당류 0g · 단백질 3g(단백질은 계란·요거트로 채움)',pro:3,g:'d'},
+milk:{s:'우유',n:'곰곰 신선한 1A 우유 900mL×2',u:'mL',pk:1800,pr:'3,690원 (100mL 205원)',rk:1,cp:'1232968322/2189623987/70187605147',why:'200mL에 단백질 약 6g',pro:.03,g:'d'},
+oats:{s:'오트밀',n:'오트라이프 퀵오트밀 2kg',u:'g',pk:2000,pr:'7,980원 (100g 399원)',rk:1,cp:'7360068641/23958382353/90979885467',why:'우유에 불려 두면 아침엔 꺼내기만',pro:.13,g:'c'},
+bread:{s:'통밀빵',n:'삼립 토종효모로 만든 통밀식빵 755g×2',u:'장',pk:0,pr:'7,300원 (10g 48원)',rk:1,cp:'5872656862/19225413404/86342061843',why:'얼려 두고 한 장씩 · 단백질은 일반 통밀빵 기준으로 어림',pro:3.5,g:'c'},
+pb:{s:'땅콩버터',n:'제이넛터 무가당 100% 땅콩버터 크런치 500g',u:'큰술',pk:33,pr:'7,500원 (100g 1,500원)',rk:1,cp:'8334532701/24065035328/91084843171',why:'땅콩만 · 1큰술 단백질 약 4g',pro:4,g:'p'},
+juk:{s:'소고기죽',n:'햇반 듬뿍 소고기죽 420g×10',u:'봉',pk:10,pr:'23,800원 (1봉 2,380원)',rk:1,cp:'9145554031/29305261749/96220639349',why:'옛 비비고 소고기죽이 이 이름으로 바뀜 · 단백질 약 10g·나트륨 약 830mg(옛 제품 기준, 상품 페이지에서 확인)',pro:10,g:'c'},
+rb:{s:'냉동 주먹밥',n:'햇반 불고기 주먹밥 100g×5',u:'개',pk:5,pr:'7,830원 (1개 1,566원)',rk:1,cp:'1221210729/2212096782/70209885765',why:'데우기만 하면 되는 밥',alt:{n:'한우물 구운주먹밥 5종 20봉',pr:'23,700원 (1개 1,185원) · 24% 쌈 · 후기 9,750개',cp:'7306202917/28813226001/92278088717'},pro:0,g:'c'},
+cheese:{s:'스트링치즈',n:'빙그레 프로틴 스트링 치즈 20g×10',u:'개',pk:10,pr:'8,980원 (1개 898원)',rk:1,cp:'6579492319/14800344953/82040123472',why:'1개 단백질 6g',pro:6,g:'p'},
+blue:{s:'블루베리',n:'애드웰스 냉동 블루베리 1kg',u:'g',pk:1000,pr:'7,850원 (100g 785원)',rk:1,cp:'9580807454/28598751440/95542445310',why:'얼린 채 한 줌(약 40g)',pro:0,g:'f'},
+banana:{s:'바나나',n:'돌 스위티오 바나나 1.5kg 내외',u:'개',pk:0,pr:'4,970원',rk:1,cp:'218520566/676622340/4743644012',why:'',pro:0,g:'f'},
+tang:{s:'귤',n:'귤탐 당도선별 감귤 2kg (로열과)',u:'개',pk:0,pr:'11,990원 (100g 600원)',rk:1,cp:'9225706227/16349390568/82703198400',why:'',alt:{n:'당도선별 제주 감귤 로얄과 3kg',pr:'9,900원 (100g 330원) · 45% 쌈 · 후기 244개',cp:'9834548403/29457523297/96366593202'},pro:0,g:'f'},
+nur:{s:'누룽지',n:'몽고식품 가마솥에 누룽지 1kg×2',u:'g',pk:2000,pr:'7,940원 (100g 397원)',rk:1,cp:'7586173223/20688482721/87760151576',why:'뜨거운 물 붓고 전자레인지 3분 · 단백질은 쌀 기준 어림',pro:.07,g:'c'},
+gim:{s:'김',n:'곰곰 광천 도시락김 5g×32',u:'봉',pk:32,pr:'10,780원 (1봉 337원)',rk:1,cp:'266254917/834542714/5124578637',why:'',pro:0,g:'c'},
+kim:{s:'냉동 김밥',n:'올곧 바바김밥 야채김밥 230g×6',u:'줄',pk:6,pr:'11,970원 (1줄 1,995원)',rk:1,cp:'6661512526/21474551956/88528821581',why:'봉지 설명대로 데워 한 줄을 나눠 먹어요',pro:0,g:'c'},
+gog:{s:'군고구마',n:'고구마공장 아이스 군고구마 1kg',u:'g',pk:1000,pr:'13,600원 (100g 1,360원)',rk:1,cp:'7308154285/15642977577/82859038309',why:'얼린 채 전자레인지 1~2분',alt:{n:'간편조리 아이스 군고구마 1kg×3',pr:'13,500원 (100g 450원) · 67% 쌈 · 후기 307개',cp:'8605157759/24954377924/91960170895'},pro:.014,g:'c'},
+bagel:{s:'통밀 베이글',n:'곰곰 통밀 베이글 6개입(냉동) 720g',u:'개',pk:6,pr:'10,400원 (1개 1,733원)',rk:1,cp:'6976049759/17027657378/84202995349',why:'1개 단백질 약 12g · 당이 12g이라 유주는 반 개',alt:{n:'통밀 100% 저당 수제 플레인 베이글 24개',pr:'22,310원 (10g 77원) · 47% 쌈 · 후기 2,683개 · 냉동 보관',cp:'9186336273/27099590395/94067756088'},pro:12,g:'c'},
+cc:{s:'크림치즈',n:'ENTREPINARES 크림치즈 라이트 200g',u:'g',pk:200,pr:'3,890원 (10g 195원)',rk:1,cp:'7858548959/21438865495/88493526333',why:'얇게 바르기',pro:.06,g:'p'},
+rice:{s:'즉석밥',n:'오뚜기 흰밥 210g×24',u:'개',pk:24,pr:'22,790원 (1개 950원)',rk:1,cp:'9052582961/22540128014/3050972695',why:'1개 단백질 약 5g(어림)',pro:5,g:'c'},
+gran:{s:'그래놀라',n:'켈로그 프로틴 그래놀라 제로슈거 350g×2',u:'g',pk:700,pr:'9,900원 (100g 1,414원)',rk:1,cp:'8730800274/25376314215/92370381940',why:'설탕 0 · 단백질은 일반 그래놀라 기준으로 어림',pro:.1,g:'c'},
+apple:{s:'사과',n:'곰곰 맛있는 보조개 햇사과 2.5kg (11~17입)',u:'개',pk:0,pr:'8,980원 (100g 359원)',rk:1,cp:'7708566232/2795492984/70785141324',why:'',pro:0,g:'f'}
+};
+const S=[
+{id:'yog',c:'bowl',n:'그릭요거트 볼',t:'3분',tip:'요거트 위에 오트밀을 그대로 뿌리고(퀵오트밀은 날로 먹어도 돼요) 블루베리를 얼린 채, 바나나를 썰어 얹어요.',it:[['greek',150,120,80],['oats',20,20,15],['blue',40,30,20],['banana',.5,.5,.5],['egg',1,1,1]]},
+{id:'egg',c:'quick',n:'구운란 + 두유 + 통밀빵',t:'2분',tip:'가장 빠른 날. 구운란 까고 두유 한 팩 꽂고 통밀빵 한 장(굽지 않아도 돼요), 귤 하나.',it:[['egg',2,1,1],['soy',1,1,1],['bread',1,1,1],['tang',1,1,1]]},
+{id:'pbt',c:'bread',n:'땅콩버터 통밀토스트',t:'5분',tip:'통밀빵을 굽고 땅콩버터를 얇게, 바나나를 얹어요. 어른과 유주는 구운란 하나 곁들이고, 유주는 두유 반 팩.',it:[['bread',2,2,1],['pb',1,1,.5],['banana',.5,.5,.5],['soy',1,1,.5],['egg',1,0,1]]},
+{id:'oat',c:'bowl',n:'오버나이트 오트밀',t:'아침 0분',prep:'전날 밤 5분: 통에 오트밀·우유·그릭요거트를 섞어 냉장고에. 아침엔 블루베리만 올려요.',tip:'차갑게 먹기 싫으면 전자레인지 1분.',it:[['oats',40,35,25],['milk',150,150,100],['greek',50,50,40],['blue',40,30,20],['egg',1,0,0]]},
+{id:'rb',c:'rice',n:'주먹밥 + 구운란 + 우유',t:'3분',tip:'냉동 주먹밥은 봉지에 적힌 대로 데워요. 밥이 당기는 날.',it:[['rb',1,1,1],['egg',2,1,1],['milk',200,200,150],['tang',1,1,1]]},
+{id:'juk',c:'rice',n:'소고기죽',t:'3분',once:1,tip:'봉지에 적힌 대로 데워요. 나트륨이 있어 주 1번만, 이날 저녁은 싱겁게.',it:[['juk',1,.5,.5],['egg',1,2,1],['tang',1,1,1]]},
+{id:'chs',c:'bread',n:'치즈 토스트 + 우유',t:'3분',tip:'통밀빵에 스트링치즈를 찢어 올려 30초 데워요.',it:[['bread',1,1,1],['cheese',1,1,1],['milk',200,200,150],['tang',1,1,1]]},
+{id:'frt',c:'wknd',n:'주말 프렌치토스트',t:'10분',wkend:1,tip:'달걀·우유에 통밀빵을 적셔 약불에 굽고 그릭요거트·블루베리를 곁들여요.',it:[['bread',2,2,1],['raw',1,1,.5],['milk',50,50,30],['greek',50,50,40],['blue',40,30,20]]}
+,{id:'smo',c:'bowl',n:'블루베리 바나나 스무디 + 구운란',t:'3분',tip:'믹서에 그릭요거트·두유·오트밀·바나나·얼린 블루베리를 넣고 30초 갈아요. 오트밀이 들어가 든든해요. 유주는 구운란 없이 스무디만.',it:[['greek',100,80,80],['oats',20,20,15],['soy',1,1,.5],['banana',.5,.5,.5],['blue',40,30,20],['egg',1,1,0]]}
+,{id:'hot',c:'bowl',n:'따뜻한 오트밀 + 구운란',t:'3분',tip:'오트밀에 우유를 부어 전자레인지 2분, 바나나를 썰어 올려요. 추운 날 좋아요.',it:[['oats',40,35,25],['milk',200,200,150],['banana',.5,.5,.5],['egg',1,1,1]]}
+,{id:'scr',c:'bread',n:'스크램블 에그 토스트',t:'7분',tip:'달걀을 풀어 약불에 저어 익히고 구운 통밀빵에 올려요. 우유 한 잔과 귤.',it:[['raw',2,1,1],['bread',1,1,1],['milk',200,200,150],['tang',1,1,1]]},
+{id:'nur',c:'rice',n:'누룽지 + 구운란 + 김',t:'5분',tip:'누룽지에 뜨거운 물을 붓고 전자레인지 3분. 김과 구운란, 두유 한 팩.',it:[['nur',40,30,25],['egg',2,2,1],['gim',1,1,1],['soy',1,1,1],['tang',1,1,1]]},
+{id:'kim',c:'rice',n:'냉동 김밥 + 우유',t:'3분',tip:'냉동 김밥을 봉지 설명대로 데워 한 줄을 나눠 먹어요. 구운란과 우유 한 잔.',it:[['kim',.5,.5,.3],['egg',2,1,1],['milk',200,200,150],['tang',1,1,1]]},
+{id:'egr',c:'rice',n:'계란 간장밥 + 김',t:'5분',tip:'즉석밥을 데워 달걀 프라이를 올리고 간장 몇 방울. 김에 싸 먹고 두유 한 팩.',it:[['rice',1,.7,.5],['raw',2,2,1],['gim',1,1,1],['soy',1,1,1],['tang',1,1,1]]},
+{id:'gog',c:'quick',n:'군고구마 + 우유 + 구운란',t:'2분',tip:'얼린 군고구마를 전자레인지 1~2분. 우유 한 잔과 구운란, 귤.',it:[['gog',150,120,100],['milk',200,200,150],['egg',2,1,1],['tang',1,1,1]]},
+{id:'bgl',c:'bread',n:'베이글 + 크림치즈',t:'3분',tip:'베이글을 반 갈라 굽고 크림치즈를 얇게. 우유 한 잔과 사과.',it:[['bagel',1,1,.5],['cc',20,15,10],['milk',200,200,150],['apple',.5,.5,.5]]},
+{id:'gra',c:'bowl',n:'그래놀라 + 우유',t:'1분',tip:'그래놀라에 우유를 붓고 바나나를 썰어 올려요. 구운란 하나.',it:[['gran',40,35,25],['milk',200,200,150],['banana',.5,.5,.5],['egg',1,1,1]]},
+{id:'apl',c:'bread',n:'사과 땅콩버터 접시',t:'3분',tip:'사과를 얇게 썰어 땅콩버터에 찍어 먹어요. 통밀빵 한 장, 스트링치즈, 우유.',it:[['apple',.5,.5,.5],['pb',1,1,.5],['bread',1,1,1],['cheese',1,1,1],['milk',200,150,150]]},
+{id:'pan',c:'wknd',n:'바나나 오트밀 팬케이크',t:'12분',wkend:1,tip:'바나나를 으깨 달걀·오트밀·우유와 섞어 작게 구워요. 그릭요거트와 블루베리를 곁들여요.',it:[['oats',40,35,25],['banana',1,.5,.5],['raw',1,1,1],['milk',50,50,30],['greek',50,50,40],['blue',30,30,20]]}
+];
+const DAYS=['일','월','화','수','목','금','토'];
+const DEF={1:'yog',2:'egg',3:'pbt',4:'oat',5:'rb',6:'frt',0:'juk'};
+const GOAL=[15,12,9],WHO=['어른','의준','유주'],GN={c:'주식',p:'단백질',f:'과일',d:'마실 것'};
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(SYK.includes(k))syncDirty()}};
+var SY=null;const SYK=['bf-plan','bf-have','bf-pick','bf-ad'];
+let plan=Object.assign({},DEF,st.get('bf-plan',{}));
+const now=new Date(),dow=now.getDay();
+const mon=new Date(now);mon.setDate(now.getDate()-((dow+6)%7));
+const wk=mon.getFullYear()+'-'+(mon.getMonth()+1)+'-'+mon.getDate();
+const dateOf=d=>{const x=new Date(mon);x.setDate(mon.getDate()+((d+6)%7));return (x.getMonth()+1)+'/'+x.getDate()};
+let have=st.get('bf-have',{});if(have.wk!==wk)have={wk,on:{}};
+let cur=null;
+let AD=st.get('bf-ad',2)===1?1:2;
+let pick=st.get('bf-pick',null);if(!Array.isArray(pick))pick=[...new Set(Object.values(DEF))];
+const CAT=[['quick','1~2분 초간단'],['bread','빵'],['rice','밥·죽'],['bowl','요거트·오트밀·시리얼'],['wknd','주말 여유']];
+function renderPick(){document.getElementById('pick').innerHTML=CAT.map(([c,l])=>`<p class="pgh">${l}</p><div class="pgrid">${S.filter(s=>s.c===c).map(s=>`<button class="pk" type="button" data-id="${s.id}" aria-pressed="${pick.includes(s.id)}"><span class="nm">${esc(s.n)}</span><small>${esc(s.t)}${s.prep?' · 전날 밤 준비':''}${s.wkend?' · 주말용':''}${s.once?' · 주 1번':''}</small></button>`).join('')}</div>`).join('')}
+function savePlan(){const o={};for(const k in plan)if(plan[k]!==DEF[k])o[k]=plan[k];st.set('bf-plan',o)}
+function compose(mix){const msg=document.getElementById('pmsg');const C=S.filter(s=>pick.includes(s.id));
+ if(!C.length){msg.textContent='먼저 세트를 하나 이상 골라 주세요.';return}
+ let wkd=C.filter(s=>s.wkend),one=C.filter(s=>s.once);let pool=C.filter(s=>!s.wkend&&!s.once);if(!pool.length)pool=C.slice();
+ const sh=x=>{for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}};if(mix||pool.length>5){sh(pool);sh(wkd)}
+ const out={};if(wkd[0])out[6]=wkd[0].id;if(one[0])out[0]=one[0].id;else if(wkd[1])out[0]=wkd[1].id;
+ let i=0;for(const d of ORDER){if(out[d])continue;let s=pool[i%pool.length];if(pool.length>1&&s.id===out[(d+6)%7]){i++;s=pool[i%pool.length]}out[d]=s.id;i++}
+ plan=out;savePlan();lastDay=null;show(null);msg.textContent=`고른 ${C.length}가지로 일주일을 짰어요. 요일을 눌러 하나씩 바꿀 수도 있어요.`;document.getElementById('week').scrollIntoView({behavior:'smooth',block:'start'})}
+const byId=id=>S.find(s=>s.id===id)||S[0];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,u)=>{if(!v)return '—';const f=v===.5?'½':v===1.5?'1½':(Math.round(v*10)/10);return f+u};
+const prot=s=>[1,2,3].map(i=>s.it.reduce((a,r)=>a+P[r[0]].pro*r[i],0));
+function plate(s,lab){const has=new Set(s.it.map(r=>P[r[0]].g));const q=[['c',-90],['p',0],['f',90],['d',180]];
+ const arc=(a)=>{const r=62,c=75,t=a*Math.PI/180,u=(a+90)*Math.PI/180;return `M${c},${c} L${c+r*Math.cos(t)},${c+r*Math.sin(t)} A${r},${r} 0 0 1 ${c+r*Math.cos(u)},${c+r*Math.sin(u)} Z`};
+ const lp=(a)=>{const t=(a+45)*Math.PI/180;return [75+36*Math.cos(t),75+36*Math.sin(t)]};
+ return `<svg viewBox="0 0 150 150" ${lab?`role="img" aria-label="아침 접시: ${[...has].map(g=>GN[g]).join(', ')} 칸이 채워짐"`:'aria-hidden="true"'}><circle cx="75" cy="75" r="73" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>${q.map(([g,a])=>`<path d="${arc(a)}" fill="${has.has(g)?`var(--${g})`:'var(--line)'}" stroke="var(--card)" stroke-width="3"/>`).join('')}${lab?q.map(([g,a])=>{const[x,y]=lp(a);return `<text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="var(--ink)" font-family="Jua,sans-serif">${GN[g]}</text>`}).join(''):''}</svg>`}
+const ORDER=[1,2,3,4,5,6,0];
+const NU={nur:'g',kim:'g',rice:'g',gog:'g fi',bagel:'g fi',gran:'g fi',apple:'fr fi',soy:'ca',bread:'g fi',oats:'g fi',rb:'g',juk:'g na',milk:'ca',greek:'ca',cheese:'ca',blue:'fr fi',banana:'fr fi',tang:'fr fi'};
+const NL=[['p','단백질'],['g','곡물(탄수화물)'],['ca','칼슘'],['fi','식이섬유'],['fr','과일']];
+function nutr(s){const has=new Set(['p']);s.it.forEach(r=>(NU[r[0]]||'').split(' ').forEach(x=>x&&has.add(x)));
+ return `<div class="nut" aria-label="영양 구성">${NL.map(([k,l])=>`<span class="${has.has(k)?'on':''}">${has.has(k)?'✓':'·'} ${l}</span>`).join('')}${has.has('na')?'<span class="na">! 나트륨 높음 · 주 1번</span>':''}</div>`}
+const UCX={bread:7300/36,banana:4970/9,tang:11990/25,apple:8980/14,raw:250};
+const uc=k=>{if(k in UCX)return UCX[k];const p=P[k];const n=parseInt((p.pr||'').replace(/,/g,''));return p.pk&&n?n/p.pk:0};
+const cost=s=>[1,2,3].map(i=>s.it.reduce((a,r)=>a+uc(r[0])*r[i],0));
+const won=x=>(Math.round(x/10)*10).toLocaleString()+'원';
+const fam=c=>({3:c[0]+c[1]+c[2],4:c[0]*2+c[1]+c[2]});
+function renderWeek(){document.getElementById('reset').hidden=!Object.keys(DEF).some(k=>plan[k]!==DEF[k]);document.getElementById('date').textContent=`${now.getMonth()+1}월 ${now.getDate()}일 ${DAYS[dow]}요일 · 요일을 누르면 자세히 나와요`;
+ document.getElementById('week').innerHTML=ORDER.map(d=>{const s=byId(plan[d]),nx=byId(plan[(d+1)%7]);return `<button class="day${d===dow?' now':''}" type="button" data-d="${d}" aria-label="${DAYS[d]}요일 ${esc(s.n)} 자세히 보기"><span class="dn">${DAYS[d]}<small>${d===dow?'오늘':dateOf(d)}</small></span><span><span class="nm" style="display:block">${esc(s.n)}</span><span class="li">${s.it.map(r=>esc(P[r[0]].s)).join(' · ')}</span><span class="tg">${esc(s.t)}${nx.prep?` · 이날 밤 5분 준비`:''}</span><span class="pr">${(f=>`3인 ${won(f[3])} · 4인 ${won(f[4])}`)(fam(cost(s)))}</span></span>${plate(s,false)}</button>`}).join('');
+ {const t={3:0,4:0};ORDER.forEach(d=>{const f=fam(cost(byId(plan[d])));t[3]+=f[3];t[4]+=f[4]});
+  document.getElementById('wtot').innerHTML=`<b>이번 주 아침 재료값</b><div class="wt"><span>어른 1 + 의준 + 유주<b>${won(t[3])}</b><small>하루 ${won(t[3]/7)}</small></span><span>어른 2 + 의준 + 유주<b>${won(t[4])}</b><small>하루 ${won(t[4]/7)}</small></span></div>`}
+ const tm=byId(plan[(dow+1)%7]);document.getElementById('prep').innerHTML=tm.prep?`<div class="prep" style="margin-top:0"><b>오늘 밤 할 일</b> · 내일은 ${esc(tm.n)}. ${esc(tm.prep)}</div>`:''}
+function renderDetail(){if(cur===null)return;const s=byId(plan[cur]),pr=prot(s);
+ document.getElementById('dtitle').textContent=`${DAYS[cur]}요일${cur===dow?' (오늘)':''} 아침`;
+ document.getElementById('rtitle').textContent=`${DAYS[cur]}요일을 다른 세트로`;
+ document.getElementById('today').innerHTML=plate(s,true)+`<div style="width:100%"><p class="nm">${esc(s.n)}</p><p class="time">준비 <b>${esc(s.t)}</b>${s.prep?' · 전날 밤 준비':''}</p>
+ <table><thead><tr><th>먹을 것</th>${WHO.map(w=>`<th>${w}</th>`).join('')}</tr></thead><tbody>${s.it.map(r=>{const p=P[r[0]];return `<tr><td><span class="dot" style="background:var(--${p.g})"></span>${esc(p.s)}</td>${[1,2,3].map(i=>`<td>${fmt(r[i],p.u)}</td>`).join('')}</tr>`}).join('')}</tbody></table>
+ <div class="meters">${pr.map((v,i)=>`<div class="m">${WHO[i]} 단백질<b>${Math.round(v)}g</b><div class="bar"><i style="width:${Math.min(100,Math.round(v/GOAL[i]*100))}%"></i></div></div>`).join('')}</div>
+ ${(c=>{const f=fam(c);return `<div class="cost"><b>재료값</b> 어른 ${won(c[0])} · 의준 ${won(c[1])} · 유주 ${won(c[2])}<br>어른 1 + 의준 + 유주 <b>${won(f[3])}</b> · 어른 2 + 의준 + 유주 <b>${won(f[4])}</b></div>`})(cost(s))}
+ ${nutr(s)}
+ <div class="tipbox">${esc(s.tip)}</div></div>`;
+ document.getElementById('dprep').innerHTML=s.prep?`<div class="prep"><b>전날 밤 준비</b> · ${esc(s.prep)}</div>`:'';
+ document.querySelectorAll('.sc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===s.id))}
+function renderRail(){document.getElementById('rail').innerHTML=S.map(s=>`<button class="sc" type="button" data-id="${s.id}" aria-pressed="false"><span class="nm">${esc(s.n)}</span><span class="time" style="display:block">${esc(s.t)}${s.prep?' · 전날 밤 5분':''} · 어른 단백질 ${Math.round(prot(s)[0])}g · 3인 ${won(fam(cost(s))[3])}</span><ul>${s.it.map(r=>`<li>${esc(P[r[0]].s)}</li>`).join('')}</ul></button>`).join('')}
+function need(){const t={};for(const d of ORDER){for(const r of byId(plan[d]).it){t[r[0]]=(t[r[0]]||0)+r[1]*AD+r[2]+r[3]}}return t}
+function shopList(){const t=need();return Object.keys(P).filter(k=>t[k]&&!P[k].home).map(k=>{const p=P[k],v=Math.ceil(t[k]*10)/10;let buy='';
+ if(p.pk){const w=p.pk/v;buy=w>=1.5?`한 번 사면 약 ${Math.floor(w)}주`:`쿠팡 상품 ${Math.ceil(v/p.pk)}개 사기`}return {k,p,v,buy}})}
+function renderAd(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ad===AD));
+ document.getElementById('shopnote').textContent=`위 아침표 일주일 치(어른 ${AD}명, 의준, 유주)를 더해, 처음 먹는 요일 아래에 모았어요(주황 글자는 그 재료를 쓰는 요일).${AD===1?' 어른 한 명이 더 먹는 날이 있으면 조금 넉넉히 사세요.':''} 집에 있거나 산 것은 ✓를 누르세요. 주마다 새로 시작해요.`}
+/* 안드로이드는 intent 주소로 쿠팡 앱(com.coupang.mobile)을 바로 열고, 앱이 없으면 웹 주소로 넘어감(12-04 주인님: Claude 앱 안 브라우저에서 쿠팡이 '사용권한 없음') */
+const AND=/Android/i.test(navigator.userAgent);
+const app=u=>u; /* 12-04 폰 확인: intent 주소는 Claude 앱에서 안 열리고, 보통 https 주소가 쿠팡 앱을 연다 → https 그대로 */
+function renderShop(){renderAd();const L=shopList(),use={};ORDER.forEach(d=>byId(plan[d]).it.forEach(r=>{(use[r[0]]=use[r[0]]||[]).includes(d)||use[r[0]].push(d)}));
+ const card=({k,p,v,buy})=>{const on=!!have.on[k];const cpu=c=>{const[a,b,d]=c.split('/');return `https://www.coupang.com/vp/products/${a}?itemId=${b}&vendorItemId=${d}`};const q=p.cp?cpu(p.cp):'https://www.coupang.com/np/search?q='+encodeURIComponent(p.n.replace(/\(.*\)/,''));
+ return `<div class="it${on?' done':''}"><button class="ck" type="button" data-k="${k}" aria-pressed="${on}" aria-label="${esc(p.n)} 샀음">${on?'✓':''}</button><div class="tx"><span class="pn">${esc(p.n)}</span>${p.rk?'<span class="rk">로켓배송 · 가성비 1위</span>':''}<br><span class="need">일주일 ${fmt(v,p.u)}</span> · <span class="use">${use[k].map(d=>DAYS[d]).join('·')}</span>${buy?` · ${buy}`:''}${p.pr?` · ${esc(p.pr)}`:''}${p.why?`<br>${esc(p.why)}`:''}${p.alt?`<span class="alt">더 싼 일반배송: ${esc(p.alt.n)} · ${esc(p.alt.pr)} · <a href="${app(cpu(p.alt.cp))}" target="_blank" rel="noopener">${AND?'쿠팡 앱으로 열기':'열기'}</a></span>`:''}</div><span class="lk"><a href="${app(q)}" target="_blank" rel="noopener">${p.cp?'상품 바로 열기':'쿠팡에서 찾기'}</a></span></div>`};
+ document.getElementById('shop').innerHTML=ORDER.map(d=>{const g=L.filter(x=>use[x.k][0]===d);if(!g.length)return '';const left=g.filter(x=>!have.on[x.k]).length;
+  return `<h3 class="sday">${DAYS[d]}요일 <small>${d===dow?'오늘':dateOf(d)} · ${esc(byId(plan[d]).n)}</small><span>${left?`새로 ${g.length}가지${left<g.length?` · 남은 ${left}`:''}`:'✓ 다 샀어요'}</span></h3>`+g.map(card).join('')}).join('')}
+const home=document.getElementById('home'),det=document.getElementById('detail'),rail=document.getElementById('rail');
+let lastDay=null;
+function show(d){cur=d;if(d===null){det.hidden=true;home.hidden=false;renderWeek();renderShop();const b=lastDay!==null&&document.querySelector(`.day[data-d="${lastDay}"]`);if(b){b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}else window.scrollTo(0,0);return}
+ lastDay=d;home.hidden=true;det.hidden=false;renderDetail();window.scrollTo(0,0);document.getElementById('close').focus({preventScroll:true});const b=rail.querySelector(`[data-id="${plan[d]}"]`);if(b)rail.scrollTo({left:b.offsetLeft-rail.offsetLeft})}
+function setDay(id){plan[cur]=id;savePlan();renderDetail();const b=rail.querySelector(`[data-id="${id}"]`);if(b)rail.scrollTo({left:b.offsetLeft-rail.offsetLeft,behavior:'smooth'})}
+renderRail();renderPick();show(null);
+document.getElementById('pick').addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const id=b.dataset.id;pick=pick.includes(id)?pick.filter(x=>x!==id):[...pick,id];st.set('bf-pick',pick);document.getElementById('pmsg').textContent=`${pick.length}가지 골랐어요.`;renderPick()});
+document.getElementById('compose').onclick=()=>compose(false);
+document.getElementById('all').onclick=()=>{pick=S.map(s=>s.id);st.set('bf-pick',pick);renderPick();document.getElementById('pmsg').textContent=`${pick.length}가지 모두 골랐어요.`};
+document.getElementById('none').onclick=()=>{pick=[];st.set('bf-pick',pick);renderPick();document.getElementById('pmsg').textContent='모두 뺐어요. 먹고 싶은 세트를 골라 주세요.'};
+document.getElementById('shuffle').onclick=()=>compose(true);
+document.getElementById('week').addEventListener('click',e=>{const b=e.target.closest('.day');if(b)show(+b.dataset.d)});
+document.getElementById('close').onclick=()=>show(null);
+rail.addEventListener('click',e=>{const b=e.target.closest('.sc');if(b)setDay(b.dataset.id)});
+const idx=()=>S.findIndex(s=>s.id===plan[cur]);
+document.getElementById('prev').onclick=()=>setDay(S[(idx()-1+S.length)%S.length].id);
+document.getElementById('next').onclick=()=>setDay(S[(idx()+1)%S.length].id);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!==null)show(null)});
+document.getElementById('reset').onclick=()=>{plan=Object.assign({},DEF);st.set('bf-plan',{});lastDay=null;show(null)};
+document.getElementById('shop').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const k=b.dataset.k;if(have.on[k])delete have.on[k];else have.on[k]=1;st.set('bf-have',have);renderShop()});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;AD=+b.dataset.ad;st.set('bf-ad',AD);renderShop()});
+document.getElementById('copy').onclick=()=>{const txt=`[이번 주 아침 장보기 · 어른 ${AD}명·의준·유주]\n`+shopList().filter(x=>!have.on[x.k]).map(x=>`- ${x.p.n} (일주일 ${fmt(x.v,x.p.u)}${x.buy?', '+x.buy:''})`).join('\n');const out=document.getElementById('copied');
+ Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{out.textContent='복사했어요'},()=>{out.textContent='복사가 막혔어요. 목록을 길게 눌러 복사하세요.'})};
+/* 같이 저장(외부 앱, 12-04): 고른 세트·요일 식단·장보기 체크·어른 수를 Apps Script '우리 집 아침'(스크립트 속성 STATE)에 둔다.
+   나중에 고친 것(t가 큰 것)이 이긴다. 열 때·화면으로 돌아올 때 서버 값을 받고, 고치면 0.7초 뒤 올린다. 서버가 안 되면 이 기기에만 저장. */
+const API='https://script.google.com/macros/s/AKfycbxSKVAInuawraON0W6AwrI9G9ofkSRICDawtRvgHXj5V34qQNLw3e37BED2jeAMG0f7aw/exec';
+async function call(fn,a){for(let i=0;i<3;i++){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,a})});const j=await r.json();if(j.err)throw new Error(j.err);return j.r}catch(e){if(i===2)throw e;await new Promise(r=>setTimeout(r,800*(i+1)))}}}
+function syncDirty(){if(!SY||!SY.ready)return;SY.t=Date.now();try{localStorage.setItem('bf-sync-t',String(SY.t))}catch(e){}clearTimeout(SY.timer);SY.timer=setTimeout(syncPush,700)}
+function stateNow(){const o={};for(const k in plan)if(plan[k]!==DEF[k])o[k]=plan[k];
+ return {plan:JSON.stringify(o),pick:JSON.stringify(pick),have:JSON.stringify(have),ad:AD,
+  week:ORDER.map(d=>DAYS[d]+' '+((S.find(x=>x.id===plan[d])||{}).n||'')).join(', '),t:SY.t,dev:SY.dev}}
+async function syncPush(){
+ if(!SY)return;if(SY.busy){SY.again=true;return}SY.busy=true;
+ try{const r=await call('save',[stateNow()]);if(r&&r.saved===false&&r.state&&r.state.dev!==SY.dev)syncApply(r.state);cloudNote(true)}catch(e){cloudNote(false)}
+ SY.busy=false;if(SY.again){SY.again=false;syncPush()}
+}
+function syncApply(d){
+ try{
+  const ids=new Set(S.map(x=>x.id));
+  const o=JSON.parse(d.plan||'{}'),pk=JSON.parse(d.pick||'null'),hv=JSON.parse(d.have||'{}');
+  plan=Object.assign({},DEF);if(o&&typeof o==='object')for(const k in o)if(k in DEF&&ids.has(o[k]))plan[k]=o[k];
+  if(Array.isArray(pk))pick=pk.filter(x=>ids.has(x));
+  if(d.ad===1||d.ad===2)AD=d.ad;
+  have=hv&&hv.wk===wk&&hv.on&&typeof hv.on==='object'?{wk,on:hv.on}:{wk,on:{}};
+  try{const oo={};for(const k in plan)if(plan[k]!==DEF[k])oo[k]=plan[k];
+   localStorage.setItem('bf-plan',JSON.stringify(oo));localStorage.setItem('bf-pick',JSON.stringify(pick));localStorage.setItem('bf-have',JSON.stringify(have));localStorage.setItem('bf-ad',JSON.stringify(AD))}catch(e){}
+  SY.t=Number(d.t)||0;try{localStorage.setItem('bf-sync-t',String(SY.t))}catch(e){}
+  renderPick();if(cur===null)show(null);else renderDetail();
+ }catch(e){}
+}
+function cloudNote(ok){const c=document.getElementById('cloud');c.textContent=ok?'☁️ 폰·컴퓨터 같이 저장':'⚠️ 지금은 이 기기에만 저장돼요';c.hidden=false}
+async function syncPull(){
+ if(!SY||SY.busy)return;
+ try{const d=await call('load',[]);
+  if(!SY.ready){SY.ready=true;if(!d||SY.t>(Number(d.t)||0)){if(!SY.t)SY.t=Date.now();syncPush()}else{syncApply(d);cloudNote(true)}return}
+  if(d&&(Number(d.t)||0)>SY.t&&d.dev!==SY.dev)syncApply(d);cloudNote(true)
+ }catch(e){if(!SY.ready)SY.ready=true;cloudNote(false)}
+}
+(()=>{
+ let dev='';try{dev=localStorage.getItem('bf-dev')||'';if(!dev){dev=Math.random().toString(36).slice(2);localStorage.setItem('bf-dev',dev)}}catch(e){}
+ let t0=0;try{t0=Number(localStorage.getItem('bf-sync-t')||0)}catch(e){}
+ SY={t:t0,dev,ready:false};syncPull();
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncPull()});
+})();
+/* 가격 갱신 요청(외부 앱): 누르면 Claude 새 대화에 요청 글을 채워 연다 → 주인님이 보내기만 누름. 받은 Claude는 원본 폴더 가격갱신.md 순서대로. */
+const UPD_T='아침 장보기 쿠팡 가격 갱신해줘. (오늘 아침 뭐 먹지? 외부 앱의 가격 갱신 요청 버튼) 크롬으로 쿠팡에서 제품마다 로켓배송 단위가격 1위와 아주 싼 일반배송을 다시 비교해 가격·링크·재료값·가격 확인 날짜를 고치고 GitHub apps/breakfast에 다시 올려 줘. 순서는 메모리 breakfast-page와 원본 폴더의 가격갱신.md에 있어.';
+document.getElementById('upd').onclick=()=>{const m=document.getElementById('updmsg');m.hidden=false;
+ m.textContent='Claude 새 대화에 요청 글을 채워 열었어요. 보내기만 누르세요. 집 PC에 Claude가 켜져 있어야 쿠팡을 다시 볼 수 있어요.';
+ window.open('https://claude.ai/new?q='+encodeURIComponent(UPD_T),'_blank','noopener')};
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body></html>
