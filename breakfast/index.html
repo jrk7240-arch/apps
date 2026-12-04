@@ -298,10 +298,16 @@ function renderAd(){document.querySelectorAll('.seg button').forEach(b=>b.setAtt
 /* 안드로이드는 intent 주소로 쿠팡 앱(com.coupang.mobile)을 바로 열고, 앱이 없으면 웹 주소로 넘어감(12-04 주인님: Claude 앱 안 브라우저에서 쿠팡이 '사용권한 없음') */
 const AND=/Android/i.test(navigator.userAgent);
 const app=u=>u; /* href는 https 그대로(컴퓨터·아이폰용). 안드로이드는 아래 클릭 처리에서 intent로 바꿔 엶 */
-/* 쿠팡 열기(12-04 3차): 2차의 쿠팡 앱 지정 intent는 주인님 폰에서 안 열림(다른 개발자 시험 기록도 같음).
-   안드로이드 설치 앱에서는 같은 창에서 https로 이동 → 폰의 쿠팡 '지원되는 링크 열기'가 켜져 있으면 쿠팡 앱으로 넘어감.
-   안 넘어가면 이 창에 쿠팡 웹이 뜸(뒤로 가기로 돌아옴). 컴퓨터·아이폰은 새 창 그대로. */
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.cpa');if(!a||!AND)return;e.preventDefault();location.href=a.href});
+/* 쿠팡 열기(12-04 4차): 주인님 폰의 쿠팡 '지원되는 웹 주소'는 link.coupang.com·applink.coupang.com 두 개뿐 → www 주소로는 앱이 안 열림.
+   쿠팡의 앱 연결 페이지(link.coupang.com/re/AFFSDP)가 쓰는 앱 주소 coupang://mlsdp?productId=&itemId=&vendorItemId= 를 확인 →
+   안드로이드: 누르면 그 앱 주소를 intent(쿠팡 앱 지정)로 엶. 앱이 못 받으면 쿠팡 앱 연결 페이지(link.coupang.com)로 넘어가 거기서 한 번 더 앱을 엶.
+   상품번호 없는 '쿠팡에서 찾기'는 www 검색 그대로. 컴퓨터·아이폰은 새 창 https 그대로. */
+function cpApp(u){const x=new URL(u),m=x.pathname.match(/\/vp\/products\/(\d+)/);if(!m)return null;
+ const it=x.searchParams.get('itemId')||'',vi=x.searchParams.get('vendorItemId')||'';
+ const q=`productId=${m[1]}&itemId=${it}&vendorItemId=${vi}`;
+ const fb=`https://link.coupang.com/re/AFFSDP?pageKey=${m[1]}&itemId=${it}&vendorItemId=${vi}`;
+ return `intent://mlsdp?${q}#Intent;scheme=coupang;package=com.coupang.mobile;S.browser_fallback_url=${encodeURIComponent(fb)};end`}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.cpa');if(!a||!AND)return;const t=cpApp(a.href);if(!t)return;e.preventDefault();location.href=t});
 function renderShop(){renderAd();const L=shopList(),use={};ORDER.forEach(d=>byId(plan[d]).it.forEach(r=>{(use[r[0]]=use[r[0]]||[]).includes(d)||use[r[0]].push(d)}));
  const card=({k,p,v,buy})=>{const on=!!have.on[k];const cpu=c=>{const[a,b,d]=c.split('/');return `https://www.coupang.com/vp/products/${a}?itemId=${b}&vendorItemId=${d}`};const q=p.cp?cpu(p.cp):'https://www.coupang.com/np/search?q='+encodeURIComponent(p.n.replace(/\(.*\)/,''));
  return `<div class="it${on?' done':''}"><button class="ck" type="button" data-k="${k}" aria-pressed="${on}" aria-label="${esc(p.n)} 샀음">${on?'✓':''}</button><div class="tx"><span class="pn">${esc(p.n)}</span>${p.rk?'<span class="rk">로켓배송 · 가성비 1위</span>':''}<br><span class="need">일주일 ${fmt(v,p.u)}</span> · <span class="use">${use[k].map(d=>DAYS[d]).join('·')}</span>${buy?` · ${buy}`:''}${p.pr?` · ${esc(p.pr)}`:''}${p.why?`<br>${esc(p.why)}`:''}${p.alt?`<span class="alt">더 싼 일반배송: ${esc(p.alt.n)} · ${esc(p.alt.pr)} · <a class="cpa" href="${app(cpu(p.alt.cp))}" target="_blank" rel="noopener">${AND?'쿠팡 앱으로 열기':'열기'}</a></span>`:''}</div><span class="lk"><a class="cpa" href="${app(q)}" target="_blank" rel="noopener">${p.cp?'상품 바로 열기':'쿠팡에서 찾기'}</a></span></div>`};
