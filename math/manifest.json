@@ -1,0 +1,32 @@
+{
+  "id": "/apps/math/",
+  "name": "의준이의 수학 훈련소",
+  "short_name": "수학 훈련소",
+  "lang": "ko",
+  "start_url": "/apps/math/?app=1",
+  "scope": "/apps/math/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f7a6c",
+  "theme_color": "#0f7a6c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
