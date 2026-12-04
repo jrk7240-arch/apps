@@ -58,6 +58,8 @@ td:first-child{text-align:left;white-space:normal;padding-left:0}
 #pickbox .pt{font-size:18px;font-weight:700}
 #pickbox .pc{font-size:14px;color:var(--sub)}
 #pickbox[open]>summary{margin-bottom:10px}
+.pold{color:var(--sub)}#pold b{color:#c2410c}
+.ordby{flex-basis:100%;font-style:normal;font-size:13px;color:#c2410c;font-weight:600}
 .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .seg{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;color:var(--sub)}
@@ -131,7 +133,7 @@ footer{padding:10px 16px 40px}
 .alt a{white-space:nowrap}
 .rk{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--ok);border:1px solid var(--ok);border-radius:6px;padding:0 5px;white-space:nowrap}
 </style></head><body>
-<header class="top"><div class="w"><h1>오늘 아침 뭐 먹지?</h1><p class="date" id="date">가볍게, 단백질은 든든하게</p><p class="date" id="cloud" hidden style="font-size:13px;margin-top:2px"></p></div></header>
+<header class="top"><div class="w"><h1>아침 뭐 먹지?</h1><p class="date" id="date">가볍게, 단백질은 든든하게</p><p class="date" id="cloud" hidden style="font-size:13px;margin-top:2px"></p></div></header>
 <main id="home">
 <section class="band" style="padding-top:14px"><div class="w">
 <details id="pickbox"><summary><span class="pt">이번 주 메뉴 고르기</span><span class="pc" id="pcount"></span></summary>
@@ -152,7 +154,7 @@ footer{padding:10px 16px 40px}
 <section class="band"><div class="w">
   <div class="h2row"><h2>이번 주 쿠팡 장보기</h2><button id="upd" type="button">↻ 가격 갱신 요청</button></div>
   <p class="small" id="updmsg" role="status" style="margin:0 0 8px" hidden></p>
-  <p class="small" style="margin:-4px 0 8px"><b>가격 확인 2026년 12월 4일</b> · 쿠팡 검색 결과에서 로켓배송 상품 중 단위가격이 가장 싼 것을 골랐고, ‘상품 바로 열기’를 누르면 그 상품이 열려요. 일반배송이 훨씬 싸면 아래에 함께 적었어요.</p>
+  <p class="small" style="margin:-4px 0 8px"><b id="pdate" data-d="2026-12-04">가격 확인 2026년 12월 4일</b><span id="pold"></span> · 쿠팡 검색 결과에서 로켓배송 상품 중 단위가격이 가장 싼 것을 골랐고, ‘상품 바로 열기’를 누르면 쿠팡 앱에서 그 상품이 열려요. 와우회원은 로켓배송이 금액과 상관없이 무료배송이라 요일마다 나눠 사도 돼요. 상품 화면에 ‘로켓프레시’가 붙은 신선식품만 15,000원 넘게 함께 담아야 새벽배송돼요. 일반배송이 훨씬 싸면 아래에 함께 적었는데, 일반배송은 배송비·반품비가 따로 있을 수 있어요.</p>
   <div class="seg" role="group" aria-label="아침 먹는 어른 수"><span>아침 먹는 어른</span><button type="button" data-ad="1">1명</button><button type="button" data-ad="2">2명</button></div>
   <p class="small" id="shopnote" style="margin:0 0 10px"></p>
   <div id="shop"></div>
@@ -234,14 +236,16 @@ const S=[
 const DAYS=['일','월','화','수','목','금','토'];
 const DEF={1:'yog',2:'egg',3:'pbt',4:'oat',5:'rb',6:'frt',0:'juk'};
 const GOAL=[15,12,9],WHO=['어른','의준','유주'],GN={c:'주식',p:'단백질',f:'과일',d:'마실 것'};
-const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(SYK.includes(k))syncDirty()}};
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(FTK[k]){FT[FTK[k]]=Date.now();try{localStorage.setItem('bf-ft',JSON.stringify(FT))}catch(e){}}if(SYK.includes(k))syncDirty()}};
 var SY=null;const SYK=['bf-plan','bf-have','bf-pick','bf-ad'];
+/* 항목별 마지막 고친 시각: 두 사람이 동시에 고쳐도 서로 덮어쓰지 않게(12-04) */
+const FTK={'bf-plan':'plan','bf-pick':'pick','bf-ad':'ad'};var FT={};try{FT=JSON.parse(localStorage.getItem('bf-ft')||'{}')||{}}catch(e){}
 let plan=Object.assign({},DEF,st.get('bf-plan',{}));
 const now=new Date(),dow=now.getDay();
 const mon=new Date(now);mon.setDate(now.getDate()-((dow+6)%7));
 const wk=mon.getFullYear()+'-'+(mon.getMonth()+1)+'-'+mon.getDate();
 const dateOf=d=>{const x=new Date(mon);x.setDate(mon.getDate()+((d+6)%7));return (x.getMonth()+1)+'/'+x.getDate()};
-let have=st.get('bf-have',{});if(have.wk!==wk)have={wk,on:{}};
+let have=st.get('bf-have',{});if(have.wk!==wk)have={wk,on:{},ts:{}};if(!have.ts)have.ts={};
 let cur=null;
 let AD=st.get('bf-ad',2)===1?1:2;
 let pick=st.get('bf-pick',null);if(!Array.isArray(pick))pick=[...new Set(Object.values(DEF))];
@@ -308,11 +312,17 @@ function cpApp(u){const x=new URL(u),m=x.pathname.match(/\/vp\/products\/(\d+)/)
  const fb=`https://link.coupang.com/re/AFFSDP?pageKey=${m[1]}&itemId=${it}&vendorItemId=${vi}`;
  return `intent://mlsdp?${q}#Intent;scheme=coupang;package=com.coupang.mobile;S.browser_fallback_url=${encodeURIComponent(fb)};end`}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.cpa');if(!a||!AND)return;const t=cpApp(a.href);if(!t)return;e.preventDefault();location.href=t});
-function renderShop(){renderAd();const L=shopList(),use={};ORDER.forEach(d=>byId(plan[d]).it.forEach(r=>{(use[r[0]]=use[r[0]]||[]).includes(d)||use[r[0]].push(d)}));
+function priceAge(){const e=document.getElementById('pdate');if(!e)return;const [y,m,d]=e.dataset.d.split('-').map(Number);const n=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(y,m-1,d))/864e5);
+ document.getElementById('pold').innerHTML=n>=14?` <b>(${n}일 지남 · 가격 갱신 요청을 눌러 주세요)</b>`:''}
+/* 주문 마감: 로켓배송은 밤 12시 전 주문하면 다음 날 도착 → 먹는 날 하루 전에 받도록 '이틀 전 밤까지'. 이미 지났으면 '지금 주문'. */
+function orderBy(d){const use=new Date(mon);use.setDate(mon.getDate()+((d+6)%7));const by=new Date(use);by.setDate(use.getDate()-2);
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(use<today)return '';if(by<today)return '지금 주문하면 넉넉해요';
+ return `${by.getMonth()+1}/${by.getDate()}(${DAYS[by.getDay()]}) 밤 12시 전 주문`}
+function renderShop(){renderAd();priceAge();const L=shopList(),use={};ORDER.forEach(d=>byId(plan[d]).it.forEach(r=>{(use[r[0]]=use[r[0]]||[]).includes(d)||use[r[0]].push(d)}));
  const card=({k,p,v,buy})=>{const on=!!have.on[k];const cpu=c=>{const[a,b,d]=c.split('/');return `https://www.coupang.com/vp/products/${a}?itemId=${b}&vendorItemId=${d}`};const q=p.cp?cpu(p.cp):'https://www.coupang.com/np/search?q='+encodeURIComponent(p.n.replace(/\(.*\)/,''));
  return `<div class="it${on?' done':''}"><button class="ck" type="button" data-k="${k}" aria-pressed="${on}" aria-label="${esc(p.n)} 샀음">${on?'✓':''}</button><div class="tx"><span class="pn">${esc(p.n)}</span>${p.rk?'<span class="rk">로켓배송 · 가성비 1위</span>':''}<br><span class="need">일주일 ${fmt(v,p.u)}</span> · <span class="use">${use[k].map(d=>DAYS[d]).join('·')}</span>${buy?` · ${buy}`:''}${p.pr?` · ${esc(p.pr)}`:''}${p.why?`<br>${esc(p.why)}`:''}${p.alt?`<span class="alt">더 싼 일반배송: ${esc(p.alt.n)} · ${esc(p.alt.pr)} · <a class="cpa" href="${app(cpu(p.alt.cp))}" target="_blank" rel="noopener">${AND?'쿠팡 앱으로 열기':'열기'}</a></span>`:''}</div><span class="lk"><a class="cpa" href="${app(q)}" target="_blank" rel="noopener">${p.cp?'상품 바로 열기':'쿠팡에서 찾기'}</a></span></div>`};
  document.getElementById('shop').innerHTML=ORDER.map(d=>{const g=L.filter(x=>use[x.k][0]===d);if(!g.length)return '';const left=g.filter(x=>!have.on[x.k]).length;
-  return `<h3 class="sday">${DAYS[d]}요일 <small>${d===dow?'오늘':dateOf(d)} · ${esc(byId(plan[d]).n)}</small><span>${left?`새로 ${g.length}가지${left<g.length?` · 남은 ${left}`:''}`:'✓ 다 샀어요'}</span></h3>`+g.map(card).join('')}).join('')}
+  return `<h3 class="sday">${DAYS[d]}요일 <small>${d===dow?'오늘':dateOf(d)} · ${esc(byId(plan[d]).n)}</small><span>${left?`새로 ${g.length}가지${left<g.length?` · 남은 ${left}`:''}`:'✓ 다 샀어요'}</span>${left&&orderBy(d)?`<em class="ordby">${orderBy(d)}</em>`:''}</h3>`+g.map(card).join('')}).join('')}
 const home=document.getElementById('home'),det=document.getElementById('detail'),rail=document.getElementById('rail');
 let lastDay=null;
 function show(d){cur=d;if(d===null){det.hidden=true;home.hidden=false;renderWeek();renderShop();const b=lastDay!==null&&document.querySelector(`.day[data-d="${lastDay}"]`);if(b){b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}else window.scrollTo(0,0);return}
@@ -332,7 +342,7 @@ document.getElementById('prev').onclick=()=>setDay(S[(idx()-1+S.length)%S.length
 document.getElementById('next').onclick=()=>setDay(S[(idx()+1)%S.length].id);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!==null)show(null)});
 document.getElementById('reset').onclick=()=>{plan=Object.assign({},DEF);st.set('bf-plan',{});lastDay=null;show(null)};
-document.getElementById('shop').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const k=b.dataset.k;if(have.on[k])delete have.on[k];else have.on[k]=1;st.set('bf-have',have);renderShop()});
+document.getElementById('shop').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const k=b.dataset.k;if(have.on[k])delete have.on[k];else have.on[k]=1;(have.ts=have.ts||{})[k]=Date.now();st.set('bf-have',have);renderShop()});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;AD=+b.dataset.ad;st.set('bf-ad',AD);renderShop()});
 document.getElementById('copy').onclick=()=>{const txt=`[이번 주 아침 장보기 · 어른 ${AD}명·의준·유주]\n`+shopList().filter(x=>!have.on[x.k]).map(x=>`- ${x.p.n} (일주일 ${fmt(x.v,x.p.u)}${x.buy?', '+x.buy:''})`).join('\n');const out=document.getElementById('copied');
  Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{out.textContent='복사했어요'},()=>{out.textContent='복사가 막혔어요. 목록을 길게 눌러 복사하세요.'})};
@@ -342,33 +352,46 @@ const API='https://script.google.com/macros/s/AKfycbxSKVAInuawraON0W6AwrI9G9ofkS
 async function call(fn,a){for(let i=0;i<3;i++){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,a})});const j=await r.json();if(j.err)throw new Error(j.err);return j.r}catch(e){if(i===2)throw e;await new Promise(r=>setTimeout(r,800*(i+1)))}}}
 function syncDirty(){if(!SY||!SY.ready)return;SY.t=Date.now();try{localStorage.setItem('bf-sync-t',String(SY.t))}catch(e){}clearTimeout(SY.timer);SY.timer=setTimeout(syncPush,700)}
 function stateNow(){const o={};for(const k in plan)if(plan[k]!==DEF[k])o[k]=plan[k];
- return {plan:JSON.stringify(o),pick:JSON.stringify(pick),have:JSON.stringify(have),ad:AD,
+ return {plan:JSON.stringify(o),pick:JSON.stringify(pick),have:JSON.stringify(have),ad:AD,ft:JSON.stringify(FT),
   week:ORDER.map(d=>DAYS[d]+' '+((S.find(x=>x.id===plan[d])||{}).n||'')).join(', '),t:SY.t,dev:SY.dev}}
 async function syncPush(){
  if(!SY)return;if(SY.busy){SY.again=true;return}SY.busy=true;
- try{const r=await call('save',[stateNow()]);if(r&&r.saved===false&&r.state&&r.state.dev!==SY.dev)syncApply(r.state);cloudNote(true)}catch(e){cloudNote(false)}
+ try{
+  try{const d=await call('load',[]);if(d)syncMerge(d)}catch(e){}
+  SY.t=Date.now();try{localStorage.setItem('bf-sync-t',String(SY.t))}catch(e){}
+  let r=await call('save',[stateNow()]);
+  if(r&&r.saved===false&&r.state){syncMerge(r.state);SY.t=Math.max(Date.now(),(Number(r.state.t)||0)+1);r=await call('save',[stateNow()])}
+  cloudNote(true)
+ }catch(e){cloudNote(false)}
  SY.busy=false;if(SY.again){SY.again=false;syncPush()}
 }
-function syncApply(d){
+/* 서버 값과 이 기기 값을 항목별로 합친다: 식단·고른 세트·어른 수는 나중에 고친 쪽, 장보기 체크는 상품마다 나중에 누른 쪽. */
+function syncMerge(d){
  try{
-  const ids=new Set(S.map(x=>x.id));
-  const o=JSON.parse(d.plan||'{}'),pk=JSON.parse(d.pick||'null'),hv=JSON.parse(d.have||'{}');
-  plan=Object.assign({},DEF);if(o&&typeof o==='object')for(const k in o)if(k in DEF&&ids.has(o[k]))plan[k]=o[k];
-  if(Array.isArray(pk))pick=pk.filter(x=>ids.has(x));
-  if(d.ad===1||d.ad===2)AD=d.ad;
-  have=hv&&hv.wk===wk&&hv.on&&typeof hv.on==='object'?{wk,on:hv.on}:{wk,on:{}};
-  try{const oo={};for(const k in plan)if(plan[k]!==DEF[k])oo[k]=plan[k];
-   localStorage.setItem('bf-plan',JSON.stringify(oo));localStorage.setItem('bf-pick',JSON.stringify(pick));localStorage.setItem('bf-have',JSON.stringify(have));localStorage.setItem('bf-ad',JSON.stringify(AD))}catch(e){}
-  SY.t=Number(d.t)||0;try{localStorage.setItem('bf-sync-t',String(SY.t))}catch(e){}
-  renderPick();if(cur===null)show(null);else renderDetail();
- }catch(e){}
+  if(!d||d.dev===SY.dev&&(Number(d.t)||0)<=SY.t)return false;
+  const ids=new Set(S.map(x=>x.id));let sft={};try{sft=JSON.parse(d.ft||'{}')||{}}catch(e){}
+  const old=!d.ft,dt=Number(d.t)||0,newer=f=>old?dt>SY.t:(Number(sft[f])||0)>(Number(FT[f])||0);let ch=false;
+  if(newer('plan')){const o=JSON.parse(d.plan||'{}');plan=Object.assign({},DEF);if(o&&typeof o==='object')for(const k in o)if(k in DEF&&ids.has(o[k]))plan[k]=o[k];FT.plan=old?dt:sft.plan;ch=true}
+  if(newer('pick')){const pk=JSON.parse(d.pick||'null');if(Array.isArray(pk)){pick=pk.filter(x=>ids.has(x));FT.pick=old?dt:sft.pick;ch=true}}
+  if(newer('ad')&&(d.ad===1||d.ad===2)){AD=d.ad;FT.ad=old?dt:sft.ad;ch=true}
+  const hv=JSON.parse(d.have||'{}');
+  if(hv&&hv.wk===wk&&hv.on&&typeof hv.on==='object'){
+   const ht=hv.ts||{},keys=new Set([...Object.keys(hv.on),...Object.keys(ht),...Object.keys(have.ts||{})]);have.ts=have.ts||{};
+   for(const k of keys){const a=Number(ht[k])||(old&&dt>SY.t&&!(k in have.ts)?1:0),b=Number(have.ts[k])||0;
+    if(a>b){if(hv.on[k])have.on[k]=1;else delete have.on[k];have.ts[k]=a;ch=true}}}
+  if(ch){try{const oo={};for(const k in plan)if(plan[k]!==DEF[k])oo[k]=plan[k];
+   localStorage.setItem('bf-plan',JSON.stringify(oo));localStorage.setItem('bf-pick',JSON.stringify(pick));localStorage.setItem('bf-have',JSON.stringify(have));localStorage.setItem('bf-ad',JSON.stringify(AD));localStorage.setItem('bf-ft',JSON.stringify(FT))}catch(e){}
+   renderPick();if(cur===null)show(null);else renderDetail()}
+  return ch
+ }catch(e){return false}
 }
-function cloudNote(ok){const c=document.getElementById('cloud');c.textContent=ok?'☁️ 폰·컴퓨터 같이 저장':'⚠️ 지금은 이 기기에만 저장돼요';c.hidden=false}
+function cloudNote(ok){const c=document.getElementById('cloud');c.textContent='⚠️ 지금은 저장이 안 돼요 — 인터넷이 되면 가족 폰에 같이 저장돼요';c.hidden=ok}
 async function syncPull(){
  if(!SY||SY.busy)return;
  try{const d=await call('load',[]);
-  if(!SY.ready){SY.ready=true;if(!d||SY.t>(Number(d.t)||0)){if(!SY.t)SY.t=Date.now();syncPush()}else{syncApply(d);cloudNote(true)}return}
-  if(d&&(Number(d.t)||0)>SY.t&&d.dev!==SY.dev)syncApply(d);cloudNote(true)
+  const first=!SY.ready;SY.ready=true;
+  if(d)syncMerge(d);if(d&&(Number(d.t)||0)>SY.t)SY.t=Number(d.t);
+  if(first&&(!d||!d.ft))syncPush();cloudNote(true)
  }catch(e){if(!SY.ready)SY.ready=true;cloudNote(false)}
 }
 (()=>{
@@ -378,7 +401,7 @@ async function syncPull(){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncPull()});
 })();
 /* 가격 갱신 요청(외부 앱): 누르면 Claude 새 대화에 요청 글을 채워 연다 → 주인님이 보내기만 누름. 받은 Claude는 원본 폴더 가격갱신.md 순서대로. */
-const UPD_T='아침 장보기 쿠팡 가격 갱신해줘. (오늘 아침 뭐 먹지? 외부 앱의 가격 갱신 요청 버튼) 크롬으로 쿠팡에서 제품마다 로켓배송 단위가격 1위와 아주 싼 일반배송을 다시 비교해 가격·링크·재료값·가격 확인 날짜를 고치고 GitHub apps/breakfast에 다시 올려 줘. 순서는 메모리 breakfast-page와 원본 폴더의 가격갱신.md에 있어.';
+const UPD_T='아침 장보기 쿠팡 가격 갱신해줘. (아침 뭐 먹지? 외부 앱의 가격 갱신 요청 버튼) 크롬으로 쿠팡에서 제품마다 로켓배송 단위가격 1위와 아주 싼 일반배송을 다시 비교해 가격·링크·재료값·가격 확인 날짜를 고치고 GitHub apps/breakfast에 다시 올려 줘. 순서는 메모리 breakfast-page와 원본 폴더의 가격갱신.md에 있어.';
 document.getElementById('upd').onclick=()=>{const m=document.getElementById('updmsg');m.hidden=false;
  m.textContent='Claude 새 대화에 요청 글을 채워 열었어요. 보내기만 누르세요. 집 PC에 Claude가 켜져 있어야 쿠팡을 다시 볼 수 있어요.';
  window.open('https://claude.ai/new?q='+encodeURIComponent(UPD_T),'_blank','noopener')};
