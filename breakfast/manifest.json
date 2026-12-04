@@ -1,30 +1,30 @@
 {
   "id": "/apps/breakfast/",
-  "name": "오늘 아침 뭐 먹지?",
-  "short_name": "아침",
+  "name": "아침 뭐 먹지?",
+  "short_name": "아침 뭐 먹지?",
   "description": "가족 아침 세트 고르기와 쿠팡 장보기",
   "lang": "ko",
   "start_url": "/apps/breakfast/?app=1",
   "scope": "/apps/breakfast/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fff8e6",
+  "background_color": "#ffd666",
   "theme_color": "#f5c542",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
