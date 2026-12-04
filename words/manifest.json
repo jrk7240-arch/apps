@@ -1,0 +1,32 @@
+{
+  "id": "/apps/words/",
+  "name": "영단어 연습장",
+  "short_name": "영단어 연습장",
+  "lang": "ko",
+  "start_url": "/apps/words/?app=1",
+  "scope": "/apps/words/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#c4561b",
+  "theme_color": "#c4561b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
