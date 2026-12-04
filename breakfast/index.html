@@ -50,11 +50,12 @@ td:first-child{text-align:left;white-space:normal;padding-left:0}
 .tipbox{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
 .prep{background:var(--soft);border:1.5px dashed var(--warn);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
 .prep b{color:var(--warn)}
-#pickbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+#pickbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
 #pickbox summary::-webkit-details-marker{display:none}
 #pickbox summary::after{content:"펼치기 ▾";margin-left:auto;font-size:14px;color:var(--sub)}
 #pickbox[open] summary::after{content:"접기 ▴"}
-#pickbox .pt{font-size:19px;font-weight:700}
+#pickbox summary>*,#pickbox summary::after{white-space:nowrap;flex:none}
+#pickbox .pt{font-size:18px;font-weight:700}
 #pickbox .pc{font-size:14px;color:var(--sub)}
 #pickbox[open]>summary{margin-bottom:10px}
 .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}

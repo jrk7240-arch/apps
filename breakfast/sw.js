@@ -1,5 +1,5 @@
 // 설치 조건용 서비스 워커: 늘 최신을 먼저 받고(가격·메뉴 바로 반영), 끊기면 저장해 둔 화면을 연다.
-const V = "breakfast-v4";
+const V = "breakfast-v5";
 const KEEP = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(KEEP))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
