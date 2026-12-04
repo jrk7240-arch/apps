@@ -316,7 +316,7 @@ function priceAge(){const e=document.getElementById('pdate');if(!e)return;const 
  document.getElementById('pold').innerHTML=n>=14?` <b>(${n}일 지남 · 가격 갱신 요청을 눌러 주세요)</b>`:''}
 /* 주문 마감: 로켓배송은 밤 12시 전 주문하면 다음 날 도착 → 먹는 날 하루 전에 받도록 '이틀 전 밤까지'. 이미 지났으면 '지금 주문'. */
 function orderBy(d){const use=new Date(mon);use.setDate(mon.getDate()+((d+6)%7));const by=new Date(use);by.setDate(use.getDate()-2);
- const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(use<today)return '';if(by<today)return '지금 주문하면 넉넉해요';
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(use<=today)return '';if(by<today)return '지금 주문하면 내일 와요';
  return `${by.getMonth()+1}/${by.getDate()}(${DAYS[by.getDay()]}) 밤 12시 전 주문`}
 function renderShop(){renderAd();priceAge();const L=shopList(),use={};ORDER.forEach(d=>byId(plan[d]).it.forEach(r=>{(use[r[0]]=use[r[0]]||[]).includes(d)||use[r[0]].push(d)}));
  const card=({k,p,v,buy})=>{const on=!!have.on[k];const cpu=c=>{const[a,b,d]=c.split('/');return `https://www.coupang.com/vp/products/${a}?itemId=${b}&vendorItemId=${d}`};const q=p.cp?cpu(p.cp):'https://www.coupang.com/np/search?q='+encodeURIComponent(p.n.replace(/\(.*\)/,''));
