@@ -50,6 +50,13 @@ td:first-child{text-align:left;white-space:normal;padding-left:0}
 .tipbox{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
 .prep{background:var(--soft);border:1.5px dashed var(--warn);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
 .prep b{color:var(--warn)}
+#pickbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+#pickbox summary::-webkit-details-marker{display:none}
+#pickbox summary::after{content:"펼치기 ▾";margin-left:auto;font-size:14px;color:var(--sub)}
+#pickbox[open] summary::after{content:"접기 ▴"}
+#pickbox .pt{font-size:19px;font-weight:700}
+#pickbox .pc{font-size:14px;color:var(--sub)}
+#pickbox[open]>summary{margin-bottom:10px}
 .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .seg{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;color:var(--sub)}
@@ -85,9 +92,6 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .pn{font-weight:600;font-size:16px}
 .need{color:var(--warn);font-weight:600;white-space:nowrap}
 .it a{color:var(--ink);font-size:14px;white-space:nowrap}
-.cpmsg{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#2b2116;color:#fff;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.cpmsg button,.cpmsg a{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:#f5c542;color:#2b2116;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
-.cpmsg #cpx{background:transparent;color:#fff;margin-left:auto}
 .lk{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .small{font-size:13.5px;color:var(--sub);line-height:1.6}
 footer{padding:10px 16px 40px}
@@ -128,12 +132,13 @@ footer{padding:10px 16px 40px}
 </style></head><body>
 <header class="top"><div class="w"><h1>오늘 아침 뭐 먹지?</h1><p class="date" id="date">가볍게, 단백질은 든든하게</p><p class="date" id="cloud" hidden style="font-size:13px;margin-top:2px"></p></div></header>
 <main id="home">
-<section class="band" style="padding-top:22px"><div class="w">
-  <h2 style="margin-top:0">이번 주 메뉴 고르기</h2>
+<section class="band" style="padding-top:14px"><div class="w">
+<details id="pickbox"><summary><span class="pt">이번 주 메뉴 고르기</span><span class="pc" id="pcount"></span></summary>
   <p class="small" style="margin:0 0 8px">먹고 싶은 세트를 눌러 고른 뒤 ‘고른 메뉴로 일주일 짜기’를 누르세요. 어느 세트든 영양은 맞춰 두었어요.</p>
   <div id="pick"></div>
   <div class="btns"><button id="all" type="button">모두 고르기</button><button id="none" type="button">모두 빼기</button></div>
   <div class="btns"><button class="go" id="compose" type="button">고른 메뉴로 일주일 짜기</button><button id="shuffle" type="button">순서 다시 섞기</button></div>
+</details>
   <p class="small" id="pmsg" role="status" style="margin:6px 0 0"></p>
 </div></section>
 <section class="band"><div class="w">
@@ -240,7 +245,7 @@ let cur=null;
 let AD=st.get('bf-ad',2)===1?1:2;
 let pick=st.get('bf-pick',null);if(!Array.isArray(pick))pick=[...new Set(Object.values(DEF))];
 const CAT=[['quick','1~2분 초간단'],['bread','빵'],['rice','밥·죽'],['bowl','요거트·오트밀·시리얼'],['wknd','주말 여유']];
-function renderPick(){document.getElementById('pick').innerHTML=CAT.map(([c,l])=>`<p class="pgh">${l}</p><div class="pgrid">${S.filter(s=>s.c===c).map(s=>`<button class="pk" type="button" data-id="${s.id}" aria-pressed="${pick.includes(s.id)}"><span class="nm">${esc(s.n)}</span><small>${esc(s.t)}${s.prep?' · 전날 밤 준비':''}${s.wkend?' · 주말용':''}${s.once?' · 주 1번':''}</small></button>`).join('')}</div>`).join('')}
+function renderPick(){const pc=document.getElementById('pcount');if(pc)pc.textContent=`${pick.length}가지 고름`;document.getElementById('pick').innerHTML=CAT.map(([c,l])=>`<p class="pgh">${l}</p><div class="pgrid">${S.filter(s=>s.c===c).map(s=>`<button class="pk" type="button" data-id="${s.id}" aria-pressed="${pick.includes(s.id)}"><span class="nm">${esc(s.n)}</span><small>${esc(s.t)}${s.prep?' · 전날 밤 준비':''}${s.wkend?' · 주말용':''}${s.once?' · 주 1번':''}</small></button>`).join('')}</div>`).join('')}
 function savePlan(){const o={};for(const k in plan)if(plan[k]!==DEF[k])o[k]=plan[k];st.set('bf-plan',o)}
 function compose(mix){const msg=document.getElementById('pmsg');const C=S.filter(s=>pick.includes(s.id));
  if(!C.length){msg.textContent='먼저 세트를 하나 이상 골라 주세요.';return}
@@ -248,7 +253,7 @@ function compose(mix){const msg=document.getElementById('pmsg');const C=S.filter
  const sh=x=>{for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}};if(mix||pool.length>5){sh(pool);sh(wkd)}
  const out={};if(wkd[0])out[6]=wkd[0].id;if(one[0])out[0]=one[0].id;else if(wkd[1])out[0]=wkd[1].id;
  let i=0;for(const d of ORDER){if(out[d])continue;let s=pool[i%pool.length];if(pool.length>1&&s.id===out[(d+6)%7]){i++;s=pool[i%pool.length]}out[d]=s.id;i++}
- plan=out;savePlan();lastDay=null;show(null);msg.textContent=`고른 ${C.length}가지로 일주일을 짰어요. 요일을 눌러 하나씩 바꿀 수도 있어요.`;document.getElementById('week').scrollIntoView({behavior:'smooth',block:'start'})}
+ plan=out;savePlan();lastDay=null;show(null);msg.textContent=`고른 ${C.length}가지로 일주일을 짰어요. 요일을 눌러 하나씩 바꿀 수도 있어요.`;{const pb=document.getElementById('pickbox');if(pb.open){pb.open=false;document.getElementById('week').scrollIntoView({block:'center'})}}document.getElementById('week').scrollIntoView({behavior:'smooth',block:'start'})}
 const byId=id=>S.find(s=>s.id===id)||S[0];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,u)=>{if(!v)return '—';const f=v===.5?'½':v===1.5?'1½':(Math.round(v*10)/10);return f+u};
@@ -292,17 +297,10 @@ function renderAd(){document.querySelectorAll('.seg button').forEach(b=>b.setAtt
 /* 안드로이드는 intent 주소로 쿠팡 앱(com.coupang.mobile)을 바로 열고, 앱이 없으면 웹 주소로 넘어감(12-04 주인님: Claude 앱 안 브라우저에서 쿠팡이 '사용권한 없음') */
 const AND=/Android/i.test(navigator.userAgent);
 const app=u=>u; /* href는 https 그대로(컴퓨터·아이폰용). 안드로이드는 아래 클릭 처리에서 intent로 바꿔 엶 */
-/* 쿠팡 앱 열기(12-04 2차): 설치 앱에서 새 창 https는 크롬 탭으로만 열려 앱으로 안 넘어감.
-   쿠팡 assetlinks에 www.coupang.com → com.coupang.mobile 등록 확인 → 안드로이드에선 같은 창에서 intent로 쿠팡 앱을 직접 지정해 엶.
-   2.5초 뒤에도 화면이 그대로면(앱이 안 열림) 아래 안내 칸에 다른 방법 두 개. */
-function cpIntent(u){const x=new URL(u);return `intent://${x.host}${x.pathname}${x.search}#Intent;scheme=https;package=com.coupang.mobile;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`}
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.cpa');if(!a||!AND)return;e.preventDefault();
- const u=a.href,m=document.getElementById('cpmsg');m.hidden=true;let gone=false;
- const v=()=>{if(document.visibilityState==='hidden')gone=true};document.addEventListener('visibilitychange',v);
- location.href=cpIntent(u);
- setTimeout(()=>{document.removeEventListener('visibilitychange',v);if(gone)return;
-  m.innerHTML='쿠팡 앱이 안 열렸나요? <button type="button" id="cp2">이 창에서 쿠팡 열기</button> <a href="'+u.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">크롬으로 열기</a> <button type="button" id="cpx" aria-label="닫기">✕</button>';m.hidden=false;
-  document.getElementById('cp2').onclick=()=>{m.hidden=true;location.href=u};document.getElementById('cpx').onclick=()=>{m.hidden=true}},2500)});
+/* 쿠팡 열기(12-04 3차): 2차의 쿠팡 앱 지정 intent는 주인님 폰에서 안 열림(다른 개발자 시험 기록도 같음).
+   안드로이드 설치 앱에서는 같은 창에서 https로 이동 → 폰의 쿠팡 '지원되는 링크 열기'가 켜져 있으면 쿠팡 앱으로 넘어감.
+   안 넘어가면 이 창에 쿠팡 웹이 뜸(뒤로 가기로 돌아옴). 컴퓨터·아이폰은 새 창 그대로. */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.cpa');if(!a||!AND)return;e.preventDefault();location.href=a.href});
 function renderShop(){renderAd();const L=shopList(),use={};ORDER.forEach(d=>byId(plan[d]).it.forEach(r=>{(use[r[0]]=use[r[0]]||[]).includes(d)||use[r[0]].push(d)}));
  const card=({k,p,v,buy})=>{const on=!!have.on[k];const cpu=c=>{const[a,b,d]=c.split('/');return `https://www.coupang.com/vp/products/${a}?itemId=${b}&vendorItemId=${d}`};const q=p.cp?cpu(p.cp):'https://www.coupang.com/np/search?q='+encodeURIComponent(p.n.replace(/\(.*\)/,''));
  return `<div class="it${on?' done':''}"><button class="ck" type="button" data-k="${k}" aria-pressed="${on}" aria-label="${esc(p.n)} 샀음">${on?'✓':''}</button><div class="tx"><span class="pn">${esc(p.n)}</span>${p.rk?'<span class="rk">로켓배송 · 가성비 1위</span>':''}<br><span class="need">일주일 ${fmt(v,p.u)}</span> · <span class="use">${use[k].map(d=>DAYS[d]).join('·')}</span>${buy?` · ${buy}`:''}${p.pr?` · ${esc(p.pr)}`:''}${p.why?`<br>${esc(p.why)}`:''}${p.alt?`<span class="alt">더 싼 일반배송: ${esc(p.alt.n)} · ${esc(p.alt.pr)} · <a class="cpa" href="${app(cpu(p.alt.cp))}" target="_blank" rel="noopener">${AND?'쿠팡 앱으로 열기':'열기'}</a></span>`:''}</div><span class="lk"><a class="cpa" href="${app(q)}" target="_blank" rel="noopener">${p.cp?'상품 바로 열기':'쿠팡에서 찾기'}</a></span></div>`};
@@ -380,5 +378,4 @@ document.getElementById('upd').onclick=()=>{const m=document.getElementById('upd
 }
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
-<div class="cpmsg" id="cpmsg" role="status" hidden></div>
 </body></html>
