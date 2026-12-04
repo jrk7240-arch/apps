@@ -60,6 +60,7 @@ td:first-child{text-align:left;white-space:normal;padding-left:0}
 #pickbox[open]>summary{margin-bottom:10px}
 .pold{color:var(--sub)}#pold b{color:#c2410c}
 .ordby{flex-basis:100%;font-style:normal;font-size:13px;color:#c2410c;font-weight:600}
+.fresh{margin:-4px 0 10px;padding:8px 12px;border-radius:12px;background:var(--soft)}
 .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .seg{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;color:var(--sub)}
@@ -157,6 +158,7 @@ footer{padding:10px 16px 40px}
   <p class="small" style="margin:-4px 0 8px"><b id="pdate" data-d="2026-12-04">가격 확인 2026년 12월 4일</b><span id="pold"></span> · 쿠팡 검색 결과에서 로켓배송 상품 중 단위가격이 가장 싼 것을 골랐고, ‘상품 바로 열기’를 누르면 쿠팡 앱에서 그 상품이 열려요. 와우회원은 로켓배송이 금액과 상관없이 무료배송이라 요일마다 나눠 사도 돼요. 상품 화면에 ‘로켓프레시’가 붙은 신선식품만 15,000원 넘게 함께 담아야 새벽배송돼요. 일반배송이 훨씬 싸면 아래에 함께 적었는데, 일반배송은 배송비·반품비가 따로 있을 수 있어요.</p>
   <div class="seg" role="group" aria-label="아침 먹는 어른 수"><span>아침 먹는 어른</span><button type="button" data-ad="1">1명</button><button type="button" data-ad="2">2명</button></div>
   <p class="small" id="shopnote" style="margin:0 0 10px"></p>
+  <p class="small fresh" id="freshnote" hidden></p>
   <div id="shop"></div>
   <div class="btns"><button class="go" id="copy" type="button">살 것 목록 복사</button><span class="small" id="copied" role="status" style="align-self:center"></span></div>
 </div></section>
@@ -182,29 +184,29 @@ footer{padding:10px 16px 40px}
 <script>
 {
 const P={
-egg:{s:'구운란',n:'곰곰 맥반석 구운란 30구',u:'개',pk:30,pr:'8,980원 (1구 299원)',rk:1,cp:'1354181605/2382768229/70378249265',why:'껍질만 까면 끝 · 1개 단백질 약 6g',pro:6,g:'p'},
+egg:{fr:1,s:'구운란',n:'곰곰 맥반석 구운란 30구',u:'개',pk:30,pr:'8,980원 (1구 299원)',rk:1,cp:'1354181605/2382768229/70378249265',why:'껍질만 까면 끝 · 1개 단백질 약 6g',pro:6,g:'p'},
 raw:{s:'생달걀',n:'생달걀',u:'개',pk:30,pr:'',why:'집에 있는 달걀',pro:6,g:'p',home:1},
-greek:{s:'그릭요거트',n:'매일바이오 그릭요거트 무가당 플레인 400g×6',u:'g',pk:2400,pr:'18,480원 (10g 77원)',rk:1,cp:'7216495213/19224585335/93030784162',why:'100g에 단백질 7.1g · 당 1.7g · 한 통씩 따서 먹기 좋은 400g · 유통기한 확인',pro:.071,g:'p'},
+greek:{fr:1,s:'그릭요거트',n:'매일바이오 그릭요거트 무가당 플레인 400g×6',u:'g',pk:2400,pr:'18,480원 (10g 77원)',rk:1,cp:'7216495213/19224585335/93030784162',why:'100g에 단백질 7.1g · 당 1.7g · 한 통씩 따서 먹기 좋은 400g · 유통기한 확인',pro:.071,g:'p'},
 soy:{s:'두유',n:'서울우유 고칼슘 무가당 블랙9곡 두유 190mL×32',u:'팩',pk:32,pr:'14,800원 (100mL 243원)',rk:1,cp:'7158530191/20259922938/86469812958',why:'1팩 칼슘 250mg · 당류 0g · 단백질 3g(단백질은 계란·요거트로 채움)',pro:3,g:'d'},
-milk:{s:'우유',n:'곰곰 신선한 1A 우유 900mL×2',u:'mL',pk:1800,pr:'3,690원 (100mL 205원)',rk:1,cp:'1232968322/2189623987/70187605147',why:'200mL에 단백질 약 6g',pro:.03,g:'d'},
+milk:{fr:1,s:'우유',n:'곰곰 신선한 1A 우유 900mL×2',u:'mL',pk:1800,pr:'3,690원 (100mL 205원)',rk:1,cp:'1232968322/2189623987/70187605147',why:'200mL에 단백질 약 6g',pro:.03,g:'d'},
 oats:{s:'오트밀',n:'오트라이프 퀵오트밀 2kg',u:'g',pk:2000,pr:'7,980원 (100g 399원)',rk:1,cp:'7360068641/23958382353/90979885467',why:'우유에 불려 두면 아침엔 꺼내기만',pro:.13,g:'c'},
-bread:{s:'통밀빵',n:'삼립 토종효모로 만든 통밀식빵 755g×2',u:'장',pk:0,pr:'7,300원 (10g 48원)',rk:1,cp:'5872656862/19225413404/86342061843',why:'얼려 두고 한 장씩 · 단백질은 일반 통밀빵 기준으로 어림',pro:3.5,g:'c'},
+bread:{fr:1,s:'통밀빵',n:'삼립 토종효모로 만든 통밀식빵 755g×2',u:'장',pk:0,pr:'7,300원 (10g 48원)',rk:1,cp:'5872656862/19225413404/86342061843',why:'얼려 두고 한 장씩 · 단백질은 일반 통밀빵 기준으로 어림',pro:3.5,g:'c'},
 pb:{s:'땅콩버터',n:'제이넛터 무가당 100% 땅콩버터 크런치 500g',u:'큰술',pk:33,pr:'7,500원 (100g 1,500원)',rk:1,cp:'8334532701/24065035328/91084843171',why:'땅콩만 · 1큰술 단백질 약 4g',pro:4,g:'p'},
 juk:{s:'소고기죽',n:'햇반 듬뿍 소고기죽 420g×10',u:'봉',pk:10,pr:'23,800원 (1봉 2,380원)',rk:1,cp:'9145554031/29305261749/96220639349',why:'옛 비비고 소고기죽이 이 이름으로 바뀜 · 단백질 약 10g·나트륨 약 830mg(옛 제품 기준, 상품 페이지에서 확인)',pro:10,g:'c'},
-rb:{s:'냉동 주먹밥',n:'햇반 불고기 주먹밥 100g×5',u:'개',pk:5,pr:'7,830원 (1개 1,566원)',rk:1,cp:'1221210729/2212096782/70209885765',why:'데우기만 하면 되는 밥',alt:{n:'한우물 구운주먹밥 5종 20봉',pr:'23,700원 (1개 1,185원) · 24% 쌈 · 후기 9,750개',cp:'7306202917/28813226001/92278088717'},pro:0,g:'c'},
-cheese:{s:'스트링치즈',n:'빙그레 프로틴 스트링 치즈 20g×10',u:'개',pk:10,pr:'8,980원 (1개 898원)',rk:1,cp:'6579492319/14800344953/82040123472',why:'1개 단백질 6g',pro:6,g:'p'},
-blue:{s:'블루베리',n:'애드웰스 냉동 블루베리 1kg',u:'g',pk:1000,pr:'7,850원 (100g 785원)',rk:1,cp:'9580807454/28598751440/95542445310',why:'얼린 채 한 줌(약 40g)',pro:0,g:'f'},
-banana:{s:'바나나',n:'돌 스위티오 바나나 1.5kg 내외',u:'개',pk:0,pr:'4,970원',rk:1,cp:'218520566/676622340/4743644012',why:'',pro:0,g:'f'},
-tang:{s:'귤',n:'귤탐 당도선별 감귤 2kg (로열과)',u:'개',pk:0,pr:'11,990원 (100g 600원)',rk:1,cp:'9225706227/16349390568/82703198400',why:'',alt:{n:'당도선별 제주 감귤 로얄과 3kg',pr:'9,900원 (100g 330원) · 45% 쌈 · 후기 244개',cp:'9834548403/29457523297/96366593202'},pro:0,g:'f'},
+rb:{fr:1,s:'냉동 주먹밥',n:'햇반 불고기 주먹밥 100g×5',u:'개',pk:5,pr:'7,830원 (1개 1,566원)',rk:1,cp:'1221210729/2212096782/70209885765',why:'데우기만 하면 되는 밥',alt:{n:'한우물 구운주먹밥 5종 20봉',pr:'23,700원 (1개 1,185원) · 24% 쌈 · 후기 9,750개',cp:'7306202917/28813226001/92278088717'},pro:0,g:'c'},
+cheese:{fr:1,s:'스트링치즈',n:'빙그레 프로틴 스트링 치즈 20g×10',u:'개',pk:10,pr:'8,980원 (1개 898원)',rk:1,cp:'6579492319/14800344953/82040123472',why:'1개 단백질 6g',pro:6,g:'p'},
+blue:{fr:1,s:'블루베리',n:'애드웰스 냉동 블루베리 1kg',u:'g',pk:1000,pr:'7,850원 (100g 785원)',rk:1,cp:'9580807454/28598751440/95542445310',why:'얼린 채 한 줌(약 40g)',pro:0,g:'f'},
+banana:{fr:1,s:'바나나',n:'돌 스위티오 바나나 1.5kg 내외',u:'개',pk:0,pr:'4,970원',rk:1,cp:'218520566/676622340/4743644012',why:'',pro:0,g:'f'},
+tang:{fr:1,s:'귤',n:'귤탐 당도선별 감귤 2kg (로열과)',u:'개',pk:0,pr:'11,990원 (100g 600원)',rk:1,cp:'9225706227/16349390568/82703198400',why:'',alt:{n:'당도선별 제주 감귤 로얄과 3kg',pr:'9,900원 (100g 330원) · 45% 쌈 · 후기 244개',cp:'9834548403/29457523297/96366593202'},pro:0,g:'f'},
 nur:{s:'누룽지',n:'몽고식품 가마솥에 누룽지 1kg×2',u:'g',pk:2000,pr:'7,940원 (100g 397원)',rk:1,cp:'7586173223/20688482721/87760151576',why:'뜨거운 물 붓고 전자레인지 3분 · 단백질은 쌀 기준 어림',pro:.07,g:'c'},
 gim:{s:'김',n:'곰곰 광천 도시락김 5g×32',u:'봉',pk:32,pr:'10,780원 (1봉 337원)',rk:1,cp:'266254917/834542714/5124578637',why:'',pro:0,g:'c'},
-kim:{s:'냉동 김밥',n:'올곧 바바김밥 야채김밥 230g×6',u:'줄',pk:6,pr:'11,970원 (1줄 1,995원)',rk:1,cp:'6661512526/21474551956/88528821581',why:'봉지 설명대로 데워 한 줄을 나눠 먹어요',pro:0,g:'c'},
-gog:{s:'군고구마',n:'고구마공장 아이스 군고구마 1kg',u:'g',pk:1000,pr:'13,600원 (100g 1,360원)',rk:1,cp:'7308154285/15642977577/82859038309',why:'얼린 채 전자레인지 1~2분',alt:{n:'간편조리 아이스 군고구마 1kg×3',pr:'13,500원 (100g 450원) · 67% 쌈 · 후기 307개',cp:'8605157759/24954377924/91960170895'},pro:.014,g:'c'},
-bagel:{s:'통밀 베이글',n:'곰곰 통밀 베이글 6개입(냉동) 720g',u:'개',pk:6,pr:'10,400원 (1개 1,733원)',rk:1,cp:'6976049759/17027657378/84202995349',why:'1개 단백질 약 12g · 당이 12g이라 유주는 반 개',alt:{n:'통밀 100% 저당 수제 플레인 베이글 24개',pr:'22,310원 (10g 77원) · 47% 쌈 · 후기 2,683개 · 냉동 보관',cp:'9186336273/27099590395/94067756088'},pro:12,g:'c'},
-cc:{s:'크림치즈',n:'ENTREPINARES 크림치즈 라이트 200g',u:'g',pk:200,pr:'3,890원 (10g 195원)',rk:1,cp:'7858548959/21438865495/88493526333',why:'얇게 바르기',pro:.06,g:'p'},
+kim:{fr:1,s:'냉동 김밥',n:'올곧 바바김밥 야채김밥 230g×6',u:'줄',pk:6,pr:'11,970원 (1줄 1,995원)',rk:1,cp:'6661512526/21474551956/88528821581',why:'봉지 설명대로 데워 한 줄을 나눠 먹어요',pro:0,g:'c'},
+gog:{fr:1,s:'군고구마',n:'고구마공장 아이스 군고구마 1kg',u:'g',pk:1000,pr:'13,600원 (100g 1,360원)',rk:1,cp:'7308154285/15642977577/82859038309',why:'얼린 채 전자레인지 1~2분',alt:{n:'간편조리 아이스 군고구마 1kg×3',pr:'13,500원 (100g 450원) · 67% 쌈 · 후기 307개',cp:'8605157759/24954377924/91960170895'},pro:.014,g:'c'},
+bagel:{fr:1,s:'통밀 베이글',n:'곰곰 통밀 베이글 6개입(냉동) 720g',u:'개',pk:6,pr:'10,400원 (1개 1,733원)',rk:1,cp:'6976049759/17027657378/84202995349',why:'1개 단백질 약 12g · 당이 12g이라 유주는 반 개',alt:{n:'통밀 100% 저당 수제 플레인 베이글 24개',pr:'22,310원 (10g 77원) · 47% 쌈 · 후기 2,683개 · 냉동 보관',cp:'9186336273/27099590395/94067756088'},pro:12,g:'c'},
+cc:{fr:1,s:'크림치즈',n:'ENTREPINARES 크림치즈 라이트 200g',u:'g',pk:200,pr:'3,890원 (10g 195원)',rk:1,cp:'7858548959/21438865495/88493526333',why:'얇게 바르기',pro:.06,g:'p'},
 rice:{s:'즉석밥',n:'오뚜기 흰밥 210g×24',u:'개',pk:24,pr:'22,790원 (1개 950원)',rk:1,cp:'9052582961/22540128014/3050972695',why:'1개 단백질 약 5g(어림)',pro:5,g:'c'},
 gran:{s:'그래놀라',n:'켈로그 프로틴 그래놀라 제로슈거 350g×2',u:'g',pk:700,pr:'9,900원 (100g 1,414원)',rk:1,cp:'8730800274/25376314215/92370381940',why:'설탕 0 · 단백질은 일반 그래놀라 기준으로 어림',pro:.1,g:'c'},
-apple:{s:'사과',n:'곰곰 맛있는 보조개 햇사과 2.5kg (11~17입)',u:'개',pk:0,pr:'8,980원 (100g 359원)',rk:1,cp:'7708566232/2795492984/70785141324',why:'',pro:0,g:'f'}
+apple:{fr:1,s:'사과',n:'곰곰 맛있는 보조개 햇사과 2.5kg (11~17입)',u:'개',pk:0,pr:'8,980원 (100g 359원)',rk:1,cp:'7708566232/2795492984/70785141324',why:'',pro:0,g:'f'}
 };
 const S=[
 {id:'yog',c:'bowl',n:'그릭요거트 볼',t:'3분',tip:'요거트 위에 오트밀을 그대로 뿌리고(퀵오트밀은 날로 먹어도 돼요) 블루베리를 얼린 채, 바나나를 썰어 얹어요.',it:[['greek',150,120,80],['oats',20,20,15],['blue',40,30,20],['banana',.5,.5,.5],['egg',1,1,1]]},
@@ -318,9 +320,15 @@ function priceAge(){const e=document.getElementById('pdate');if(!e)return;const 
 function orderBy(d){const use=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+((d+6)%7));const by=new Date(use);by.setDate(use.getDate()-2);
  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(use<=today)return '';if(by<today)return '지금 주문하면 내일 와요';
  return `${by.getMonth()+1}/${by.getDate()}(${DAYS[by.getDay()]}) 밤 12시 전 주문`}
-function renderShop(){renderAd();priceAge();const L=shopList(),use={};ORDER.forEach(d=>byId(plan[d]).it.forEach(r=>{(use[r[0]]=use[r[0]]||[]).includes(d)||use[r[0]].push(d)}));
+/* 로켓프레시(12-04 크롬 검색 결과 logo_fresh로 확인한 14개): 와우라도 15,000원 넘게 한 번에 담아야 새벽배송 → 안 산 것 합계를 보여 줌 */
+function freshNote(L){const f=L.filter(x=>x.p.fr&&!have.on[x.k]);const e=document.getElementById('freshnote');if(!e)return;
+ if(!f.length){e.hidden=true;return}
+ const won1=x=>{const m=(x.p.pr||'').match(/^([\d,]+)원/);return m?+m[1].replace(/,/g,''):0};
+ const sum=f.reduce((a,x)=>a+won1(x)*Math.max(1,Math.ceil(x.v/(x.p.pk||x.v))),0);
+ e.hidden=false;e.innerHTML=`<b>로켓프레시 ${f.length}가지 · 약 ${sum.toLocaleString()}원</b> — `+(sum>=15000?'15,000원이 넘어요. 한 번에 담으면 새벽배송돼요.':`15,000원에 ${(15000-sum).toLocaleString()}원 모자라요. 다른 날 것과 함께 담으세요.`)}
+function renderShop(){renderAd();priceAge();const L=shopList(),use={};freshNote(L);ORDER.forEach(d=>byId(plan[d]).it.forEach(r=>{(use[r[0]]=use[r[0]]||[]).includes(d)||use[r[0]].push(d)}));
  const card=({k,p,v,buy})=>{const on=!!have.on[k];const cpu=c=>{const[a,b,d]=c.split('/');return `https://www.coupang.com/vp/products/${a}?itemId=${b}&vendorItemId=${d}`};const q=p.cp?cpu(p.cp):'https://www.coupang.com/np/search?q='+encodeURIComponent(p.n.replace(/\(.*\)/,''));
- return `<div class="it${on?' done':''}"><button class="ck" type="button" data-k="${k}" aria-pressed="${on}" aria-label="${esc(p.n)} 샀음">${on?'✓':''}</button><div class="tx"><span class="pn">${esc(p.n)}</span>${p.rk?'<span class="rk">로켓배송 · 가성비 1위</span>':''}<br><span class="need">일주일 ${fmt(v,p.u)}</span> · <span class="use">${use[k].map(d=>DAYS[d]).join('·')}</span>${buy?` · ${buy}`:''}${p.pr?` · ${esc(p.pr)}`:''}${p.why?`<br>${esc(p.why)}`:''}${p.alt?`<span class="alt">더 싼 일반배송: ${esc(p.alt.n)} · ${esc(p.alt.pr)} · <a class="cpa" href="${app(cpu(p.alt.cp))}" target="_blank" rel="noopener">${AND?'쿠팡 앱으로 열기':'열기'}</a></span>`:''}</div><span class="lk"><a class="cpa" href="${app(q)}" target="_blank" rel="noopener">${p.cp?'상품 바로 열기':'쿠팡에서 찾기'}</a></span></div>`};
+ return `<div class="it${on?' done':''}"><button class="ck" type="button" data-k="${k}" aria-pressed="${on}" aria-label="${esc(p.n)} 샀음">${on?'✓':''}</button><div class="tx"><span class="pn">${esc(p.n)}</span>${p.rk?`<span class="rk">${p.fr?'로켓프레시':'로켓배송'} · 가성비 1위</span>`:''}<br><span class="need">일주일 ${fmt(v,p.u)}</span> · <span class="use">${use[k].map(d=>DAYS[d]).join('·')}</span>${buy?` · ${buy}`:''}${p.pr?` · ${esc(p.pr)}`:''}${p.why?`<br>${esc(p.why)}`:''}${p.alt?`<span class="alt">더 싼 일반배송: ${esc(p.alt.n)} · ${esc(p.alt.pr)} · <a class="cpa" href="${app(cpu(p.alt.cp))}" target="_blank" rel="noopener">${AND?'쿠팡 앱으로 열기':'열기'}</a></span>`:''}</div><span class="lk"><a class="cpa" href="${app(q)}" target="_blank" rel="noopener">${p.cp?'상품 바로 열기':'쿠팡에서 찾기'}</a></span></div>`};
  document.getElementById('shop').innerHTML=ORDER.map(d=>{const g=L.filter(x=>use[x.k][0]===d);if(!g.length)return '';const left=g.filter(x=>!have.on[x.k]).length;
   return `<h3 class="sday">${DAYS[d]}요일 <small>${d===dow?'오늘':dateOf(d)} · ${esc(byId(plan[d]).n)}</small><span>${left?`새로 ${g.length}가지${left<g.length?` · 남은 ${left}`:''}`:'✓ 다 샀어요'}</span>${left&&orderBy(d)?`<em class="ordby">${orderBy(d)}</em>`:''}</h3>`+g.map(card).join('')}).join('')}
 const home=document.getElementById('home'),det=document.getElementById('detail'),rail=document.getElementById('rail');
