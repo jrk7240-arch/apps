@@ -85,6 +85,9 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .pn{font-weight:600;font-size:16px}
 .need{color:var(--warn);font-weight:600;white-space:nowrap}
 .it a{color:var(--ink);font-size:14px;white-space:nowrap}
+.cpmsg{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#2b2116;color:#fff;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.cpmsg button,.cpmsg a{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:#f5c542;color:#2b2116;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.cpmsg #cpx{background:transparent;color:#fff;margin-left:auto}
 .lk{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .small{font-size:13.5px;color:var(--sub);line-height:1.6}
 footer{padding:10px 16px 40px}
@@ -288,10 +291,21 @@ function renderAd(){document.querySelectorAll('.seg button').forEach(b=>b.setAtt
  document.getElementById('shopnote').textContent=`위 아침표 일주일 치(어른 ${AD}명, 의준, 유주)를 더해, 처음 먹는 요일 아래에 모았어요(주황 글자는 그 재료를 쓰는 요일).${AD===1?' 어른 한 명이 더 먹는 날이 있으면 조금 넉넉히 사세요.':''} 집에 있거나 산 것은 ✓를 누르세요. 주마다 새로 시작해요.`}
 /* 안드로이드는 intent 주소로 쿠팡 앱(com.coupang.mobile)을 바로 열고, 앱이 없으면 웹 주소로 넘어감(12-04 주인님: Claude 앱 안 브라우저에서 쿠팡이 '사용권한 없음') */
 const AND=/Android/i.test(navigator.userAgent);
-const app=u=>u; /* 12-04 폰 확인: intent 주소는 Claude 앱에서 안 열리고, 보통 https 주소가 쿠팡 앱을 연다 → https 그대로 */
+const app=u=>u; /* href는 https 그대로(컴퓨터·아이폰용). 안드로이드는 아래 클릭 처리에서 intent로 바꿔 엶 */
+/* 쿠팡 앱 열기(12-04 2차): 설치 앱에서 새 창 https는 크롬 탭으로만 열려 앱으로 안 넘어감.
+   쿠팡 assetlinks에 www.coupang.com → com.coupang.mobile 등록 확인 → 안드로이드에선 같은 창에서 intent로 쿠팡 앱을 직접 지정해 엶.
+   2.5초 뒤에도 화면이 그대로면(앱이 안 열림) 아래 안내 칸에 다른 방법 두 개. */
+function cpIntent(u){const x=new URL(u);return `intent://${x.host}${x.pathname}${x.search}#Intent;scheme=https;package=com.coupang.mobile;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.cpa');if(!a||!AND)return;e.preventDefault();
+ const u=a.href,m=document.getElementById('cpmsg');m.hidden=true;let gone=false;
+ const v=()=>{if(document.visibilityState==='hidden')gone=true};document.addEventListener('visibilitychange',v);
+ location.href=cpIntent(u);
+ setTimeout(()=>{document.removeEventListener('visibilitychange',v);if(gone)return;
+  m.innerHTML='쿠팡 앱이 안 열렸나요? <button type="button" id="cp2">이 창에서 쿠팡 열기</button> <a href="'+u.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">크롬으로 열기</a> <button type="button" id="cpx" aria-label="닫기">✕</button>';m.hidden=false;
+  document.getElementById('cp2').onclick=()=>{m.hidden=true;location.href=u};document.getElementById('cpx').onclick=()=>{m.hidden=true}},2500)});
 function renderShop(){renderAd();const L=shopList(),use={};ORDER.forEach(d=>byId(plan[d]).it.forEach(r=>{(use[r[0]]=use[r[0]]||[]).includes(d)||use[r[0]].push(d)}));
  const card=({k,p,v,buy})=>{const on=!!have.on[k];const cpu=c=>{const[a,b,d]=c.split('/');return `https://www.coupang.com/vp/products/${a}?itemId=${b}&vendorItemId=${d}`};const q=p.cp?cpu(p.cp):'https://www.coupang.com/np/search?q='+encodeURIComponent(p.n.replace(/\(.*\)/,''));
- return `<div class="it${on?' done':''}"><button class="ck" type="button" data-k="${k}" aria-pressed="${on}" aria-label="${esc(p.n)} 샀음">${on?'✓':''}</button><div class="tx"><span class="pn">${esc(p.n)}</span>${p.rk?'<span class="rk">로켓배송 · 가성비 1위</span>':''}<br><span class="need">일주일 ${fmt(v,p.u)}</span> · <span class="use">${use[k].map(d=>DAYS[d]).join('·')}</span>${buy?` · ${buy}`:''}${p.pr?` · ${esc(p.pr)}`:''}${p.why?`<br>${esc(p.why)}`:''}${p.alt?`<span class="alt">더 싼 일반배송: ${esc(p.alt.n)} · ${esc(p.alt.pr)} · <a href="${app(cpu(p.alt.cp))}" target="_blank" rel="noopener">${AND?'쿠팡 앱으로 열기':'열기'}</a></span>`:''}</div><span class="lk"><a href="${app(q)}" target="_blank" rel="noopener">${p.cp?'상품 바로 열기':'쿠팡에서 찾기'}</a></span></div>`};
+ return `<div class="it${on?' done':''}"><button class="ck" type="button" data-k="${k}" aria-pressed="${on}" aria-label="${esc(p.n)} 샀음">${on?'✓':''}</button><div class="tx"><span class="pn">${esc(p.n)}</span>${p.rk?'<span class="rk">로켓배송 · 가성비 1위</span>':''}<br><span class="need">일주일 ${fmt(v,p.u)}</span> · <span class="use">${use[k].map(d=>DAYS[d]).join('·')}</span>${buy?` · ${buy}`:''}${p.pr?` · ${esc(p.pr)}`:''}${p.why?`<br>${esc(p.why)}`:''}${p.alt?`<span class="alt">더 싼 일반배송: ${esc(p.alt.n)} · ${esc(p.alt.pr)} · <a class="cpa" href="${app(cpu(p.alt.cp))}" target="_blank" rel="noopener">${AND?'쿠팡 앱으로 열기':'열기'}</a></span>`:''}</div><span class="lk"><a class="cpa" href="${app(q)}" target="_blank" rel="noopener">${p.cp?'상품 바로 열기':'쿠팡에서 찾기'}</a></span></div>`};
  document.getElementById('shop').innerHTML=ORDER.map(d=>{const g=L.filter(x=>use[x.k][0]===d);if(!g.length)return '';const left=g.filter(x=>!have.on[x.k]).length;
   return `<h3 class="sday">${DAYS[d]}요일 <small>${d===dow?'오늘':dateOf(d)} · ${esc(byId(plan[d]).n)}</small><span>${left?`새로 ${g.length}가지${left<g.length?` · 남은 ${left}`:''}`:'✓ 다 샀어요'}</span></h3>`+g.map(card).join('')}).join('')}
 const home=document.getElementById('home'),det=document.getElementById('detail'),rail=document.getElementById('rail');
@@ -366,4 +380,5 @@ document.getElementById('upd').onclick=()=>{const m=document.getElementById('upd
 }
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<div class="cpmsg" id="cpmsg" role="status" hidden></div>
 </body></html>
