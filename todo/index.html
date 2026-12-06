@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘 할 일</title>
+<link rel="manifest" href="manifest.json?v=1">
+<link rel="icon" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="icon-192.png?v=1">
+<meta name="apple-mobile-web-app-title" content="오늘 할 일">
+<meta name="theme-color" content="#FBF7F0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body class="kid">
+
+<div id="pick" hidden>
+  <h1>이 탭은 누구 것인가요?</h1>
+  <p>한 번 고르면 다음부터는 바로 할 일이 나옵니다. 바꾸려면 이름을 3초 동안 꾹 누르세요.</p>
+  <button data-k="ujun">의준이</button>
+  <button data-k="yuju">유주</button>
+  <button class="par" data-k="parent">엄마 아빠 화면 열기</button>
+</div>
+
+<div id="board" hidden>
+  <div class="top"><h1 class="who" id="who"></h1><div class="day" id="day"></div></div>
+  <div class="prog"><span id="cnt"></span><span class="warn" id="warn" hidden>와이파이가 끊겼어요</span><div class="bar"><i id="bar"></i></div></div>
+  <ul id="rows"></ul>
+  <div class="rest" id="rest"><b id="restT"></b><span id="restN"></span></div>
+</div>
+
+<script src="common.js?v=1"></script>
+<script>
+(function () {
+  const T = window.TODO, $ = id => document.getElementById(id);
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const qk = new URLSearchParams(location.search).get("k");
+  let kid = (qk === "ujun" || qk === "yuju") ? qk : T.get("todo-kid", "");
+  if (qk === "pick") kid = "";
+  let cfg = T.get("todo-cfg", null), date = T.dayKey(), chk = {}, ok = true, timer = 0;
+
+  function choose() {
+    $("board").hidden = true; $("pick").hidden = false; document.body.classList.remove("kid");
+    $("pick").onclick = e => { const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+      if (k === "parent") { location.href = "parent.html"; return; }
+      kid = k; T.set("todo-kid", k); start(); };
+  }
+  const key = () => "todo-chk-" + kid + "-" + date;
+  function counts() { const items = T.itemsFor(cfg, kid, date); const done = items.filter(i => chk[i.id] && chk[i.id].d).length; return { items, done, total: items.length }; }
+
+  function render() {
+    const k = T.kidsOf(cfg)[kid], c = counts();
+    $("who").textContent = k.title; $("day").textContent = T.fmtDate(date);
+    $("cnt").innerHTML = c.total + "개 중 <b>" + c.done + "개</b> 했어요";
+    $("bar").style.width = (c.total ? c.done / c.total * 100 : 0) + "%";
+    $("warn").hidden = ok;
+    $("rows").innerHTML = c.items.length ? c.items.map(i => {
+      const d = chk[i.id] && chk[i.id].d;
+      return '<li role="checkbox" tabindex="0" aria-checked="' + (d ? "true" : "false") + '" data-id="' + T.esc(i.id) + '" class="' + (d ? "done " : "") + (i.once ? "once" : "") + '">' +
+        '<span class="box">' + CHECK + '</span><span class="t">' + T.esc(i.t) + (i.sub ? '<span class="sub">' + T.esc(i.sub) + '</span>' : '') + '</span>' +
+        (i.once ? '<span class="tag">오늘만</span>' : '') + '</li>';
+    }).join("") : '<li class="empty" style="cursor:default;border:0">오늘은 정해진 할 일이 없어요.</li>';
+    const left = c.total - c.done;
+    $("rest").classList.toggle("open", left === 0);
+    $("restT").textContent = k.rest || "휴식이다!!!";
+    $("restN").textContent = left + "개 남았어요";
+  }
+
+  function toggle(id) {
+    const cur = chk[id] && chk[id].d;
+    chk[id] = { d: !cur, t: Date.now() };
+    T.set(key(), chk); render();
+    clearTimeout(timer); timer = setTimeout(sync, 1200);
+  }
+
+  async function sync() {
+    const d0 = date, c = counts();
+    try {
+      const r = await T.call("sync", { kid, date: d0, checks: chk, done: c.done, total: c.total });
+      if (d0 !== date) return;
+      chk = T.mergeChecks(r.checks, chk); T.set(key(), chk);
+      if (r.cfg && (r.cfg.v || 0) > ((cfg && cfg.v) || 0)) { cfg = r.cfg; T.set("todo-cfg", cfg); }
+      ok = true;
+    } catch (e) { ok = false; }
+    render();
+  }
+
+  function tick() { const d = T.dayKey(); if (d !== date) { date = d; chk = T.get(key(), {}); render(); sync(); } }
+
+  let lock = null;
+  async function awake() { try { if ("wakeLock" in navigator && document.visibilityState === "visible") lock = await navigator.wakeLock.request("screen"); } catch (e) {} }
+
+  function start() {
+    $("pick").hidden = true; $("board").hidden = false; document.body.classList.add("kid");
+    document.title = T.kidsOf(cfg)[kid].title;
+    chk = T.get(key(), {}); render(); sync(); awake();
+  }
+
+  $("rows").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) toggle(li.dataset.id); });
+  $("rows").addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { const li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); toggle(li.dataset.id); } } });
+  // 이름을 3초 꾹 누르면 누구 탭인지 다시 고른다
+  let hold = 0; const who = $("who");
+  const down = () => { hold = setTimeout(choose, 3000); }, up = () => clearTimeout(hold);
+  who.addEventListener("pointerdown", down); who.addEventListener("pointerup", up); who.addEventListener("pointerleave", up); who.addEventListener("pointercancel", up);
+  who.addEventListener("contextmenu", e => e.preventDefault());
+
+  setInterval(() => { if (kid && !$("board").hidden) { tick(); sync(); } }, 60000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && kid) { tick(); sync(); awake(); } });
+  window.addEventListener("online", () => { if (kid) sync(); });
+
+  if (kid) start(); else choose();
+})();
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</body></html>

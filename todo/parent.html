@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>할 일 상황판 부모 화면</title>
+<link rel="icon" href="icon-192.png?v=1">
+<meta name="theme-color" content="#FBF7F0">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body class="parent">
+
+<div class="lock" id="lock" hidden>
+  <h1 id="lockT"></h1>
+  <p class="muted" id="lockP"></p>
+  <input type="tel" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="숫자 4자리">
+  <button class="pbtn" id="pinGo">확인</button>
+  <div class="msg" id="lockMsg"></div>
+</div>
+
+<main id="main" hidden>
+  <h1>할 일 상황판</h1>
+  <p class="muted" id="today"></p>
+
+  <h2>오늘 얼마나 했나</h2>
+  <div id="status"></div>
+
+  <h2>오늘만 하는 일 넣기</h2>
+  <input type="text" id="onceT" maxlength="30" placeholder="예: 준비물 색종이 챙기기" aria-label="오늘만 하는 일">
+  <div class="chips" id="onceWho"><button class="chip on" data-v="ujun">의준</button><button class="chip" data-v="yuju">유주</button><button class="chip" data-v="both">둘 다</button></div>
+  <div class="chips" id="onceWhen"><button class="chip on" data-v="0">오늘</button><button class="chip" data-v="1">내일</button></div>
+  <button class="pbtn" id="onceGo">탭에 보내기</button>
+  <div class="msg" id="onceMsg"></div>
+  <ul class="oncelist" id="onceList"></ul>
+
+  <h2>매일 하는 일 고치기</h2>
+  <p class="muted">요일을 눌러 그 일을 하는 날만 켜 두세요. 다 고친 뒤 아래 '저장하기'를 눌러야 탭에 반영됩니다.</p>
+  <div class="chips" id="editWho"><button class="chip on" data-v="ujun">의준</button><button class="chip" data-v="yuju">유주</button></div>
+  <div id="items"></div>
+  <p style="margin-top:16px"><button class="tbtn" id="addItem">할 일 한 줄 더하기</button></p>
+  <p style="margin-top:24px"><label for="restIn"><b>다 했을 때 켜지는 마지막 칸</b></label></p>
+  <input type="text" id="restIn" maxlength="20">
+
+  <h2>지난 7일</h2>
+  <table class="hist"><thead><tr><th>날짜</th><th>의준</th><th>유주</th></tr></thead><tbody id="hist"></tbody></table>
+
+  <h2>그 밖에</h2>
+  <p><button class="tbtn" id="chPin">잠금 숫자 바꾸기</button> <button class="tbtn" id="reload">새로 불러오기</button></p>
+  <p><a class="back" href="./?k=pick">아이 화면 고르기로 가기</a></p>
+  <div class="msg" id="mainMsg"></div>
+</main>
+
+<div class="savebar" id="savebar" hidden><button class="pbtn" id="save">저장하기</button></div>
+
+<script src="common.js?v=1"></script>
+<script>
+(function () {
+  const T = window.TODO, $ = id => document.getElementById(id), E = T.esc;
+  const NAME = { ujun: "의준", yuju: "유주", both: "둘 다" };
+  const DAYS = [1, 2, 3, 4, 5, 6, 0];
+  let cfg = null, today = {}, hist = [], date = T.dayKey();
+  let edit = null, ek = "ujun", dirty = false, who = "ujun", when = 0;
+
+  // ----- 잠금 -----
+  function showLock(mode) {
+    $("main").hidden = true; $("lock").hidden = false; $("pin").value = ""; $("lockMsg").textContent = "";
+    $("lockT").textContent = mode === "new" ? "잠금 숫자 4자리를 정해 주세요" : "잠금 숫자 4자리";
+    $("lockP").textContent = mode === "new" ? "아이들이 할 일을 고치지 못하게 막는 숫자입니다. 이 폰에서는 한 번만 넣으면 됩니다." : "엄마 아빠만 들어갑니다.";
+    $("pinGo").onclick = async () => {
+      const v = $("pin").value.trim();
+      if (!/^\d{4}$/.test(v)) { $("lockMsg").textContent = "숫자 4자리를 넣어 주세요."; return; }
+      const h = T.hash(v);
+      if (mode === "new") { try { cfg = await T.call("setPin", { pin: h }); } catch (e) { $("lockMsg").textContent = "저장하지 못했어요. 인터넷을 확인해 주세요."; return; } }
+      else if (h !== cfg.pin) { $("lockMsg").textContent = "숫자가 달라요."; return; }
+      T.set("todo-parent-ok", h); open();
+    };
+    $("pin").onkeydown = e => { if (e.key === "Enter") $("pinGo").click(); };
+    $("pin").focus();
+  }
+  function open() { $("lock").hidden = true; $("main").hidden = false; renderAll(); }
+
+  // ----- 불러오기 -----
+  async function load() {
+    try { const r = await T.call("parent", { date }); cfg = r.cfg || { v: 0, kids: null, once: [], pin: "" }; today = r.today || {}; hist = r.hist || []; return true; }
+    catch (e) { return false; }
+  }
+  function resetEdit() { edit = JSON.parse(JSON.stringify(T.kidsOf(cfg))); dirty = false; }
+
+  // ----- 그리기 -----
+  function renderStatus() {
+    $("today").textContent = T.fmtDate(date) + " (새벽 4시에 새 날로 바뀝니다)";
+    $("status").innerHTML = ["ujun", "yuju"].map(k => {
+      const items = T.itemsFor(cfg, k, date), c = today[k] || {};
+      const left = items.filter(i => !(c[i.id] && c[i.id].d));
+      return '<div class="kidrow"><div class="h"><b>' + NAME[k] + '</b><span class="n">' + items.length + '개 중 ' + (items.length - left.length) + '개</span></div>' +
+        (items.length && !left.length ? '<span class="alld">다 했어요</span>' : '<span class="left">남은 일: ' + (left.map(i => E(i.t)).join(", ") || "없음") + '</span>') + '</div>';
+    }).join("");
+  }
+  function renderOnce() {
+    const list = (cfg.once || []).filter(o => o.date >= date).sort((a, b) => a.date < b.date ? -1 : 1);
+    $("onceList").innerHTML = list.map(o => '<li><span>' + E(o.t) + '<small>' + NAME[o.kid] + ' · ' + (o.date === date ? "오늘" : T.fmtShort(o.date)) + '</small></span><button class="tbtn del" data-del="' + E(o.id) + '">지우기</button></li>').join("");
+  }
+  function renderItems() {
+    const k = edit[ek];
+    $("items").innerHTML = k.items.map((i, n) =>
+      '<div class="item" data-n="' + n + '">' +
+      '<input type="text" data-f="t" maxlength="30" value="' + E(i.t) + '" aria-label="할 일 이름">' +
+      '<input type="text" data-f="sub" maxlength="40" value="' + E(i.sub || "") + '" placeholder="작은 설명 (없어도 됩니다)" aria-label="작은 설명">' +
+      '<div class="chips days">' + DAYS.map(d => '<button class="chip day' + ((i.days || T.ALL).indexOf(d) >= 0 ? " on" : "") + '" data-d="' + d + '" aria-pressed="' + ((i.days || T.ALL).indexOf(d) >= 0) + '">' + T.WD[d] + '</button>').join("") + '</div>' +
+      '<div class="acts"><button class="tbtn" data-a="wk">평일만</button><button class="tbtn" data-a="we">주말만</button><button class="tbtn" data-a="all">매일</button>' +
+      '<button class="tbtn" data-a="up">위로</button><button class="tbtn" data-a="dn">아래로</button><button class="tbtn del" data-a="del">지우기</button></div></div>').join("");
+    $("restIn").value = k.rest || "";
+  }
+  function renderHist() {
+    const rows = []; for (let n = 0; n < 7; n++) rows.push(T.dayKey(-n));
+    const cell = (d, k) => { const r = hist.filter(h => h.date === d && h.kid === k)[0]; if (!r || !r.total) return "<td>기록 없음</td>"; return '<td class="' + (r.done >= r.total ? "all" : "") + '">' + r.total + "개 중 " + r.done + "개</td>"; };
+    $("hist").innerHTML = rows.map(d => "<tr><td>" + T.fmtShort(d) + "</td>" + cell(d, "ujun") + cell(d, "yuju") + "</tr>").join("");
+  }
+  function setDirty(v) { dirty = v; $("savebar").hidden = !v; }
+  function renderAll() { renderStatus(); renderOnce(); renderItems(); renderHist(); setDirty(dirty); }
+  function chips(box, cur) { [].forEach.call($(box).children, b => { const on = b.dataset.v === String(cur); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
+
+  // ----- 오늘만 하는 일 -----
+  $("onceWho").onclick = e => { if (e.target.dataset.v) { who = e.target.dataset.v; chips("onceWho", who); } };
+  $("onceWhen").onclick = e => { if (e.target.dataset.v) { when = +e.target.dataset.v; chips("onceWhen", when); } };
+  $("onceGo").onclick = async () => {
+    const t = $("onceT").value.trim(); if (!t) { $("onceMsg").textContent = "할 일을 적어 주세요."; return; }
+    $("onceGo").disabled = true; $("onceMsg").textContent = "";
+    try { cfg = await T.call("addOnce", { kid: who, date: T.dayKey(when), t }); $("onceT").value = ""; $("onceMsg").textContent = "보냈어요. 탭에는 1분 안에 뜹니다."; renderStatus(); renderOnce(); }
+    catch (e) { $("onceMsg").textContent = "보내지 못했어요. 인터넷을 확인해 주세요."; }
+    $("onceGo").disabled = false;
+  };
+  $("onceT").onkeydown = e => { if (e.key === "Enter") $("onceGo").click(); };
+  $("onceList").onclick = async e => { const id = e.target.dataset.del; if (!id) return;
+    try { cfg = await T.call("delOnce", { id }); renderStatus(); renderOnce(); } catch (er) { $("onceMsg").textContent = "지우지 못했어요."; } };
+
+  // ----- 매일 하는 일 -----
+  $("editWho").onclick = e => { if (e.target.dataset.v) { ek = e.target.dataset.v; chips("editWho", ek); renderItems(); } };
+  $("items").addEventListener("input", e => { const f = e.target.dataset.f; if (!f) return; const n = +e.target.closest(".item").dataset.n; edit[ek].items[n][f] = e.target.value; setDirty(true); });
+  $("items").addEventListener("click", e => {
+    const box = e.target.closest(".item"); if (!box) return; const n = +box.dataset.n, L = edit[ek].items, i = L[n];
+    if (e.target.dataset.d != null) { const d = +e.target.dataset.d; const s = (i.days || T.ALL).slice(); const p = s.indexOf(d); if (p >= 0) s.splice(p, 1); else s.push(d); i.days = s; }
+    else { const a = e.target.dataset.a; if (!a) return;
+      if (a === "wk") i.days = [1, 2, 3, 4, 5]; else if (a === "we") i.days = [6, 0]; else if (a === "all") i.days = T.ALL.slice();
+      else if (a === "up" && n > 0) { L[n] = L[n - 1]; L[n - 1] = i; } else if (a === "dn" && n < L.length - 1) { L[n] = L[n + 1]; L[n + 1] = i; }
+      else if (a === "del") { if (!confirm("'" + i.t + "'을(를) 지울까요?")) return; L.splice(n, 1); } else return; }
+    setDirty(true); renderItems();
+  });
+  $("addItem").onclick = () => { edit[ek].items.push({ id: ek[0] + Date.now().toString(36), t: "", sub: "", days: T.ALL.slice() }); setDirty(true); renderItems(); const ins = $("items").querySelectorAll('input[data-f="t"]'); ins[ins.length - 1].focus(); };
+  $("restIn").oninput = e => { edit[ek].rest = e.target.value; setDirty(true); };
+  $("save").onclick = async () => {
+    for (const k of ["ujun", "yuju"]) { edit[k].items = edit[k].items.filter(i => i.t.trim()); edit[k].items.forEach(i => { i.t = i.t.trim(); i.sub = (i.sub || "").trim(); }); }
+    $("save").disabled = true; $("save").textContent = "저장하는 중";
+    try { cfg = await T.call("saveKids", { kids: edit }); resetEdit(); renderAll(); $("mainMsg").textContent = "저장했어요. 탭에는 1분 안에 반영됩니다."; }
+    catch (e) { alert("저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요."); }
+    $("save").disabled = false; $("save").textContent = "저장하기";
+  };
+  window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ----- 그 밖에 -----
+  $("chPin").onclick = () => { T.set("todo-parent-ok", ""); showLock("new"); };
+  async function refresh() { if (dirty) return; date = T.dayKey(); if (await load()) { resetEdit(); renderAll(); } }
+  $("reload").onclick = refresh;
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !$("main").hidden) refresh(); });
+  setInterval(() => { if (!$("main").hidden && document.visibilityState === "visible") load().then(okk => { if (okk) { renderStatus(); renderHist(); } }); }, 60000);
+
+  (async function () {
+    if (!(await load())) { $("lock").hidden = false; $("lockT").textContent = "불러오지 못했어요"; $("lockP").textContent = "인터넷을 확인하고 다시 열어 주세요."; $("pin").hidden = true; $("pinGo").hidden = true; return; }
+    resetEdit();
+    if (!cfg.pin) showLock("new"); else if (T.get("todo-parent-ok", "") === cfg.pin) open(); else showLock("ask");
+  })();
+})();
+</script>
+</body></html>
