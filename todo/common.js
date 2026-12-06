@@ -1,15 +1,19 @@
 // 우리 집 할 일 상황판: 아이 화면(index.html)과 부모 화면(parent.html)이 함께 쓰는 부분
 (function () {
   // 서버(구글 Apps Script) 주소. 비어 있으면 이 기기 안에만 저장한다.
-  const API = "https://script.google.com/macros/s/AKfycbypyO3rvs2RxNN93gXpyAfaZ1IBFHK6aXM6Ur2whXtZh7KGe2ifT2nBApATuMpEdlK8yg/exec";
+  const API = /[?&]local=1/.test(location.search) ? "" : "https://script.google.com/macros/s/AKfycbypyO3rvs2RxNN93gXpyAfaZ1IBFHK6aXM6Ur2whXtZh7KGe2ifT2nBApATuMpEdlK8yg/exec";
   const ALL = [1, 2, 3, 4, 5, 6, 0];
-  const it = (id, t, sub) => ({ id, t, sub: sub || "", days: ALL.slice() });
+  const it = (id, t, sub, col, days, more) => Object.assign({ id, t, sub: sub || "", days: (days || ALL).slice() }, col == null ? {} : { col }, more || {});
   // 처음 들어가는 할 일: 종이 스케줄표 그대로
   const DEF_KIDS = {
     ujun: { title: "의준이 할 일", name: "의준", rest: "휴식이다!!!", items: [
-      it("u1", "책가방 정리"), it("u2", "학교 숙제", "일기, 독서록, 학습지"), it("u3", "학원 숙제"),
-      it("u4", "수학 연산 문제"), it("u5", "비타민, 영양제 먹기"), it("u6", "내일 학교 책가방 준비"),
-      it("u7", "베타 챙기기"), it("u8", "스트레칭, 운동 30분"), it("u9", "샤워, 이 닦기")] },
+      // 왼쪽 줄
+      it("u1", "책가방 정리", "숙제, 파일, 물병 빼기", 0), it("u2", "학교 숙제", "일기, 독서록, 학습지", 0),
+      it("u5", "비타민, 영양제 먹기", "", 0), it("u8", "폼롤러 5분, 트램플린 5분, 유산소 20분", "", 0),
+      // 오른쪽 줄: 학원 숙제는 화·목·주말, 월·수·금은 그 자리에 영어학원 가기
+      it("u6", "내일 책가방 챙기기", "숙제, 알림장, 물병", 1),
+      it("u3", "학원 숙제", "", 1, [2, 4, 6, 0], { photo: true }), it("u10", "영어학원 가기", "", 1, [1, 3, 5]),
+      it("u7", "베타 밥 주기", "", 1), it("u9", "샤워, 이 닦기", "", 1)] },
     yuju: { title: "유주 할 일", name: "유주", rest: "휴식이다!!!", items: [
       it("y1", "책가방 정리"), it("y2", "학교 숙제", "일기, 독서록, 학습지"), it("y3", "피아노 연습"),
       it("y4", "수학 연산 문제"), it("y5", "내일 학교 책가방 준비"), it("y6", "비타민, 영양제 먹기"),
@@ -32,6 +36,14 @@
     const w = dow(date);
     return once.concat(kidsOf(cfg)[kid].items.filter(i => (i.days || ALL).indexOf(w) >= 0));
   }
+  // 두 줄로 나누기: 줄이 정해진 것은 그 줄에, 안 정해진 것은 앞 절반은 왼쪽·나머지는 오른쪽
+  function split(items) {
+    const free = items.filter(i => i.col !== 0 && i.col !== 1), half = Math.ceil(free.length / 2);
+    const L = [], R = [];
+    items.forEach(i => { if (i.col === 0) L.push(i); else if (i.col === 1) R.push(i); else (free.indexOf(i) < half ? L : R).push(i); });
+    return [L, R];
+  }
+  const dayOf = ms => ymd(new Date(ms - 4 * 3600e3));
   const hash = pin => { let h = 5381; const s = "todo:" + pin; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -51,7 +63,10 @@
     addOnce(a) { const c = this.cfg(); const old = dayKey(-7); c.once = (c.once || []).filter(o => o.date >= old);
       c.once.push({ id: Date.now().toString(36), kid: a.kid, date: a.date, t: a.t }); return this.put(c); },
     delOnce(a) { const c = this.cfg(); c.once = (c.once || []).filter(o => o.id !== a.id); return this.put(c); },
-    setPin(a) { const c = this.cfg(); c.pin = a.pin; return this.put(c); }
+    setPin(a) { const c = this.cfg(); c.pin = a.pin; return this.put(c); },
+    setPhoto(a) { const k = a.kid + "|" + a.item, t = Date.now(); set("todo-srv-photo-" + k, { t, note: a.note || "", data: a.data });
+      const c = this.cfg(); c.photo = c.photo || {}; c.photo[k] = { t, note: a.note || "" }; return this.put(c); },
+    getPhoto(a) { return get("todo-srv-photo-" + a.kid + "|" + a.item, null); }
   };
   async function call(fn, a) {
     if (!API) return local[fn](a || {});
@@ -63,5 +78,5 @@
     }
   }
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  window.TODO = { API, ALL, WD, DEF_KIDS, dayKey, dow, fmtDate, fmtShort, kidsOf, itemsFor, hash, get, set, mergeChecks, call, esc };
+  window.TODO = { API, ALL, WD, DEF_KIDS, dayKey, dow, fmtDate, fmtShort, kidsOf, itemsFor, split, dayOf, hash, get, set, mergeChecks, call, esc };
 })();

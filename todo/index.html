@@ -2,14 +2,14 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>오늘 할 일</title>
-<link rel="manifest" href="manifest.json?v=2">
-<link rel="icon" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<link rel="manifest" href="manifest.json?v=1">
+<link rel="icon" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="icon-192.png?v=1">
 <meta name="apple-mobile-web-app-title" content="오늘 할 일">
 <meta name="theme-color" content="#FBF7F0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body class="kid">
 
@@ -24,11 +24,16 @@
 <div id="board" hidden>
   <div class="top"><h1 class="who" id="who"></h1><div class="day" id="day"></div></div>
   <div class="prog"><span id="cnt"></span><span class="warn" id="warn" hidden>와이파이가 끊겼어요</span><div class="bar"><i id="bar"></i></div></div>
-  <ul id="rows"></ul>
+  <div id="rows"></div>
   <div class="rest" id="rest"><b id="restT"></b><span id="restN"></span></div>
 </div>
 
-<script src="common.js?v=2"></script>
+<div id="photo" hidden>
+  <div class="ph-top"><span id="phT"></span><button id="phX">닫기</button></div>
+  <div class="ph-body"><img id="phImg" alt="숙제 사진" hidden><p id="phMsg"></p></div>
+</div>
+
+<script src="common.js?v=3"></script>
 <script>
 (function () {
   const T = window.TODO, $ = id => document.getElementById(id);
@@ -46,21 +51,31 @@
   }
   const key = () => "todo-chk-" + kid + "-" + date;
   function counts() { const items = T.itemsFor(cfg, kid, date); const done = items.filter(i => chk[i.id] && chk[i.id].d).length; return { items, done, total: items.length }; }
+  const photoMeta = id => (cfg && cfg.photo && cfg.photo[kid + "|" + id]) || null;
 
+  function row(i) {
+    const d = chk[i.id] && chk[i.id].d;
+    let see = "";
+    if (i.photo) { const m = photoMeta(i.id); const isNew = m && T.get("todo-seen-" + kid + "-" + i.id, 0) < m.t;
+      see = '<button class="see' + (isNew ? " new" : "") + '" data-see="' + T.esc(i.id) + '">확인</button>'; }
+    return '<li role="checkbox" tabindex="0" aria-checked="' + (d ? "true" : "false") + '" data-id="' + T.esc(i.id) + '" class="' + (d ? "done " : "") + (i.once ? "once" : "") + '">' +
+      '<span class="box">' + CHECK + '</span><span class="t">' + T.esc(i.t) + (i.sub ? '<span class="sub">' + T.esc(i.sub) + '</span>' : '') + '</span>' +
+      (i.once ? '<span class="tag">오늘만</span>' : '') + see + '</li>';
+  }
   function render() {
     const k = T.kidsOf(cfg)[kid], c = counts();
     $("who").textContent = k.title; $("day").textContent = T.fmtDate(date);
     $("cnt").innerHTML = c.total + "개 중 <b>" + c.done + "개</b> 했어요";
     $("bar").style.width = (c.total ? c.done / c.total * 100 : 0) + "%";
     $("warn").hidden = ok;
-    $("rows").innerHTML = c.items.length ? c.items.map(i => {
-      const d = chk[i.id] && chk[i.id].d;
-      return '<li role="checkbox" tabindex="0" aria-checked="' + (d ? "true" : "false") + '" data-id="' + T.esc(i.id) + '" class="' + (d ? "done " : "") + (i.once ? "once" : "") + '">' +
-        '<span class="box">' + CHECK + '</span><span class="t">' + T.esc(i.t) + (i.sub ? '<span class="sub">' + T.esc(i.sub) + '</span>' : '') + '</span>' +
-        (i.once ? '<span class="tag">오늘만</span>' : '') + '</li>';
-    }).join("") : '<li class="empty" style="cursor:default;border:0">오늘은 정해진 할 일이 없어요.</li>';
+    if (!c.items.length) $("rows").innerHTML = '<p class="empty">오늘은 정해진 할 일이 없어요.</p>';
+    else {
+      const once = c.items.filter(i => i.once), cols = T.split(c.items.filter(i => !i.once));
+      $("rows").innerHTML = (once.length ? '<ul class="oncebox">' + once.map(row).join("") + '</ul>' : '') +
+        '<div class="cols"><ul>' + cols[0].map(row).join("") + '</ul><ul>' + cols[1].map(row).join("") + '</ul></div>';
+    }
     const left = c.total - c.done;
-    $("rest").classList.toggle("open", left === 0);
+    $("rest").classList.toggle("open", left === 0 && c.total > 0);
     $("restT").textContent = k.rest || "휴식이다!!!";
     $("restN").textContent = left + "개 남았어요";
   }
@@ -84,6 +99,24 @@
     render();
   }
 
+  // 숙제 사진 크게 보기
+  async function showPhoto(id) {
+    const m = photoMeta(id), item = T.itemsFor(cfg, kid, date).filter(i => i.id === id)[0];
+    $("photo").hidden = false; $("phImg").hidden = true; $("phImg").removeAttribute("src");
+    $("phT").textContent = (item ? item.t : "숙제") + (m ? " · " + T.fmtDate(T.dayOf(m.t)) + "에 올라온 것" : "");
+    if (!m) { $("phMsg").textContent = "아직 올라온 사진이 없어요."; return; }
+    $("phMsg").textContent = (m.note || "") ;
+    const ck = "todo-photo-" + kid + "-" + id; let c = T.get(ck, null);
+    if (!c || c.t !== m.t) {
+      $("phMsg").textContent = "사진을 가져오는 중이에요.";
+      try { const r = await T.call("getPhoto", { kid, item: id }); if (!r || !r.data) throw 0; c = { t: r.t, data: r.data }; T.set(ck, c); $("phMsg").textContent = m.note || ""; }
+      catch (e) { $("phMsg").textContent = "사진을 가져오지 못했어요. 와이파이를 확인하고 다시 눌러 주세요."; return; }
+    }
+    $("phImg").src = c.data; $("phImg").hidden = false;
+    T.set("todo-seen-" + kid + "-" + id, m.t); render();
+  }
+  $("phX").onclick = () => { $("photo").hidden = true; };
+
   function tick() { const d = T.dayKey(); if (d !== date) { date = d; chk = T.get(key(), {}); render(); sync(); } }
 
   let lock = null;
@@ -95,8 +128,10 @@
     chk = T.get(key(), {}); render(); sync(); awake();
   }
 
-  $("rows").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) toggle(li.dataset.id); });
-  $("rows").addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { const li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); toggle(li.dataset.id); } } });
+  $("rows").addEventListener("click", e => {
+    const s = e.target.closest("[data-see]"); if (s) { e.stopPropagation(); showPhoto(s.dataset.see); return; }
+    const li = e.target.closest("li[data-id]"); if (li) toggle(li.dataset.id); });
+  $("rows").addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.target.closest("[data-see]")) { const li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); toggle(li.dataset.id); } } });
   // 이름을 3초 꾹 누르면 누구 탭인지 다시 고른다
   let hold = 0; const who = $("who");
   const down = () => { hold = setTimeout(choose, 3000); }, up = () => clearTimeout(hold);

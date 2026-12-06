@@ -4,7 +4,7 @@
 <title>할 일 상황판 부모 화면</title>
 <link rel="icon" href="icon-192.png?v=2">
 <meta name="theme-color" content="#FBF7F0">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body class="parent">
 
@@ -31,8 +31,16 @@
   <div class="msg" id="onceMsg"></div>
   <ul class="oncelist" id="onceList"></ul>
 
+  <h2>숙제 사진 올리기</h2>
+  <p class="muted">'사진 확인 단추'를 켠 할 일에 사진을 올리면 아이 화면의 '확인' 단추로 크게 보입니다. 새로 올리면 앞 사진은 바뀝니다.</p>
+  <div class="chips" id="phWho"></div>
+  <input type="file" id="phFile" accept="image/*" aria-label="올릴 사진">
+  <input type="text" id="phNote" maxlength="60" placeholder="한 줄 메모 (없어도 됩니다)" aria-label="한 줄 메모" style="margin:8px 0 12px">
+  <button class="pbtn" id="phGo">사진 올리기</button>
+  <div class="msg" id="phMsg2"></div>
+
   <h2>매일 하는 일 고치기</h2>
-  <p class="muted">요일을 눌러 그 일을 하는 날만 켜 두세요. 다 고친 뒤 아래 '저장하기'를 눌러야 탭에 반영됩니다.</p>
+  <p class="muted">요일을 눌러 그 일을 하는 날만 켜 두세요. 아이 화면은 왼쪽 줄과 오른쪽 줄 두 칸으로 나옵니다. 다 고친 뒤 아래 '저장하기'를 눌러야 탭에 반영됩니다.</p>
   <div class="chips" id="editWho"><button class="chip on" data-v="ujun">의준</button><button class="chip" data-v="yuju">유주</button></div>
   <div id="items"></div>
   <p style="margin-top:16px"><button class="tbtn" id="addItem">할 일 한 줄 더하기</button></p>
@@ -50,7 +58,7 @@
 
 <div class="savebar" id="savebar" hidden><button class="pbtn" id="save">저장하기</button></div>
 
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script>
 (function () {
   const T = window.TODO, $ = id => document.getElementById(id), E = T.esc;
@@ -105,6 +113,8 @@
       '<input type="text" data-f="t" maxlength="30" value="' + E(i.t) + '" aria-label="할 일 이름">' +
       '<input type="text" data-f="sub" maxlength="40" value="' + E(i.sub || "") + '" placeholder="작은 설명 (없어도 됩니다)" aria-label="작은 설명">' +
       '<div class="chips days">' + DAYS.map(d => '<button class="chip day' + ((i.days || T.ALL).indexOf(d) >= 0 ? " on" : "") + '" data-d="' + d + '" aria-pressed="' + ((i.days || T.ALL).indexOf(d) >= 0) + '">' + T.WD[d] + '</button>').join("") + '</div>' +
+      '<div class="acts"><button class="tbtn' + (i.col === 0 ? " on" : "") + '" data-a="c0" aria-pressed="' + (i.col === 0) + '">왼쪽 줄</button><button class="tbtn' + (i.col === 1 ? " on" : "") + '" data-a="c1" aria-pressed="' + (i.col === 1) + '">오른쪽 줄</button>' +
+      '<button class="tbtn' + (i.photo ? " on" : "") + '" data-a="ph" aria-pressed="' + !!i.photo + '">사진 확인 단추</button></div>' +
       '<div class="acts"><button class="tbtn" data-a="wk">평일만</button><button class="tbtn" data-a="we">주말만</button><button class="tbtn" data-a="all">매일</button>' +
       '<button class="tbtn" data-a="up">위로</button><button class="tbtn" data-a="dn">아래로</button><button class="tbtn del" data-a="del">지우기</button></div></div>').join("");
     $("restIn").value = k.rest || "";
@@ -115,7 +125,7 @@
     $("hist").innerHTML = rows.map(d => "<tr><td>" + T.fmtShort(d) + "</td>" + cell(d, "ujun") + cell(d, "yuju") + "</tr>").join("");
   }
   function setDirty(v) { dirty = v; $("savebar").hidden = !v; }
-  function renderAll() { renderStatus(); renderOnce(); renderItems(); renderHist(); setDirty(dirty); }
+  function renderAll() { renderStatus(); renderOnce(); renderPhoto(); renderItems(); renderHist(); setDirty(dirty); }
   function chips(box, cur) { [].forEach.call($(box).children, b => { const on = b.dataset.v === String(cur); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
 
   // ----- 오늘만 하는 일 -----
@@ -140,6 +150,7 @@
     if (e.target.dataset.d != null) { const d = +e.target.dataset.d; const s = (i.days || T.ALL).slice(); const p = s.indexOf(d); if (p >= 0) s.splice(p, 1); else s.push(d); i.days = s; }
     else { const a = e.target.dataset.a; if (!a) return;
       if (a === "wk") i.days = [1, 2, 3, 4, 5]; else if (a === "we") i.days = [6, 0]; else if (a === "all") i.days = T.ALL.slice();
+      else if (a === "c0") i.col = 0; else if (a === "c1") i.col = 1; else if (a === "ph") i.photo = !i.photo;
       else if (a === "up" && n > 0) { L[n] = L[n - 1]; L[n - 1] = i; } else if (a === "dn" && n < L.length - 1) { L[n] = L[n + 1]; L[n + 1] = i; }
       else if (a === "del") { if (!confirm("'" + i.t + "'을(를) 지울까요?")) return; L.splice(n, 1); } else return; }
     setDirty(true); renderItems();
@@ -154,6 +165,31 @@
     $("save").disabled = false; $("save").textContent = "저장하기";
   };
   window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ----- 숙제 사진 -----
+  let phSel = "";
+  function renderPhoto() {
+    const list = []; ["ujun", "yuju"].forEach(k => T.kidsOf(cfg)[k].items.forEach(i => { if (i.photo) list.push({ k, i }); }));
+    if (!list.some(x => x.k + "|" + x.i.id === phSel)) phSel = list.length ? list[0].k + "|" + list[0].i.id : "";
+    $("phWho").innerHTML = list.map(x => { const key = x.k + "|" + x.i.id, m = cfg.photo && cfg.photo[key];
+      return '<button class="chip' + (key === phSel ? " on" : "") + '" data-v="' + E(key) + '">' + NAME[x.k] + " · " + E(x.i.t) + (m ? " (" + T.fmtShort(T.dayOf(m.t)) + " 올림)" : "") + '</button>'; }).join("") ||
+      '<span class="muted">사진 확인 단추를 켠 할 일이 없습니다.</span>';
+    $("phGo").disabled = !list.length;
+  }
+  $("phWho").onclick = e => { if (e.target.dataset.v) { phSel = e.target.dataset.v; renderPhoto(); } };
+  function shrink(file) { return new Promise((res, rej) => { const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const m = 1400, r = Math.min(1, m / Math.max(img.width, img.height)); const c = document.createElement("canvas");
+      c.width = Math.round(img.width * r); c.height = Math.round(img.height * r); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.72)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("img")); }; img.src = url; }); }
+  $("phGo").onclick = async () => {
+    const f = $("phFile").files[0]; if (!f) { $("phMsg2").textContent = "사진을 먼저 골라 주세요."; return; }
+    const p = phSel.split("|"); $("phGo").disabled = true; $("phMsg2").textContent = "올리는 중입니다.";
+    try { const data = await shrink(f); cfg = await T.call("setPhoto", { kid: p[0], item: p[1], data, note: $("phNote").value.trim() });
+      $("phFile").value = ""; $("phNote").value = ""; $("phMsg2").textContent = "올렸어요. 탭에는 1분 안에 '확인' 단추에 노란 점이 뜹니다."; }
+    catch (e) { $("phMsg2").textContent = "올리지 못했어요. 인터넷을 확인하고 다시 눌러 주세요."; }
+    renderPhoto();
+  };
 
   // ----- 그 밖에 -----
   $("chPin").onclick = () => { T.set("todo-parent-ok", ""); showLock("new"); };
