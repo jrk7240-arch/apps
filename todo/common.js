@@ -1,7 +1,7 @@
 // 우리 집 할 일 상황판: 아이 화면(index.html)과 부모 화면(parent.html)이 함께 쓰는 부분
 (function () {
   // 서버(구글 Apps Script) 주소. 비어 있으면 이 기기 안에만 저장한다.
-  const API = "";
+  const API = "https://script.google.com/macros/s/AKfycbypyO3rvs2RxNN93gXpyAfaZ1IBFHK6aXM6Ur2whXtZh7KGe2ifT2nBApATuMpEdlK8yg/exec";
   const ALL = [1, 2, 3, 4, 5, 6, 0];
   const it = (id, t, sub) => ({ id, t, sub: sub || "", days: ALL.slice() });
   // 처음 들어가는 할 일: 종이 스케줄표 그대로
