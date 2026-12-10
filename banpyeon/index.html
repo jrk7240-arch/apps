@@ -69,6 +69,20 @@ details summary{cursor:pointer;font-weight:700;margin-top:var(--sp-3)}
 footer{margin-top:var(--sp-8);padding-top:var(--sp-4);border-top:1px solid var(--line);font-size:var(--fs-1);color:var(--ink-2)}
 footer p{margin:0}
 .hidden{display:none}
+.flow{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:0 0 var(--sp-6);padding:var(--sp-4) var(--sp-5);background:#fff;border:1px solid var(--line);border-radius:var(--radius);counter-reset:f;list-style:none}
+.flow li{max-width:none;counter-increment:f;font-weight:700}
+.flow li::before{content:counter(f) ". ";color:var(--brand-ink)}
+.flow li span{font-weight:400;color:var(--ink-2);font-size:var(--fs-1)}
+.step{margin-top:var(--sp-7);padding-top:var(--sp-6);border-top:1px solid var(--line)}
+.step:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.step h2{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-3)}
+.step h2 .no{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;font-size:var(--fs-3)}
+.step h2 small{font-size:var(--fs-1);font-weight:400;color:var(--ink-2)}
+.step > p{margin:0 0 var(--sp-4)}
+.empty-step{padding:var(--sp-4);background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--ink-2)}
+.howto{margin:0;padding-left:1.4em}
+.howto li{margin:var(--sp-1) 0}
+#drop2{margin-bottom:var(--sp-4)}
 @media print{.drop,.bar,button{display:none}}
 </style>
 </head>
@@ -89,41 +103,65 @@ footer p{margin:0}
 </div></header>
 
 <main class="wrap">
-  <section style="margin-top:0">
-    <h2>준비할 파일 (날짜는 작년 기준)</h2>
+  <ol class="flow">
+    <li>자료 넣기 <span>편성 전</span></li>
+    <li>학생 자료 엑셀 받기</li>
+    <li>분리 엑셀 받기</li>
+    <li>반편성 프로그램에서 편성 <span>도우미 밖</span></li>
+    <li>편성 결과 점검 <span>편성 뒤</span></li>
+  </ol>
+
+  <section class="step">
+    <h2><span class="no">1</span>자료 넣기 <small>편성 전 · 작년엔 2월 2~5일쯤 다 모임</small></h2>
+    <p>아래 다섯 가지를 받는 대로 바로 밑 칸에 끌어다 놓으세요. 한 번에 넣어도, 받을 때마다 하나씩 넣어도 됩니다. 날짜는 작년 기준입니다.</p>
     <ul class="prep">
-      <li><b>학급 학생명부</b> 담임 각자, 반마다 한글 파일 1개(.hwp·.hwpx). 번호·이름만 있으면 됩니다. 남녀는 번호로 정합니다(아래에서 올해 번호 순서 선택). 나이스 명부 엑셀을 넣어도 됩니다.</li>
+      <li><b>학급 학생명부</b> 담임 각자, 반마다 한글 파일 1개(.hwp·.hwpx). 번호·이름만 있으면 됩니다. 남녀는 번호로 정합니다(2단계에서 올해 번호 순서 선택). 나이스 명부 엑셀을 넣어도 됩니다.</li>
       <li><b>영어반 파일</b> 영어부장이 담임에게 보냄 <span class="when">· 작년 2월 5일(편성 기간 중)</span> · <a href="https://jrk7240-arch.github.io/apps/banpyeon/example-english.xlsx" download="작년 영어반 파일 예시.xlsx">작년 파일 예시</a></li>
       <li><b>성적 파일</b> 2학년은 6개: 1·2학기 수학 단원평가 2개 + 1·2학기 중간·기말 정기시험 4개. 1학년은 1·2학기 수학 단원평가 2개만. <span class="when">· 2학기 기말 결과는 12월 말</span></li>
       <li><b>중/일 희망</b> 2학년만(3학년부터 중국어·일본어 수업). 반별 한글 파일 그대로 넣으면 됩니다. <span class="when">· 작년 11월 17일 가통, 11월 25일 회신</span></li>
       <li><b>분리 요청 설문 결과</b> e알리미 설문 엑셀 <span class="when">· 작년 1월 23~29일 조사, 2월 2일 받음</span> · <a href="https://jrk7240-arch.github.io/apps/banpyeon/example-survey.xlsx" download="작년 분리 요청 설문 예시.xlsx">작년 파일 예시</a></li>
-      <li><b>편성 결과 엑셀</b> 맨 마지막에 넣습니다. 김유하 선생님 프로그램에서 편성을 마친 뒤 「엑셀로 내보내기」를 누르면 나오는 파일(분반결과 칸에 A·B·C·D가 채워진 것)입니다. 프로그램이 따지지 않는 ★생활·교직원 자녀와 분리 위반을 다시 확인하려고 넣습니다.</li>
     </ul>
     <p class="muted">예시 파일의 학생 이름은 지어낸 것입니다.</p>
-  </section>
-
-  <section>
     <label class="drop" id="drop">
-      <strong>파일을 모두 여기에 끌어다 놓으세요</strong>
-      <span class="muted">한 번에 여러 개를 넣어도 되고, 어떤 파일인지 알아서 구분합니다</span>
+      <strong>위 다섯 가지 파일을 여기에 끌어다 놓으세요</strong>
+      <span class="muted">어떤 파일인지 알아서 구분합니다 · 눌러서 고를 수도 있습니다</span>
       <input type="file" id="fileIn" multiple accept=".xlsx,.xls,.ods,.csv,.hwp,.hwpx" class="hidden">
     </label>
     <ul class="files" id="fileList"></ul>
   </section>
 
-  <section id="secStudents">
-    <h2>학생 자료 만들기</h2>
-    <div id="stuBody"><p class="muted">학급 학생명부(한글)나 나이스 명부를 넣으면 나타납니다.</p></div>
+  <section class="step" id="secStudents">
+    <h2><span class="no">2</span>학생 자료 확인하고 엑셀 받기</h2>
+    <p>넣은 파일을 합친 학생 표입니다. 노란 빈칸을 채우고, 수업 태도·생활지도로 고르게 나눠야 할 학생은 ★생활, 교직원 자녀는 표시해 주세요. 다 되면 엑셀을 받습니다. 이 엑셀은 4단계에서 반편성 프로그램에 넣습니다.</p>
+    <div id="stuBody"><p class="empty-step">1단계에서 학급 학생명부를 넣으면 나타납니다.</p></div>
   </section>
 
-  <section id="secPairs">
-    <h2>분리 요청 정리</h2>
-    <div id="pairBody"><p class="muted">명부를 넣은 뒤 분리 요청 설문 결과를 넣으면 나타납니다.</p></div>
+  <section class="step" id="secPairs">
+    <h2><span class="no">3</span>분리 쌍 확인하고 엑셀 받기</h2>
+    <p>학부모 설문에서 찾은 '떨어뜨릴 학생'과 교직원 자녀 쌍입니다. 노란 줄(확인 필요)만 보고 체크하거나 고르면 됩니다. 선생님이 따로 아는 분리 쌍(학폭·쌍둥이 등)은 아래에서 직접 더합니다. 다 되면 엑셀을 받아 4단계에서 넣습니다.</p>
+    <div id="pairBody"><p class="empty-step">1단계에서 학급 학생명부를 넣으면 나타납니다. 분리 요청 설문 결과까지 넣으면 학부모 요청이 채워집니다.</p></div>
   </section>
 
-  <section id="secResult">
-    <h2>편성 결과 점검</h2>
-    <div id="resBody"><p class="muted">반편성 프로그램에서 편성을 마치고 「엑셀로 내보내기」로 받은 파일을 넣으면, 새 반별 현황과 분리 위반을 보여 줍니다.</p></div>
+  <section class="step">
+    <h2><span class="no">4</span>반편성 프로그램에서 편성 <small>도우미 밖에서</small></h2>
+    <ol class="howto">
+      <li>김유하 선생님의 <a href="https://banpyeonseong.vercel.app" target="_blank" rel="noopener">반편성 프로그램</a>을 엽니다.</li>
+      <li>① 기본 설정을 고르고, ② 칸에 2단계 학생 자료 엑셀을 넣습니다.</li>
+      <li>「분리 쌍」 화면의 「분리 엑셀 불러오기」로 3단계 분리 엑셀을 넣습니다.</li>
+      <li>「분리 학생 자동 배치」, 「나머지 자동 채우기」를 차례로 누른 뒤, 학년 협의를 하며 카드를 끌어 조정합니다.</li>
+      <li>끝나면 「엑셀로 내보내기」로 결과 엑셀을 받아 5단계에 넣습니다. 제출용 한글 서식도 이 프로그램에서 받습니다.</li>
+    </ol>
+  </section>
+
+  <section class="step" id="secResult">
+    <h2><span class="no">5</span>편성 결과 점검 <small>편성 뒤 · 제출 전</small></h2>
+    <p>4단계에서 받은 결과 엑셀을 넣으면 새 반마다 인원·남녀·★생활·교직원 자녀·학력을 세고, 분리 위반을 찾습니다. 프로그램이 따지지 않는 ★생활을 여기서 맞춘 뒤 제출하세요.</p>
+    <label class="drop" id="drop2">
+      <strong>결과 엑셀을 여기에 끌어다 놓으세요</strong>
+      <span class="muted">반편성 프로그램 「엑셀로 내보내기」로 받은 파일(분반결과 칸에 A·B·C·D가 있는 것)</span>
+      <input type="file" id="fileIn2" accept=".xlsx,.xls" class="hidden">
+    </label>
+    <div id="resBody"></div>
   </section>
 
   <footer>
@@ -501,7 +539,7 @@ function noteOut(s){ return [s.star ? '★생활지도' : '', s.staff ? '교직�
 /* ---------- 학생 자료 화면 ---------- */
 function renderStudents(list){
   const box = $('stuBody');
-  if (!list.length){ box.innerHTML = '<p class="muted">학급 학생명부(한글)나 나이스 명부를 넣으면 나타납니다.</p>'; return; }
+  if (!list.length){ box.innerHTML = '<p class="empty-step">1단계에서 학급 학생명부를 넣으면 나타납니다.</p>'; return; }
   const g = S.grade;
   const bans = [...new Set(list.map(s => s.ban))];
   const missCount = {}; let missStu = 0;
@@ -643,7 +681,7 @@ function uniq(pairs){ const m = new Map(); pairs.forEach(p => { const k = pairKe
 
 function renderPairs(list, pairs){
   const box = $('pairBody');
-  if (!list.length){ box.innerHTML = '<p class="muted">명부를 넣은 뒤 분리 요청 설문 결과를 넣으면 나타납니다.</p>'; return; }
+  if (!list.length){ box.innerHTML = '<p class="empty-step">1단계에서 학급 학생명부를 넣으면 나타납니다. 분리 요청 설문 결과까지 넣으면 학부모 요청이 채워집니다.</p>'; return; }
   const inc = pairs.filter(p => p.include), chk = pairs.filter(p => !p.include && p.status !== '자동');
   const noBirth = !list.some(s => s.birth);
   box.innerHTML = `
@@ -696,7 +734,7 @@ function renderPairs(list, pairs){
 function renderResult(pairs){
   const box = $('resBody');
   const res = S.files.find(f => f.kind === '편성 결과');
-  if (!res){ box.innerHTML = '<p class="muted">반편성 프로그램에서 편성을 마치고 「엑셀로 내보내기」로 받은 파일을 넣으면, 새 반별 현황과 분리 위반을 보여 줍니다.</p>'; return; }
+  if (!res){ box.innerHTML = ''; return; }
   const stu = [];
   res.data.segs.forEach(({hd, body}) => body.forEach(r => {
     const g = k => hd.col[k] !== undefined ? clean(r[hd.col[k]]) : '';
@@ -720,11 +758,14 @@ function renderResult(pairs){
   const viol = [...pk.values()].filter(([a,b]) => byId.get(a) && byId.get(b) && byId.get(a).cls && byId.get(a).cls === byId.get(b).cls);
   const staffSame = classes.filter(c => stu.filter(s => s.cls===c && /교직원\s*자녀/.test(s.note)).length > 1);
 
+  const ri = S.files.indexOf(res);
   box.innerHTML = `
-  <p class="muted">김유하 선생님 프로그램에서 편성을 마친 뒤 「엑셀로 내보내기」로 받은 파일입니다. 프로그램이 따지지 않는 ★생활·교직원 자녀를 여기서 확인합니다.</p>
+  <ul class="files"><li><span class="tag">편성 결과</span> ${esc(res.name)} <span class="muted">${esc(res.info)}</span>
+    <button class="sub" data-del="${ri}" style="min-height:32px;padding:0 12px;margin-left:8px">빼기</button></li></ul>
+  ${pk.size ? '' : '<p class="bad">분리 쌍이 없어 분리 위반은 못 봤습니다. 1단계에 설문을 넣거나, 3단계 분리 엑셀을 위 칸에 같이 넣어 주세요.</p>'}
   <div class="sum">
     <span>${unassigned.length ? '<span class="bad">미배정 ' + unassigned.length + '명</span>' : '<span class="ok">미배정 없음</span>'}</span>
-    <span>${pk.size ? (viol.length ? '<span class="bad">분리 위반 ' + viol.length + '건</span>' : '<span class="ok">분리 위반 없음 (' + pk.size + '쌍 확인)</span>') : '<span class="muted">분리 쌍이 없어 위반은 못 봤습니다. 분리 엑셀도 같이 넣어 주세요.</span>'}</span>
+    <span>${pk.size ? (viol.length ? '<span class="bad">분리 위반 ' + viol.length + '건</span>' : '<span class="ok">분리 위반 없음 (' + pk.size + '쌍 확인)</span>') : ''}</span>
     ${staffSame.length ? '<span class="bad">교직원 자녀가 같은 반: ' + staffSame.join(', ') + '반</span>' : ''}
   </div>
   <div class="scroll"><table class="tbl">
@@ -738,9 +779,9 @@ function renderResult(pairs){
 
 /* ---------- 파일 목록 ---------- */
 function renderFiles(){
-  $('fileList').innerHTML = S.files.map((f,i) => `<li><span class="tag ${/오류|알 수 없음/.test(f.kind)?'bad':''}">${esc(f.kind)}</span> ${esc(f.name)} <span class="muted">${esc([f.info, f.matched].filter(Boolean).join(' · '))}</span>
+  $('fileList').innerHTML = S.files.map((f,i) => f.kind === '편성 결과' ? '' : `<li><span class="tag ${/오류|알 수 없음/.test(f.kind)?'bad':''}">${esc(f.kind)}</span> ${esc(f.name)} <span class="muted">${esc([f.info, f.matched].filter(Boolean).join(' · '))}</span>
     <button class="sub" data-del="${i}" style="min-height:32px;padding:0 12px;margin-left:8px">빼기</button></li>`).join('');
-  $('fileList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.files.splice(+b.dataset.del, 1); renderAll(); });
+  document.querySelectorAll('#fileList [data-del], #resBody [data-del]').forEach(b => b.onclick = () => { S.files.splice(+b.dataset.del, 1); renderAll(); });
 }
 function renderAll(){
   const list = buildStudents();
@@ -748,11 +789,13 @@ function renderAll(){
   renderStudents(list); renderPairs(list, pairs); renderResult(pairs); renderFiles();
 }
 
-const drop = $('drop');
-['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('on'); }));
-['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('on'); }));
-drop.addEventListener('drop', e => readFiles([...e.dataTransfer.files]));
-$('fileIn').addEventListener('change', e => { readFiles([...e.target.files]); e.target.value = ''; });
+[['drop','fileIn'], ['drop2','fileIn2']].forEach(([d, inp]) => {
+  const drop = $(d);
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('on'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('on'); }));
+  drop.addEventListener('drop', e => readFiles([...e.dataTransfer.files]));
+  $(inp).addEventListener('change', e => { readFiles([...e.target.files]); e.target.value = ''; });
+});
 window.__helper = {S, readFiles, renderAll};
 </script>
 </body>
