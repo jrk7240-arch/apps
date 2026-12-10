@@ -97,7 +97,7 @@ footer p{margin:0}
     <strong>프로그램만으로 부족해서 따로 만든 부분</strong>
     <ul>
       <li>학생 자료 엑셀 11칸을 담임이 직접 채워야 함 → 학급 학생명부(한글)·영어반·성적 파일을 합쳐 자동으로 만듭니다.</li>
-      <li>학부모 분리 요청은 문장으로 오는데 프로그램은 학번 쌍을 요구함 → 설문 결과에서 이름을 찾아 바꿔 줍니다. 교직원 자녀 쌍도 자동으로 잡습니다.</li>
+      <li>학부모 분리 요청은 문장으로 오는데 프로그램은 학번 쌍을 요구함 → 설문 결과에서 이름을 찾아 바꿔 줍니다. 교직원 자녀·쌍둥이·같은 학년 동명이인도 분리 쌍으로 자동으로 잡습니다.</li>
       <li>추진계획의 '수업 태도·생활 고려 학생 균등 배분'을 따지지 않음 → 생활지도 표시(★)를 달고, 편성 뒤 반별 수를 점검합니다.</li>
       <li>아직 실제로 써 본 적이 없음 → 편성 결과 엑셀로 인원·남녀·분리 위반을 다시 확인합니다.</li>
       <li>「함께 편성」은 개인 중계 서버를 거침 → 우리 학년은 협의 때 PC 한 대를 큰 화면에 띄워 같이 편성합니다. 교우 쌍(같은 반 희망)은 추진계획에 없어 넣지 않습니다.</li>
@@ -136,13 +136,13 @@ footer p{margin:0}
 
   <section class="step" id="secStudents">
     <h2><span class="no">2</span>학생 자료 확인하고 엑셀 받기</h2>
-    <p>넣은 파일을 합친 학생 표입니다. 노란 빈칸을 채우고, 수업 태도·생활지도로 고르게 나눠야 할 학생은 ★생활, 교직원 자녀는 표시해 주세요. 다 되면 엑셀을 받습니다. 이 엑셀은 4단계에서 반편성 프로그램에 넣습니다.</p>
+    <p>넣은 파일을 합친 학생 표입니다. 노란 빈칸을 채우고, 수업 태도·생활지도로 고르게 나눠야 할 학생은 ★생활, 교직원 자녀와 쌍둥이는 표시해 주세요. 쌍둥이를 표시하면 3단계에서 같은 성의 쌍둥이끼리 분리 쌍이 자동으로 생깁니다. 다 되면 엑셀을 받습니다. 이 엑셀은 4단계에서 반편성 프로그램에 넣습니다.</p>
     <div id="stuBody"><p class="empty-step">1단계에서 학급 학생명부를 넣으면 나타납니다.</p></div>
   </section>
 
   <section class="step" id="secPairs">
     <h2><span class="no">3</span>분리 쌍 확인하고 엑셀 받기</h2>
-    <p>학부모 설문에서 찾은 '떨어뜨릴 학생'과 교직원 자녀 쌍입니다. 노란 줄(확인 필요)만 보고 체크하거나 고르면 됩니다. 선생님이 따로 아는 분리 쌍(학폭·쌍둥이 등)은 아래에서 직접 더합니다. 다 되면 엑셀을 받아 4단계에서 넣습니다. 받아 둔 분리 엑셀을 1단계에 다시 넣으면 이어서 고칠 수 있습니다.</p>
+    <p>학부모 설문에서 찾은 '떨어뜨릴 학생'과 교직원 자녀 쌍입니다. 노란 줄(확인 필요)만 보고 체크하거나 고르면 됩니다. 같은 학년의 동명이인과 2단계에서 표시한 쌍둥이는 자동으로 들어갑니다. 선생님이 따로 아는 분리 쌍(학폭 등)은 아래에서 직접 더합니다. 다 되면 엑셀을 받아 4단계에서 넣습니다. 받아 둔 분리 엑셀을 1단계에 다시 넣으면 이어서 고칠 수 있습니다.</p>
     <div id="pairBody"><p class="empty-step">1단계에서 학급 학생명부를 넣으면 나타납니다. 분리 요청 설문 결과까지 넣으면 학부모 요청이 채워집니다.</p></div>
   </section>
 
@@ -466,7 +466,7 @@ function buildStudents(){
     else if (old.name !== s.name) conflicts.set(fname, (conflicts.get(fname) || 0) + 1); // 다른 학생이면 섞지 않음
     else for (const f of ['sex','birth','eng','lang','level','note']) if (!old[f] && s[f]) old[f] = s[f];
   };
-  const blank = () => ({sex:'', birth:'', eng:'', lang:'', level:'', note:'', star:false, staff:false, scores:{}});
+  const blank = () => ({sex:'', birth:'', eng:'', lang:'', level:'', note:'', star:false, staff:false, twin:false, scores:{}});
   rosters.forEach(f => {
     if (f.data.list){ // 한글 명부
       votes[f.data.grade] = (votes[f.data.grade] || 0) + f.data.list.length;
@@ -488,6 +488,7 @@ function buildStudents(){
         let n = clean(r[hd.col.note]);
         if (/★\s*생활/.test(n)){ s.star = true; n = n.replace(/★\s*생활지도?/g,''); }
         if (/교직원\s*자녀/.test(n)){ s.staff = true; n = n.replace(/교직원\s*자녀/g,''); }
+        if (/쌍둥이/.test(n)){ s.twin = true; n = n.replace(/쌍둥이/g,''); }
         s.note = n.replace(/^[\s;,·]+|[\s;,·]+$/g,'').replace(/[;,·]\s*[;,·]/g,'; ');
       }
       put(s, f.name);
@@ -547,7 +548,7 @@ const needLang = () => S.grade === 2;
 const missing = s => ['sex','eng', ...(needLang() ? ['lang'] : []), 'level'].filter(k => !s[k]);
 const FIELD_NAME = {sex:'남녀', eng:'영어반', lang:'중/일', level:'학력'};
 const stuId = s => (S.grade || 0) * 1000 + s.ban * 100 + s.no;
-function noteOut(s){ return [s.star ? '★생활지도' : '', s.staff ? '교직원 자녀' : '', s.note].filter(Boolean).join('; '); }
+function noteOut(s){ return [s.star ? '★생활지도' : '', s.staff ? '교직원 자녀' : '', s.twin ? '쌍둥이' : '', s.note].filter(Boolean).join('; '); }
 
 /* ---------- 학생 자료 화면 ---------- */
 function renderStudents(list){
@@ -572,7 +573,7 @@ function renderStudents(list){
   <div class="sum">
     <span><b>${list.length}</b>명 (${bans.length}개 반)</span>
     <span>남 <b>${list.filter(s=>s.sex==='남').length}</b> · 여 <b>${list.filter(s=>s.sex==='여').length}</b></span>
-    <span>★생활 <b>${list.filter(s => s.star).length}</b> · 교직원 자녀 <b>${list.filter(s => s.staff).length}</b></span>
+    <span>★생활 <b>${list.filter(s => s.star).length}</b> · 교직원 자녀 <b>${list.filter(s => s.staff).length}</b> · 쌍둥이 <b>${list.filter(s => s.twin).length}</b></span>
     <span>${missStu ? '<span class="bad">빈칸 있는 학생 ' + missStu + '명</span> (' + Object.entries(missCount).map(([k,v]) => FIELD_NAME[k] + ' ' + v).join(', ') + ')' : '<span class="ok">빈칸 없음</span>'}</span>
   </div>
   <div><strong>성적 파일</strong> <span class="muted">시험마다 학생 평균을 낸 뒤, 그 평균들을 다시 평균해 학력을 정합니다.</span>
@@ -583,7 +584,7 @@ function renderStudents(list){
     <span class="muted">학력 기준(평균 점수 이상): 4 <input type="number" data-cut="4" value="${S.cut[4]}"> 3 <input type="number" data-cut="3" value="${S.cut[3]}"> 2 <input type="number" data-cut="2" value="${S.cut[2]}"> 1 <input type="number" data-cut="1" value="${S.cut[1]}"> 그 아래 P</span>
   </div>
   <div class="scroll"><table class="tbl" id="stuTbl">
-    <thead><tr><th>반</th><th>번호</th><th>이름</th><th>남녀</th><th>영어반</th>${L ? '<th>중/일</th>' : ''}<th>평균</th><th>학력</th><th title="수업 태도·생활지도 고려 학생">★생활</th><th>교직원 자녀</th><th>비고</th></tr></thead>
+    <thead><tr><th>반</th><th>번호</th><th>이름</th><th>남녀</th><th>영어반</th>${L ? '<th>중/일</th>' : ''}<th>평균</th><th>학력</th><th title="수업 태도·생활지도 고려 학생">★생활</th><th>교직원 자녀</th><th title="체크한 같은 성 학생끼리 다른 반으로 나눔">쌍둥이</th><th>비고</th></tr></thead>
     <tbody>${shown.map(s => rowHtml(s, L)).join('')}</tbody>
   </table></div>
   <div class="bar">
@@ -616,6 +617,7 @@ function rowHtml(s, L){
     ${td('level', sel('level', s.level, LV))}
     <td><input type="checkbox" data-f="star" ${s.star?'checked':''} aria-label="★생활"></td>
     <td><input type="checkbox" data-f="staff" ${s.staff?'checked':''} aria-label="교직원 자녀"></td>
+    <td><input type="checkbox" data-f="twin" ${s.twin?'checked':''} aria-label="쌍둥이"></td>
     <td><input type="text" data-f="note" value="${esc(s.note)}"></td></tr>`;
 }
 function downloadStudents(list){
@@ -637,10 +639,24 @@ function buildPairs(list){
   const byName = {}; list.forEach(s => (byName[s.name] = byName[s.name] || []).push(s));
   const given = {}; list.forEach(s => { if (s.name.length === 3){ const g = s.name.slice(1); (given[g] = given[g] || []).push(s); } });
 
+  /* 같은 학년 동명이인: 이름이 똑같으면 무조건 다른 반 */
+  Object.values(byName).filter(g => g.length > 1).forEach(g => combos(g).forEach(([a,b]) =>
+    out.push({a, b, src:'동명이인', status:'자동', text:'같은 학년에 이름이 똑같은 학생. 같은 반이 되면 헷갈려 다른 반으로 나눔'})));
+  /* 쌍둥이: 2단계에서 표시한 학생 중 성이 같은 학생끼리 */
+  const twSur = {}; list.filter(s => s.twin).forEach(s => (twSur[s.name[0]] = twSur[s.name[0]] || []).push(s));
+  Object.values(twSur).forEach(g => {
+    if (g.length < 2) return;
+    const sure = g.length <= 3; // 쌍둥이(2명)·세쌍둥이(3명)는 그대로, 같은 성 쌍둥이가 두 집 이상이면 확인
+    combos(g).forEach(([a,b]) => out.push({a, b, src:'쌍둥이', status: sure ? '자동' : '확인 필요(어느 집 쌍둥이인지)',
+      text: sure ? '2단계에서 쌍둥이로 표시함. 부모가 같은 반을 원하면 체크를 빼세요' : '같은 성 쌍둥이 표시가 ' + g.length + '명이라 짝을 알 수 없음. 실제 쌍둥이 짝만 체크'}));
+  });
+  list.filter(s => s.twin && !(twSur[s.name[0]].length > 1)).forEach(s =>
+    out.push({a:s, b:null, src:'쌍둥이', status:'짝 없음', text:'쌍둥이로 표시했는데 같은 성으로 표시한 학생이 없음. 짝도 쌍둥이로 표시하거나 아래에서 직접 넣기'}));
+  const twMarked = new Set(list.filter(s => s.twin).map(s => s.ban + '-' + s.no));
   const tw = {};
   list.forEach(s => { if (s.birth){ const k = s.name[0] + s.birth; (tw[k] = tw[k] || []).push(s); } });
-  Object.values(tw).filter(g => g.length > 1).forEach(g => combos(g).forEach(([a,b]) =>
-    out.push({a, b, src:'쌍둥이', status:'확인 필요(쌍둥이인지)', text:'같은 성·같은 생년월일. 쌍둥이가 맞고 부모가 분리를 원하면 체크'})));
+  Object.values(tw).filter(g => g.length > 1 && !g.every(s => twMarked.has(s.ban + '-' + s.no))).forEach(g => combos(g).forEach(([a,b]) =>
+    out.push({a, b, src:'쌍둥이', status:'확인 필요(쌍둥이인지)', text:'같은 성·같은 생년월일. 쌍둥이가 맞으면 2단계에서 쌍둥이로 표시하거나 여기서 체크'})));
   const st = list.filter(s => s.staff);
   if (st.length > 1) combos(st).forEach(([a,b]) => out.push({a, b, src:'교직원 자녀', status:'자동', text:'추진계획: 교직원 자녀 2명 이상이면 학급을 달리함'}));
 
@@ -715,7 +731,7 @@ function renderPairs(list, pairs){
   const noBirth = !list.some(s => s.birth);
   box.innerHTML = `
   <div class="sum"><span>넣을 쌍 <b>${uniq(inc).length}</b></span><span>${chk.length ? '<span class="bad">확인할 것 ' + chk.length + '건</span>' : '<span class="ok">확인할 것 없음</span>'}</span></div>
-  ${noBirth ? '<p class="muted">한글 명부에는 생년월일이 없어 쌍둥이는 자동으로 찾지 않습니다. 쌍둥이는 아래에서 직접 넣어 주세요.</p>' : ''}
+  ${noBirth && !list.some(s => s.twin) ? '<p class="muted">한글 명부에는 생년월일이 없어 쌍둥이를 스스로 찾지 못합니다. 2단계 표의 「쌍둥이」 칸에 체크하면 여기에 자동으로 들어옵니다.</p>' : ''}
   ${pairs.length ? `<div class="scroll"><table class="tbl" id="pairTbl">
     <thead><tr><th>넣기</th><th>요청 학생</th><th>떨어뜨릴 학생</th><th>출처</th><th>상태</th><th>원문</th></tr></thead>
     <tbody>${pairs.map(p => `<tr data-id="${esc(p.id)}" class="${!p.include && p.status!=='자동' ? 'miss':''}">
@@ -729,7 +745,7 @@ function renderPairs(list, pairs){
   <div class="bar">
     <input type="text" id="mA" list="stuList" placeholder="학생 이름">
     <input type="text" id="mB" list="stuList" placeholder="떨어뜨릴 학생 이름">
-    <select id="mSrc"><option>학부모</option><option>교사</option><option>학폭</option><option>쌍둥이</option><option>기타</option></select>
+    <select id="mSrc"><option>학부모</option><option>교사</option><option>학폭</option><option>쌍둥이</option><option>동명이인</option><option>기타</option></select>
     <button class="sub" id="mAdd">쌍 추가</button>
     <datalist id="stuList">${list.map(s => `<option value="${S.grade||''}-${s.ban} ${esc(s.name)}">`).join('')}</datalist>
   </div>
@@ -773,7 +789,7 @@ function renderResult(pairs){
   const classes = [...new Set(stu.map(s => s.cls).filter(Boolean))].sort();
   const items = [
     ['인원', s => true], ['남', s => s.sex==='남'], ['여', s => s.sex==='여'], ['★생활', s => /★\s*생활/.test(s.note)],
-    ['교직원 자녀', s => /교직원\s*자녀/.test(s.note)],
+    ['교직원 자녀', s => /교직원\s*자녀/.test(s.note)], ['쌍둥이', s => /쌍둥이/.test(s.note)],
     ...(stu.some(s => s.lang) ? [['중', s => s.lang==='중'], ['일', s => s.lang==='일']] : []),
     ['학력 4', s => s.level==='4'], ['학력 1', s => s.level==='1'], ['P', s => s.level==='P']
   ];
@@ -785,6 +801,7 @@ function renderResult(pairs){
   pairs.filter(p => p.include).forEach(p => pk.set(pairKey(stuId(p.a), stuId(p.b)), [stuId(p.a), stuId(p.b), p.src]));
   S.files.filter(f => f.kind === '분리 쌍').forEach(f => f.data.segs.forEach(({hd, body}) => body.forEach(r => { const a = int(r[hd.col.p1]), b = int(r[hd.col.p2]); if (a && b && !pk.has(pairKey(a,b))) pk.set(pairKey(a,b), [a,b,'분리 엑셀']); })));
   const viol = [...pk.values()].filter(([a,b]) => byId.get(a) && byId.get(b) && byId.get(a).cls && byId.get(a).cls === byId.get(b).cls);
+  const nameSame = classes.flatMap(c => { const m = {}; stu.filter(s => s.cls===c).forEach(s => (m[s.name] = m[s.name] || 0, m[s.name]++)); return Object.keys(m).filter(n => m[n] > 1).map(n => c + '반 ' + n); });
   const staffSame = classes.filter(c => stu.filter(s => s.cls===c && /교직원\s*자녀/.test(s.note)).length > 1);
 
   const ri = S.files.indexOf(res);
@@ -796,6 +813,7 @@ function renderResult(pairs){
     <span>${unassigned.length ? '<span class="bad">미배정 ' + unassigned.length + '명</span>' : '<span class="ok">미배정 없음</span>'}</span>
     <span>${pk.size ? (viol.length ? '<span class="bad">분리 위반 ' + viol.length + '건</span>' : '<span class="ok">분리 위반 없음 (' + pk.size + '쌍 확인)</span>') : ''}</span>
     ${staffSame.length ? '<span class="bad">교직원 자녀가 같은 반: ' + staffSame.join(', ') + '반</span>' : ''}
+    ${nameSame.length ? '<span class="bad">같은 반에 동명이인: ' + esc(nameSame.join(', ')) + '</span>' : ''}
   </div>
   <div class="scroll"><table class="tbl">
     <thead><tr><th>새 반</th>${items.map(([n]) => `<th>${n}</th>`).join('')}</tr></thead>
