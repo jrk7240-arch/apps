@@ -138,7 +138,7 @@ footer p{margin:0}
 
   <section class="step" id="secPairs">
     <h2><span class="no">3</span>분리 쌍 확인하고 엑셀 받기</h2>
-    <p>학부모 설문에서 찾은 '떨어뜨릴 학생'과 교직원 자녀 쌍입니다. 노란 줄(확인 필요)만 보고 체크하거나 고르면 됩니다. 선생님이 따로 아는 분리 쌍(학폭·쌍둥이 등)은 아래에서 직접 더합니다. 다 되면 엑셀을 받아 4단계에서 넣습니다.</p>
+    <p>학부모 설문에서 찾은 '떨어뜨릴 학생'과 교직원 자녀 쌍입니다. 노란 줄(확인 필요)만 보고 체크하거나 고르면 됩니다. 선생님이 따로 아는 분리 쌍(학폭·쌍둥이 등)은 아래에서 직접 더합니다. 다 되면 엑셀을 받아 4단계에서 넣습니다. 받아 둔 분리 엑셀을 1단계에 다시 넣으면 이어서 고칠 수 있습니다.</p>
     <div id="pairBody"><p class="empty-step">1단계에서 학급 학생명부를 넣으면 나타납니다. 분리 요청 설문 결과까지 넣으면 학부모 요청이 채워집니다.</p></div>
   </section>
 
@@ -387,6 +387,7 @@ function addHwp(name, paras){
 async function readFiles(list){
   if (!window.XLSX){ alert('파일 읽기 도구를 불러오지 못했습니다. 인터넷에 연결된 상태에서 다시 열어 주세요.'); return; }
   for (const f of list){
+    S.files = S.files.filter(x => x.name !== f.name); // 같은 파일을 다시 넣으면 새것으로 바꿈
     try {
       const buf = await f.arrayBuffer(); const ext = f.name.split('.').pop().toLowerCase();
       if (ext === 'hwp') addHwp(f.name, await hwpParas(buf));
@@ -419,7 +420,7 @@ function addBook(name, sheets){
   if (has(s => s.hd.col.assign !== undefined && s.body.some(r => clean(r[s.hd.col.assign])))){
     rec.kind = '편성 결과'; rec.data = {segs};
   } else if (has(s => s.hd.col.p1 !== undefined && s.hd.col.p2 !== undefined)){
-    rec.kind = '분리 쌍'; rec.data = {segs}; rec.info = '결과 점검에 씀';
+    rec.kind = '분리 쌍'; rec.data = {segs}; rec.info = '';
   } else if (has(s => s.hd.col.sex !== undefined && s.hd.col.name !== undefined)){
     rec.kind = '학생 명부'; rec.data = {segs}; rec.info = '';
   } else if (has(s => s.hd.col.name !== undefined && colsWhere(s.body, isEng).length)){
@@ -454,16 +455,18 @@ function buildStudents(){
   const hwpBoys = rosters.map(f => f.data.boysFirst).find(v => v !== null && v !== undefined);
   if (S.boysFirst === null && hwpBoys !== undefined) S.boysFirst = hwpBoys;
   const boysFirst = S.boysFirst !== false;
-  const put = s => {
+  const conflicts = new Map(); // 파일 이름 → 같은 반·번호에 이름이 다른 학생 수
+  const put = (s, fname) => {
     const k = keyOf(s.ban, s.no), old = map.get(k);
     if (!old) map.set(k, s);
+    else if (old.name !== s.name) conflicts.set(fname, (conflicts.get(fname) || 0) + 1); // 다른 학생이면 섞지 않음
     else for (const f of ['sex','birth','eng','lang','level','note']) if (!old[f] && s[f]) old[f] = s[f];
   };
   const blank = () => ({sex:'', birth:'', eng:'', lang:'', level:'', note:'', star:false, staff:false, scores:{}});
   rosters.forEach(f => {
     if (f.data.list){ // 한글 명부
       votes[f.data.grade] = (votes[f.data.grade] || 0) + f.data.list.length;
-      f.data.list.forEach(x => put({...blank(), ban:f.data.ban, no:x.no, name:x.name, sexAuto:true}));
+      f.data.list.forEach(x => put({...blank(), ban:f.data.ban, no:x.no, name:x.name, sexAuto:true}, f.name));
       return;
     }
     let cnt = 0;
@@ -483,8 +486,12 @@ function buildStudents(){
         if (/교직원\s*자녀/.test(n)){ s.staff = true; n = n.replace(/교직원\s*자녀/g,''); }
         s.note = n.replace(/^[\s;,·]+|[\s;,·]+$/g,'').replace(/[;,·]\s*[;,·]/g,'; ');
       }
-      put(s);
+      put(s, f.name);
     }));
+  });
+  rosters.forEach(f => {
+    f.bad = conflicts.has(f.name);
+    f.matched = f.bad ? '같은 반·번호에 이름이 다른 학생 ' + conflicts.get(f.name) + '명은 넣지 않음(먼저 넣은 명부를 씀). 옛 명부면 빼 주세요' : '';
   });
   const gv = Object.entries(votes).sort((a,b) => b[1]-a[1])[0];
   S.grade = S.gradeSel ? +S.gradeSel : gv ? +gv[0] : null;
@@ -518,6 +525,8 @@ function buildStudents(){
       apply(s, r, seg);
     }));
     f.matched = (f.kind === '성적' ? '점수 ' : '') + ok + '명 연결' + (miss ? ', 명부에 없는 ' + miss + '명(아직 안 넣은 반·전출 등)' : '');
+    f.bad = !ok && list.length > 0;
+    if (f.bad) f.matched = '한 명도 연결하지 못했습니다(그 반 명부를 아직 안 넣었거나, ' + f.kind + ' 파일이 아님)';
   });
 
   list.forEach(s => {
@@ -545,7 +554,7 @@ function renderStudents(list){
   const missCount = {}; let missStu = 0;
   list.forEach(s => { const m = missing(s); if (m.length) missStu++; m.forEach(k => missCount[k] = (missCount[k]||0)+1); });
   const shown = list.filter(s => (S.filter.ban === 'all' || String(s.ban) === S.filter.ban) && (!S.filter.missOnly || missing(s).length));
-  const got = new Set(S.files.filter(f => f.kind === '성적').map(f => f.label));
+  const got = new Set(S.files.filter(f => f.kind === '성적' && !f.bad).map(f => f.label));
   const items = SCORE_ITEMS[g] || SCORE_ITEMS[2];
   const autoSex = list.some(s => s.sexAuto);
   const L = needLang();
@@ -666,6 +675,22 @@ function buildPairs(list){
     f.matched = '분리 요청 ' + n + '건' + (none ? ', 요청 없음 ' + none + '줄' : '');
   });
   S.manualPairs.forEach(p => out.push({...p, status:'직접'}));
+  /* 전에 받아 둔 분리 엑셀을 다시 넣으면 그 쌍을 이어서 씀 */
+  const byId = new Map(list.map(s => [stuId(s), s]));
+  const have = new Set(out.filter(p => p.a && p.b).map(p => pairKey(stuId(p.a), stuId(p.b))));
+  S.files.filter(f => f.kind === '분리 쌍').forEach(f => {
+    let n = 0;
+    f.data.segs.forEach(({hd, body}) => {
+      const cs = hd.head.findIndex(h => /^출처/.test(h)), ct = hd.head.findIndex(h => /^원문/.test(h));
+      body.forEach(r => {
+        const a = byId.get(int(r[hd.col.p1])), b = byId.get(int(r[hd.col.p2]));
+        if (!a || !b || a === b) return;
+        const k = pairKey(stuId(a), stuId(b)); if (have.has(k)) return; have.add(k);
+        out.push({a, b, src: (cs >= 0 && clean(r[cs])) || '분리 엑셀', text: (ct >= 0 && clean(r[ct])) || '분리 엑셀에서 불러옴', status:'직접'}); n++;
+      });
+    });
+    f.matched = n ? n + '쌍을 3단계에 불러옴' : '';
+  });
   const seenId = {};
   out.forEach(p => {
     const base = p.src + '|' + (p.a ? keyOf(p.a.ban,p.a.no) : p.aLabel) + '|' + p.text.slice(0,40) + '|' + (p.cands ? p.cands.map(s=>keyOf(s.ban,s.no)).join(',') : (p.b ? keyOf(p.b.ban,p.b.no) : ''));
@@ -733,7 +758,7 @@ function renderPairs(list, pairs){
 /* ---------- 편성 결과 점검 ---------- */
 function renderResult(pairs){
   const box = $('resBody');
-  const res = S.files.find(f => f.kind === '편성 결과');
+  const res = S.files.filter(f => f.kind === '편성 결과').pop(); // 결과를 여러 번 넣으면 마지막 것
   if (!res){ box.innerHTML = ''; return; }
   const stu = [];
   res.data.segs.forEach(({hd, body}) => body.forEach(r => {
@@ -779,7 +804,7 @@ function renderResult(pairs){
 
 /* ---------- 파일 목록 ---------- */
 function renderFiles(){
-  $('fileList').innerHTML = S.files.map((f,i) => f.kind === '편성 결과' ? '' : `<li><span class="tag ${/오류|알 수 없음/.test(f.kind)?'bad':''}">${esc(f.kind)}</span> ${esc(f.name)} <span class="muted">${esc([f.info, f.matched].filter(Boolean).join(' · '))}</span>
+  $('fileList').innerHTML = S.files.map((f,i) => f.kind === '편성 결과' ? '' : `<li><span class="tag ${/오류|알 수 없음/.test(f.kind) || f.bad ?'bad':''}">${esc(f.kind)}</span> ${esc(f.name)} <span class="muted">${esc([f.info, f.matched].filter(Boolean).join(' · '))}</span>
     <button class="sub" data-del="${i}" style="min-height:32px;padding:0 12px;margin-left:8px">빼기</button></li>`).join('');
   document.querySelectorAll('#fileList [data-del], #resBody [data-del]').forEach(b => b.onclick = () => { S.files.splice(+b.dataset.del, 1); renderAll(); });
 }
