@@ -822,7 +822,7 @@ function renderResult(pairs){
     <tbody>${classes.map((c,i) => `<tr><td><b>${esc(c)}</b></td>${cnt[i].map((v,j) => `<td class="${spread[j] > 1 ? 'warn' : ''}">${v}</td>`).join('')}</tr>`).join('')}
     <tr><td class="muted">차이</td>${spread.map(v => `<td class="${v > 1 ? 'bad' : 'muted'}">${v}</td>`).join('')}</tr></tbody>
   </table></div>
-  <p class="muted">노란 칸은 반 사이 차이가 2명 이상인 항목입니다. 특히 ★생활은 프로그램이 따지지 않으니 여기서 맞춰 주세요.</p>
+  <p class="muted">표의 숫자는 새 반마다 해당하는 학생 수입니다(학력 4·학력 1·P는 그 학력 학생 수). 맨 아래 '차이'는 가장 많은 반과 가장 적은 반의 차이이고, 노란 칸은 그 차이가 2명 이상인 항목입니다. 특히 ★생활은 프로그램이 따지지 않으니 여기서 맞춰 주세요.</p>
   ${viol.length ? `<details open><summary>분리 위반 학생</summary><ul>${viol.map(([a,b,src]) => `<li>${esc(byId.get(a).cls)}반: ${esc(byId.get(a).name)} · ${esc(byId.get(b).name)} (${esc(src)})</li>`).join('')}</ul></details>` : ''}`;
 }
 
