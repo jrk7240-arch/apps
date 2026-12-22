@@ -1,0 +1,40 @@
+# 낚시 타이밍: 기상청 특보·국립해양조사원 만조·낚시지수를 30분마다 받아 fishing-data 가지의 official.json 에 적는다.
+# 공개 저장소(apps)에서만 돈다. 인증키는 저장소 비밀값 DATA_GO_KR_KEY 에만 있고 결과 파일에는 들어가지 않는다.
+name: fishing-official
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  push:
+    branches: [main]
+    paths: ["tools/fishing_official.py", ".github/workflows/fishing-official.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fishing-official
+  cancel-in-progress: false
+jobs:
+  official:
+    if: github.repository == 'jrk7240-arch/apps'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 공식 자료 받기
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          mkdir -p out
+          curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/fishing-data/official.json" -o out/prev.json || true
+          python tools/fishing_official.py out/prev.json out/official.json
+      - name: 결과 올리기
+        run: |
+          test -f out/official.json || exit 0
+          cd out && rm -f prev.json && git init -q -b fishing-data
+          git config user.name "fishing-official"
+          git config user.email "actions@users.noreply.github.com"
+          git add official.json && git commit -q -m "공식 자료 $(TZ=Asia/Seoul date '+%m-%d %H:%M')"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fishing-data
