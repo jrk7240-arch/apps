@@ -4,7 +4,7 @@
 @font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(font/Pretendard-Bold.subset.woff2) format("woff2")}
 @font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(font/Pretendard-ExtraBold.subset.woff2) format("woff2")}
 
-/* ===== 색·크기 기준(시안 A '벽에 거는 그림 세 점') ===== 1333×680에서 1rem = 10px, 글자는 16px 밑으로 줄지 않는다 */
+
 :root{--ink:#3D2C20;--sub:#6B4C33;--wall:#FCF3E1;--line:#E3B98A;--accent:#C8472F;--deep:#93301D;--soft:#FBEBD3;--paper:#FFFDF8;--ok:#2F7D32;--shade:rgba(150,100,50,.22);--jua:Jua,Pretendard,"Malgun Gothic",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:min(calc(100vw/133.3),calc(100vh/68));-webkit-text-size-adjust:none;height:100%}
@@ -26,16 +26,16 @@ img{display:block;-webkit-user-drag:none}
 .pill:active{transform:translateY(.2rem)}
 .pill:disabled{opacity:.5}
 .pill img{height:3.2rem}
-/* 나무 액자: 그림 크기가 달라도 같은 두께로 */
+
 .frm{--f:3rem;border:var(--f) solid transparent;border-image:url(img/frame.webp) 47/var(--f) stretch;background:var(--paper) padding-box}
 .lab{justify-self:center;background:#fff;border-radius:9rem;padding:.4rem 2rem;font-family:var(--jua);font-weight:400;font-size:max(17px,2.6rem);line-height:1.3;white-space:nowrap;box-shadow:0 .25rem 0 var(--shade);position:relative;z-index:1}
-/* 색을 입히는 물감 얼룩: 모양·음영은 그림, 색만 화면에서 */
+
 .blob{display:block;position:relative;aspect-ratio:780/688;background:var(--c);-webkit-mask:url(img/blob_mask.png) center/100% 100% no-repeat;mask:url(img/blob_mask.png) center/100% 100% no-repeat;transition:background-color .35s}
 .blob img{position:absolute;inset:0;width:100%;height:100%}
 .blob .sh{mix-blend-mode:multiply}
 .dark{filter:brightness(0) opacity(.82)}
 
-/* ===== 맨 윗줄 ===== */
+
 .bar{display:flex;align-items:center;gap:1.8rem;padding:1.6rem 2.2rem .4rem;position:relative;z-index:3;min-width:0}
 .bar h2{font-size:max(20px,3rem);line-height:1.2;white-space:nowrap}
 .bar .sub{font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -49,7 +49,7 @@ img{display:block;-webkit-user-drag:none}
 #g-marks .blob{width:3.6rem}
 #g-marks .now{--c:#D9BE97!important}
 
-/* ===== 첫 화면 ===== */
+
 .name{position:absolute;left:3.4rem;top:2.2rem;z-index:3;display:flex;align-items:baseline;gap:2rem}
 .name h1{font-size:max(20px,2.8rem);line-height:1.2}
 .name p{font-family:var(--jua);font-size:max(17px,2.2rem);color:var(--accent)}
@@ -89,7 +89,7 @@ img{display:block;-webkit-user-drag:none}
 .easel b{position:absolute;left:0;width:176px;top:226px;font-family:var(--jua);font-weight:400;font-size:19px;line-height:1.2;color:var(--sub)}
 .easel.none b{top:104px;width:150px;font-size:24px;line-height:1.4;color:#97785C}
 
-/* ===== 놀이 화면 공통 ===== */
+
 .play{display:grid;grid-template-columns:38rem minmax(0,1fr);gap:0 2rem;padding:0 2.2rem 0 0;min-height:0}
 .ask{display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:2rem 0 0 3rem;min-height:0;min-width:0}
 .ask .q{font-family:var(--jua);font-size:max(20px,3.3rem);line-height:1.25}
@@ -111,7 +111,7 @@ img{display:block;-webkit-user-drag:none}
 .rack .on{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:flex-end;margin-bottom:-1rem}
 .rack>img{width:100%;height:5.6rem;filter:drop-shadow(0 .6rem .5rem rgba(120,80,40,.22))}
 
-/* ----- 물감 요리사 ----- */
+
 .mix{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1rem;min-height:0}
 .mix .two{container-type:size;gap:0}
 .dish{display:grid;align-content:center;justify-items:center}
@@ -131,7 +131,7 @@ img{display:block;-webkit-user-drag:none}
 #mx-dots .no{border:.22rem dashed rgba(61,44,32,.32)}
 .drops .pill{width:100%;padding:0 .5rem}
 
-/* ----- 색 줄 세우기 ----- */
+
 .lrows{display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);gap:1.6rem;min-height:0}
 .lrow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1.2rem;min-height:0}
 .cell{container-type:size;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center}
@@ -145,14 +145,14 @@ img{display:block;-webkit-user-drag:none}
 .lends{display:flex;align-items:center;gap:1.6rem;font-family:var(--jua);font-size:max(17px,2.3rem)}
 .lends i{flex:1;border-top:.35rem dashed #C99A66}
 
-/* ----- 선 길 운전 ----- */
+
 .work>.frm{display:grid;min-height:0;min-width:0}
 .roadw{position:relative;min-height:0;min-width:0;overflow:hidden;background:#F1F6E6}
 .roadw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .roadw img{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
 .roadw .tok{transition:left .05s linear,top .05s linear}
 
-/* ----- 그림자 탐정 ----- */
+
 .silw{container-type:size;min-height:0;margin:0 1rem 2.4rem 0;display:flex;align-items:center;justify-content:center}
 .silw img{max-width:min(84cqw,84cqh);max-height:min(84cqw,84cqh);object-fit:contain}
 .opts{display:grid;align-content:center;padding-bottom:4rem}
@@ -165,7 +165,7 @@ img{display:block;-webkit-user-drag:none}
 .opt.hit{animation:pop .4s}
 @keyframes pop{0%{transform:scale(.8)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 
-/* ----- 눈대중 ----- */
+
 .ebox{position:relative;min-height:0;min-width:0;touch-action:none}
 .under{position:absolute;left:0;top:58%;width:100%;height:9rem;filter:drop-shadow(0 .6rem .5rem rgba(120,80,40,.22))}
 .long{position:absolute;bottom:calc(42% - 1.8rem);cursor:pointer}
@@ -193,7 +193,7 @@ img{display:block;-webkit-user-drag:none}
 .sizer input::-webkit-slider-runnable-track{height:1.6rem;border-radius:1rem;background:#E9CFA8}
 .sizer input::-webkit-slider-thumb{-webkit-appearance:none;width:max(48px,6.4rem);height:max(48px,6.4rem);margin-top:calc(.8rem - max(24px,3.2rem));border-radius:50%;background:var(--accent);border:.5rem solid #fff;box-shadow:0 .2rem .8rem rgba(90,50,20,.4)}
 
-/* ----- 표정 믹서 ----- */
+
 .facew{display:grid;grid-template-columns:minmax(0,1fr) max(23rem,180px);grid-template-rows:minmax(0,1fr);align-items:center;gap:2.4rem;min-height:0}
 .fbox{container-type:size;min-width:0;aspect-ratio:1.08;max-height:100%;display:flex;align-items:center;justify-content:center;background-color:#FFF8EA}
 .face{position:relative;width:min(98cqw,calc(98cqh*1.126));aspect-ratio:760/675}
@@ -211,7 +211,7 @@ img{display:block;-webkit-user-drag:none}
 .pen .blob{width:max(32px,4.4rem)}
 .pen.on{border-color:var(--ink);background:#fff}
 
-/* ===== 종이 미션 ===== */
+
 .topic{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:2rem;min-height:0}
 .topic .frm{--f:3.6rem;display:flex;flex-direction:column;justify-content:center;gap:1.8rem;padding:1rem 3rem;min-height:0}
 .topic small{font-weight:700;font-size:max(16px,2rem);color:var(--accent)}
@@ -229,7 +229,7 @@ img{display:block;-webkit-user-drag:none}
 .how b{display:flex;align-items:center;gap:.7rem;font-family:var(--jua);font-weight:400;font-size:max(16px,2.2rem);white-space:nowrap}
 .how i{font-style:normal;font-family:Pretendard;font-weight:800;font-size:max(16px,1.7rem);line-height:1;width:max(24px,2.8rem);height:max(24px,2.8rem);border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
 
-/* ===== 한 판 끝 ===== */
+
 .fin{position:absolute;left:5rem;top:7rem;bottom:4.6rem;width:58rem;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
 .fin h1{font-size:6.4rem;line-height:1.1}
 .got{display:flex;align-items:center;gap:3rem}
@@ -242,7 +242,7 @@ img{display:block;-webkit-user-drag:none}
 .finrow .red{height:8.4rem;font-size:max(20px,3.4rem);padding:0 3rem}
 .finrow .pill{min-height:max(48px,6.4rem)}
 
-/* ===== 전시장 ===== */
+
 .wallbody{display:grid;grid-template-columns:27rem minmax(0,1fr);gap:2.4rem;padding:1.4rem 3rem 1.8rem 0;min-height:0}
 .guide{position:relative;display:flex;flex-direction:column;align-items:center;gap:1rem;padding:2rem 0 0 2rem;min-height:0}
 .guide p{font-weight:700}
@@ -264,7 +264,7 @@ img{display:block;-webkit-user-drag:none}
 .view .red{font-size:max(20px,2.8rem);height:6.4rem;padding:0 4rem}
 .busy{position:fixed;inset:0;z-index:30;background:rgba(252,243,225,.92);display:flex;align-items:center;justify-content:center;font-family:var(--jua);font-size:max(24px,3.4rem)}
 
-/* ===== 물감 상자·더 놀기 ===== */
+
 .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1.4rem 2.2rem 2.4rem}
 .pgrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:minmax(max(104px,13rem),1fr);min-height:100%;gap:1rem;padding:1.6rem;background:#fff;border:.5rem solid #D8CDBD;border-radius:3rem;box-shadow:0 .6rem 0 #C9BCA8}
 .pcell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;border-radius:1.6rem;background:#F8F2E8;padding:.6rem .4rem;min-width:0}
@@ -281,7 +281,7 @@ img{display:block;-webkit-user-drag:none}
 .mcard span span{font-weight:600;font-size:max(16px,1.8rem);color:var(--sub)}
 .mcard .fr span{font-size:0}
 
-/* ===== 아빠 보기(어른 화면) ===== */
+
 .dadbox{max-width:920px;margin:0 auto;display:grid;gap:16px;-webkit-user-select:text;user-select:text;font-size:16px;line-height:1.5}
 .dadbox section{background:var(--paper);border-radius:14px;padding:18px 20px}
 .dadbox h2{font-family:inherit;font-size:19px;font-weight:800;margin-bottom:2px}
@@ -305,7 +305,7 @@ img{display:block;-webkit-user-drag:none}
 .gate div{display:flex;gap:12px;justify-content:center}
 .gate button{width:84px;height:56px;border-radius:14px;background:var(--soft);font-weight:800;font-size:22px}
 
-/* ===== 세로로 들었을 때: 옆으로 돌려 달라고만 한다(아빠 보기는 그대로 열림) ===== */
+
 .turn{display:none}
 @media (orientation:portrait){
  .turn{position:fixed;inset:0;z-index:9;background:var(--wall);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-family:var(--jua);font-size:30px}
@@ -315,7 +315,7 @@ img{display:block;-webkit-user-drag:none}
  [data-screen=dad] .bar{padding:12px 16px;gap:12px}
  [data-screen=dad] .bar .sub{display:none}
 }
-/* 낮은 화면: 이젤 그림이 위로 잘리지 않게 방을 내려 보인다 */
+
 @media (orientation:landscape) and (max-height:460px){
  .home .stage{bottom:-20vh}
  .parts{gap:.6rem}
