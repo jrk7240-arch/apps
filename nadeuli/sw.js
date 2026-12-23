@@ -11,7 +11,7 @@ self.addEventListener("activate", e => {
   self.clients.claim();
 });
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin || e.request.url.indexOf("/pic/") > 0) return; // 큰 사진(pic/)은 폰에 쌓지 않는다
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin || /\/(pic|nadeuli-pic\d)\//.test(e.request.url)) return; // 큰 사진(pic/·사진 저장소)은 폰에 쌓지 않는다
   e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(V).then(x => x.put(e.request, c)); } return r; })
     .catch(() => caches.match(e.request, {ignoreSearch: true})));
 });
