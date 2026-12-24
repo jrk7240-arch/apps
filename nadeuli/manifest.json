@@ -1,8 +1,8 @@
 {
   "id": "/apps/nadeuli/",
-  "name": "부산 근교 나들이",
-  "short_name": "근교 나들이",
-  "description": "이번 주말 예보·제철·축제를 보고 부산 근교에서 갈 곳을 골라 줍니다",
+  "name": "제철 나들이",
+  "short_name": "제철 나들이",
+  "description": "이번 주말 예보·제철·축제를 보고 전국에서 갈 곳을 골라 줍니다",
   "lang": "ko",
   "start_url": "/apps/nadeuli/?app=1",
   "scope": "/apps/nadeuli/",
