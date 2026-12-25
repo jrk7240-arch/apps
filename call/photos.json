@@ -68,6 +68,834 @@
      "desc": "a seaside road they are running and riding on"
     }
    ]
+  },
+  {
+   "id": "kitchen",
+   "title": "생선 문 고양이",
+   "scene": "A cat is standing on a wooden table with a fish in its mouth. A glass of milk has fallen over and the milk is spilling. There is a red chair, and it is raining outside the window.",
+   "ask": "What was in the cat's mouth?",
+   "ask_ko": "고양이 입에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "cat",
+     "en": "a cat",
+     "ko": "고양이",
+     "x": 44.0,
+     "y": 38.2,
+     "cx": 45.5,
+     "cy": 42.4,
+     "rx": 21.5,
+     "ry": 15.9,
+     "desc": "a striped cat standing on the table"
+    },
+    {
+     "id": "fish",
+     "en": "a fish",
+     "ko": "생선",
+     "x": 69.0,
+     "y": 40.9,
+     "cx": 69.0,
+     "cy": 41.4,
+     "rx": 12.2,
+     "ry": 7.3,
+     "desc": "a big silver fish in the cat's mouth"
+    },
+    {
+     "id": "milk",
+     "en": "milk",
+     "ko": "쏟아진 우유",
+     "x": 56.0,
+     "y": 62.9,
+     "cx": 56.2,
+     "cy": 61.4,
+     "rx": 12.0,
+     "ry": 6.5,
+     "desc": "a glass on its side and white milk on the table"
+    },
+    {
+     "id": "chair",
+     "en": "a red chair",
+     "ko": "빨간 의자",
+     "x": 27.0,
+     "y": 82.4,
+     "cx": 29.0,
+     "cy": 79.1,
+     "rx": 21.5,
+     "ry": 21.8,
+     "desc": "a red wooden chair in front of the table"
+    },
+    {
+     "id": "window",
+     "en": "a window",
+     "ko": "창문",
+     "x": 20.0,
+     "y": 14.1,
+     "cx": 30.0,
+     "cy": 21.8,
+     "rx": 22.5,
+     "ry": 21.2,
+     "desc": "a big window with raindrops"
+    }
+   ]
+  },
+  {
+   "id": "beach",
+   "title": "모래성 해변",
+   "scene": "It is a sunny day at the beach. There is a big sandcastle and a red crab on a towel. A man is sleeping near a blue umbrella, and a white boat is on the sea.",
+   "ask": "What was the man doing?",
+   "ask_ko": "그 남자는 뭐 하고 있었어?",
+   "spots": [
+    {
+     "id": "castle",
+     "en": "a sandcastle",
+     "ko": "모래성",
+     "x": 26.5,
+     "y": 69.4,
+     "cx": 27.0,
+     "cy": 65.9,
+     "rx": 17.2,
+     "ry": 19.4,
+     "desc": "a big sandcastle with many towers"
+    },
+    {
+     "id": "crab",
+     "en": "a red crab",
+     "ko": "빨간 게",
+     "x": 68.8,
+     "y": 80.6,
+     "cx": 68.8,
+     "cy": 81.2,
+     "rx": 10.8,
+     "ry": 6.5,
+     "desc": "a red crab on a striped towel"
+    },
+    {
+     "id": "umbrella",
+     "en": "a blue umbrella",
+     "ko": "파란 파라솔",
+     "x": 32.5,
+     "y": 21.2,
+     "cx": 33.2,
+     "cy": 23.5,
+     "rx": 23.5,
+     "ry": 12.4,
+     "desc": "a big blue beach umbrella"
+    },
+    {
+     "id": "man",
+     "en": "a sleeping man",
+     "ko": "자는 남자",
+     "x": 59.0,
+     "y": 55.9,
+     "cx": 60.0,
+     "cy": 55.3,
+     "rx": 22.5,
+     "ry": 6.5,
+     "desc": "a man sleeping on the sand with a hat on"
+    },
+    {
+     "id": "boat",
+     "en": "a white boat",
+     "ko": "흰 배",
+     "x": 77.2,
+     "y": 31.8,
+     "cx": 77.2,
+     "cy": 31.2,
+     "rx": 10.0,
+     "ry": 5.3,
+     "desc": "a white boat on the blue sea"
+    }
+   ]
+  },
+  {
+   "id": "race",
+   "title": "경주장과 오리",
+   "scene": "A red race car is on a race track. A man is kneeling and changing a wheel. A white helmet and a white duck are on the ground, and some black tires are stacked behind the car.",
+   "ask": "What was next to the helmet?",
+   "ask_ko": "헬멧 옆에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "car",
+     "en": "a race car",
+     "ko": "경주용 차",
+     "x": 48.0,
+     "y": 22.4,
+     "cx": 50.0,
+     "cy": 31.8,
+     "rx": 36.0,
+     "ry": 17.6,
+     "desc": "a shiny red race car"
+    },
+    {
+     "id": "mechanic",
+     "en": "a man",
+     "ko": "차 고치는 아저씨",
+     "x": 20.0,
+     "y": 49.4,
+     "cx": 21.5,
+     "cy": 47.6,
+     "rx": 13.5,
+     "ry": 21.8,
+     "desc": "a man in blue overalls changing the car wheel"
+    },
+    {
+     "id": "helmet",
+     "en": "a helmet",
+     "ko": "헬멧",
+     "x": 48.2,
+     "y": 75.9,
+     "cx": 48.2,
+     "cy": 75.5,
+     "rx": 9.0,
+     "ry": 10.8,
+     "desc": "a white racing helmet on the ground"
+    },
+    {
+     "id": "duck",
+     "en": "a duck",
+     "ko": "오리",
+     "x": 69.0,
+     "y": 80.0,
+     "cx": 69.2,
+     "cy": 78.8,
+     "rx": 12.0,
+     "ry": 11.8,
+     "desc": "a big white duck sitting on the track"
+    },
+    {
+     "id": "tires",
+     "en": "black tires",
+     "ko": "타이어",
+     "x": 87.5,
+     "y": 36.5,
+     "cx": 87.4,
+     "cy": 37.4,
+     "rx": 8.0,
+     "ry": 12.7,
+     "desc": "a pile of black tires"
+    }
+   ]
+  },
+  {
+   "id": "snow",
+   "title": "눈밭의 눈사람",
+   "scene": "A skier has fallen down on the snow, but the skier is laughing. A dog is standing nearby. A snowman is wearing black sunglasses, and a red cable car is in the sky.",
+   "ask": "What was the snowman wearing?",
+   "ask_ko": "눈사람이 뭘 쓰고 있었어?",
+   "spots": [
+    {
+     "id": "skier",
+     "en": "a skier",
+     "ko": "스키 타는 사람",
+     "x": 24.5,
+     "y": 69.4,
+     "cx": 26.2,
+     "cy": 72.4,
+     "rx": 17.5,
+     "ry": 18.8,
+     "desc": "a skier sitting on the snow with skis on"
+    },
+    {
+     "id": "dog",
+     "en": "a dog",
+     "ko": "개",
+     "x": 50.0,
+     "y": 69.4,
+     "cx": 54.8,
+     "cy": 71.2,
+     "rx": 10.5,
+     "ry": 13.5,
+     "desc": "a happy golden dog standing in the snow"
+    },
+    {
+     "id": "snowman",
+     "en": "a snowman",
+     "ko": "눈사람",
+     "x": 75.5,
+     "y": 63.5,
+     "cx": 75.7,
+     "cy": 65.3,
+     "rx": 11.2,
+     "ry": 22.4,
+     "desc": "a snowman wearing black sunglasses"
+    },
+    {
+     "id": "cablecar",
+     "en": "a cable car",
+     "ko": "케이블카",
+     "x": 68.4,
+     "y": 23.5,
+     "cx": 68.4,
+     "cy": 18.8,
+     "rx": 7.0,
+     "ry": 13.5,
+     "desc": "a red cable car hanging on a wire"
+    },
+    {
+     "id": "tree",
+     "en": "a big tree",
+     "ko": "큰 나무",
+     "x": 33.0,
+     "y": 25.9,
+     "cx": 33.0,
+     "cy": 30.8,
+     "rx": 22.0,
+     "ry": 30.0,
+     "desc": "a tall tree covered with snow"
+    }
+   ]
+  },
+  {
+   "id": "bus",
+   "title": "비 오는 정류장",
+   "scene": "It is a rainy day at a bus stop. A big red bus is on the road. A man is holding a yellow umbrella, and a dog in a raincoat is sitting next to him. There is a big puddle on the ground.",
+   "ask": "What color was the bus?",
+   "ask_ko": "버스는 무슨 색이었어?",
+   "spots": [
+    {
+     "id": "bus",
+     "en": "a red bus",
+     "ko": "빨간 버스",
+     "x": 40.6,
+     "y": 41.2,
+     "cx": 40.9,
+     "cy": 35.6,
+     "rx": 21.3,
+     "ry": 21.9,
+     "desc": "a big red two-floor bus"
+    },
+    {
+     "id": "umbrella",
+     "en": "a yellow umbrella",
+     "ko": "노란 우산",
+     "x": 69.8,
+     "y": 29.0,
+     "cx": 70.6,
+     "cy": 30.0,
+     "rx": 10.6,
+     "ry": 5.6,
+     "desc": "a yellow umbrella over the man"
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 73.5,
+     "y": 53.8,
+     "cx": 73.9,
+     "cy": 56.9,
+     "rx": 6.2,
+     "ry": 20.6,
+     "desc": "a man in a dark coat holding the umbrella"
+    },
+    {
+     "id": "dog",
+     "en": "a dog",
+     "ko": "개",
+     "x": 88.9,
+     "y": 67.5,
+     "cx": 90.2,
+     "cy": 68.8,
+     "rx": 9.6,
+     "ry": 11.9,
+     "desc": "a dog wearing a yellow raincoat"
+    },
+    {
+     "id": "puddle",
+     "en": "a puddle",
+     "ko": "물웅덩이",
+     "x": 36.9,
+     "y": 83.1,
+     "cx": 41.1,
+     "cy": 83.1,
+     "rx": 26.6,
+     "ry": 11.9,
+     "desc": "a big water puddle on the sidewalk"
+    }
+   ]
+  },
+  {
+   "id": "airport",
+   "title": "공항의 펭귄",
+   "scene": "People are waiting at an airport. A pilot is playing the guitar and a woman is holding a cup of coffee. A penguin is standing on a chair. A suitcase is open, and an airplane is outside the window.",
+   "ask": "Where was the penguin?",
+   "ask_ko": "펭귄은 어디에 있었어?",
+   "spots": [
+    {
+     "id": "plane",
+     "en": "an airplane",
+     "ko": "비행기",
+     "x": 75.5,
+     "y": 35.3,
+     "cx": 74.5,
+     "cy": 35.9,
+     "rx": 10.5,
+     "ry": 6.5,
+     "desc": "a white airplane outside the window"
+    },
+    {
+     "id": "suitcase",
+     "en": "an open suitcase",
+     "ko": "열린 여행 가방",
+     "x": 25.0,
+     "y": 82.4,
+     "cx": 25.0,
+     "cy": 79.4,
+     "rx": 14.0,
+     "ry": 15.9,
+     "desc": "an open suitcase with clothes coming out"
+    },
+    {
+     "id": "pilot",
+     "en": "a pilot",
+     "ko": "조종사",
+     "x": 31.0,
+     "y": 34.1,
+     "cx": 33.0,
+     "cy": 40.0,
+     "rx": 12.0,
+     "ry": 19.4,
+     "desc": "a pilot playing a guitar"
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 56.0,
+     "y": 51.8,
+     "cx": 55.5,
+     "cy": 61.2,
+     "rx": 11.5,
+     "ry": 25.9,
+     "desc": "a woman sitting with a cup of coffee"
+    },
+    {
+     "id": "penguin",
+     "en": "a penguin",
+     "ko": "펭귄",
+     "x": 72.2,
+     "y": 58.8,
+     "cx": 72.2,
+     "cy": 58.6,
+     "rx": 6.8,
+     "ry": 14.7,
+     "desc": "a penguin standing on a chair"
+    }
+   ]
+  },
+  {
+   "id": "soccer",
+   "title": "공 물고 간 개",
+   "scene": "A dog is running away with the soccer ball. A player covered in mud is laughing. A referee is blowing a whistle. There is a goal behind them and a big dark cloud in the sky.",
+   "ask": "Who took the ball?",
+   "ask_ko": "공을 누가 가져갔어?",
+   "spots": [
+    {
+     "id": "player",
+     "en": "a dirty player",
+     "ko": "흙투성이 선수",
+     "x": 28.5,
+     "y": 58.8,
+     "cx": 29.0,
+     "cy": 66.5,
+     "rx": 14.0,
+     "ry": 20.6,
+     "desc": "a soccer player covered in mud"
+    },
+    {
+     "id": "dog",
+     "en": "a dog",
+     "ko": "개",
+     "x": 63.0,
+     "y": 72.4,
+     "cx": 65.5,
+     "cy": 74.1,
+     "rx": 13.5,
+     "ry": 14.1,
+     "desc": "a brown dog running with the ball in its mouth"
+    },
+    {
+     "id": "goal",
+     "en": "a goal",
+     "ko": "골대",
+     "x": 20.0,
+     "y": 39.4,
+     "cx": 31.0,
+     "cy": 41.2,
+     "rx": 26.0,
+     "ry": 6.5,
+     "desc": "a white goal with a net"
+    },
+    {
+     "id": "referee",
+     "en": "a referee",
+     "ko": "심판",
+     "x": 82.5,
+     "y": 47.1,
+     "cx": 82.2,
+     "cy": 57.6,
+     "rx": 7.2,
+     "ry": 23.5,
+     "desc": "a referee in black blowing a whistle"
+    },
+    {
+     "id": "cloud",
+     "en": "a dark cloud",
+     "ko": "먹구름",
+     "x": 52.0,
+     "y": 15.3,
+     "cx": 53.0,
+     "cy": 15.9,
+     "rx": 35.0,
+     "ry": 15.3,
+     "desc": "a big dark rain cloud"
+    }
+   ]
+  },
+  {
+   "id": "camp",
+   "title": "캠핑장 너구리",
+   "scene": "It is early evening at a campsite. A raccoon is taking the bread from a picnic cloth. There is a green tent, a campfire and a red lantern, and the big moon is in the sky.",
+   "ask": "What was the raccoon doing?",
+   "ask_ko": "너구리는 뭐 하고 있었어?",
+   "spots": [
+    {
+     "id": "tent",
+     "en": "a green tent",
+     "ko": "초록 텐트",
+     "x": 30.0,
+     "y": 41.2,
+     "cx": 33.0,
+     "cy": 44.5,
+     "rx": 25.0,
+     "ry": 17.1,
+     "desc": "a green tent with an open door"
+    },
+    {
+     "id": "raccoon",
+     "en": "a raccoon",
+     "ko": "너구리",
+     "x": 47.0,
+     "y": 70.6,
+     "cx": 45.0,
+     "cy": 72.9,
+     "rx": 14.0,
+     "ry": 11.8,
+     "desc": "a raccoon with its hands on the bread"
+    },
+    {
+     "id": "fire",
+     "en": "a campfire",
+     "ko": "모닥불",
+     "x": 72.8,
+     "y": 61.8,
+     "cx": 73.5,
+     "cy": 62.9,
+     "rx": 14.8,
+     "ry": 12.7,
+     "desc": "a campfire inside a circle of stones"
+    },
+    {
+     "id": "moon",
+     "en": "the moon",
+     "ko": "달",
+     "x": 66.4,
+     "y": 18.6,
+     "cx": 66.4,
+     "cy": 18.6,
+     "rx": 4.5,
+     "ry": 5.3,
+     "desc": "a big round moon in the sky"
+    },
+    {
+     "id": "lantern",
+     "en": "a red lantern",
+     "ko": "빨간 랜턴",
+     "x": 25.5,
+     "y": 78.2,
+     "cx": 25.6,
+     "cy": 77.6,
+     "rx": 6.2,
+     "ry": 14.1,
+     "desc": "an old red lantern on the ground"
+    }
+   ]
+  },
+  {
+   "id": "fishing",
+   "title": "장화를 낚은 낚시꾼",
+   "scene": "A man is fishing on a boat, but he has caught an old boot. A seagull is flying away with a fish. There is a blue bucket in the boat and a small island far away.",
+   "ask": "What did the man catch?",
+   "ask_ko": "아저씨가 뭘 낚았어?",
+   "spots": [
+    {
+     "id": "fisherman",
+     "en": "a man",
+     "ko": "낚시하는 아저씨",
+     "x": 28.5,
+     "y": 38.8,
+     "cx": 29.5,
+     "cy": 55.3,
+     "rx": 10.8,
+     "ry": 34.1,
+     "desc": "a man holding a fishing rod on the boat"
+    },
+    {
+     "id": "boot",
+     "en": "an old boot",
+     "ko": "낡은 장화",
+     "x": 59.8,
+     "y": 71.8,
+     "cx": 60.3,
+     "cy": 69.6,
+     "rx": 7.5,
+     "ry": 11.8,
+     "desc": "a brown boot hanging from the fishing line"
+    },
+    {
+     "id": "gull",
+     "en": "a seagull",
+     "ko": "갈매기",
+     "x": 74.5,
+     "y": 25.3,
+     "cx": 74.5,
+     "cy": 21.8,
+     "rx": 9.0,
+     "ry": 13.2,
+     "desc": "a white bird flying with a fish in its beak"
+    },
+    {
+     "id": "bucket",
+     "en": "a blue bucket",
+     "ko": "파란 양동이",
+     "x": 14.8,
+     "y": 87.6,
+     "cx": 15.0,
+     "cy": 88.5,
+     "rx": 7.5,
+     "ry": 11.2,
+     "desc": "an empty blue bucket"
+    },
+    {
+     "id": "island",
+     "en": "an island",
+     "ko": "섬",
+     "x": 80.0,
+     "y": 48.0,
+     "cx": 80.5,
+     "cy": 47.6,
+     "rx": 20.0,
+     "ry": 4.1,
+     "desc": "a small green island on the sea"
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "title": "과일 가게의 앵무새",
+   "scene": "A man is pushing a cart full of watermelons in a store. A woman is talking on the phone. A colorful parrot is sitting on the fruit shelf, and some eggs are broken on the floor.",
+   "ask": "What was in the cart?",
+   "ask_ko": "카트에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 78.5,
+     "y": 29.4,
+     "cx": 79.0,
+     "cy": 34.1,
+     "rx": 9.2,
+     "ry": 25.9,
+     "desc": "a man pushing the shopping cart"
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 25.0,
+     "y": 38.8,
+     "cx": 25.5,
+     "cy": 50.6,
+     "rx": 10.0,
+     "ry": 38.2,
+     "desc": "a woman talking on her phone"
+    },
+    {
+     "id": "parrot",
+     "en": "a parrot",
+     "ko": "앵무새",
+     "x": 54.8,
+     "y": 19.4,
+     "cx": 55.5,
+     "cy": 23.5,
+     "rx": 6.0,
+     "ry": 11.8,
+     "desc": "a red parrot sitting on the shelf"
+    },
+    {
+     "id": "melons",
+     "en": "watermelons",
+     "ko": "수박",
+     "x": 60.0,
+     "y": 55.9,
+     "cx": 60.5,
+     "cy": 55.9,
+     "rx": 14.8,
+     "ry": 15.1,
+     "desc": "a cart full of green watermelons"
+    },
+    {
+     "id": "eggs",
+     "en": "broken eggs",
+     "ko": "깨진 달걀",
+     "x": 37.5,
+     "y": 91.2,
+     "cx": 38.0,
+     "cy": 91.8,
+     "rx": 11.5,
+     "ry": 6.5,
+     "desc": "broken eggs on the floor"
+    }
+   ]
+  },
+  {
+   "id": "farm",
+   "title": "차 위의 염소",
+   "scene": "A goat is standing on top of an old car. A farmer is very surprised and has both hands up. There is a green tractor, a basket of red apples and a brown chicken.",
+   "ask": "Where was the goat?",
+   "ask_ko": "염소는 어디에 있었어?",
+   "spots": [
+    {
+     "id": "goat",
+     "en": "a goat",
+     "ko": "염소",
+     "x": 27.0,
+     "y": 22.4,
+     "cx": 28.2,
+     "cy": 21.8,
+     "rx": 13.2,
+     "ry": 12.9,
+     "desc": "a goat standing on the roof of the car"
+    },
+    {
+     "id": "farmer",
+     "en": "a farmer",
+     "ko": "농부",
+     "x": 68.0,
+     "y": 38.8,
+     "cx": 68.5,
+     "cy": 49.4,
+     "rx": 14.0,
+     "ry": 35.3,
+     "desc": "a surprised farmer with his hands up"
+    },
+    {
+     "id": "tractor",
+     "en": "a green tractor",
+     "ko": "초록 트랙터",
+     "x": 84.0,
+     "y": 47.1,
+     "cx": 83.0,
+     "cy": 51.8,
+     "rx": 9.5,
+     "ry": 12.9,
+     "desc": "a green tractor with big wheels"
+    },
+    {
+     "id": "apples",
+     "en": "apples",
+     "ko": "사과",
+     "x": 26.5,
+     "y": 78.2,
+     "cx": 26.5,
+     "cy": 82.9,
+     "rx": 12.5,
+     "ry": 11.8,
+     "desc": "a basket full of red apples"
+    },
+    {
+     "id": "chicken",
+     "en": "a chicken",
+     "ko": "닭",
+     "x": 50.5,
+     "y": 81.8,
+     "cx": 50.7,
+     "cy": 82.4,
+     "rx": 9.0,
+     "ry": 12.4,
+     "desc": "a brown chicken walking on the ground"
+    }
+   ]
+  },
+  {
+   "id": "pizza",
+   "title": "피자 가게 대소동",
+   "scene": "Two chefs are in a pizza kitchen. One chef is throwing dough high in the air, and the other has dough on his head. A fire is burning in the oven, a cat is sitting by the window, and there is a red table.",
+   "ask": "What was on the chef's head?",
+   "ask_ko": "요리사 머리에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "thrower",
+     "en": "a chef",
+     "ko": "요리사",
+     "x": 21.0,
+     "y": 47.1,
+     "cx": 22.5,
+     "cy": 49.4,
+     "rx": 11.5,
+     "ry": 25.6,
+     "desc": "a chef throwing pizza dough into the air"
+    },
+    {
+     "id": "doughhead",
+     "en": "a funny chef",
+     "ko": "머리에 반죽 쓴 요리사",
+     "x": 55.5,
+     "y": 28.8,
+     "cx": 58.0,
+     "cy": 49.4,
+     "rx": 14.0,
+     "ry": 25.9,
+     "desc": "a chef with flat dough on his head"
+    },
+    {
+     "id": "oven",
+     "en": "a fire",
+     "ko": "화덕 불",
+     "x": 38.5,
+     "y": 45.3,
+     "cx": 39.8,
+     "cy": 45.3,
+     "rx": 10.8,
+     "ry": 8.5,
+     "desc": "a fire burning in a brick oven"
+    },
+    {
+     "id": "cat",
+     "en": "a cat",
+     "ko": "고양이",
+     "x": 81.5,
+     "y": 51.2,
+     "cx": 83.2,
+     "cy": 50.8,
+     "rx": 7.0,
+     "ry": 6.8,
+     "desc": "a cat sitting on the window sill"
+    },
+    {
+     "id": "table",
+     "en": "a red table",
+     "ko": "빨간 식탁",
+     "x": 25.0,
+     "y": 86.5,
+     "cx": 29.5,
+     "cy": 84.1,
+     "rx": 30.0,
+     "ry": 12.9,
+     "desc": "a red table with flour and bowls"
+    }
+   ]
   }
  ]
 }
