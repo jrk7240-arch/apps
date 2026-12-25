@@ -53,7 +53,15 @@
      "cy": 41.6,
      "rx": 9.4,
      "ry": 4.2,
-     "desc": "the blue sea with white waves"
+     "desc": "the blue sea with white waves",
+     "m": [
+      {
+       "cx": 94,
+       "cy": 41,
+       "rx": 8,
+       "ry": 6
+      }
+     ]
     },
     {
      "id": "road",
@@ -534,11 +542,19 @@
      "ko": "골대",
      "x": 20.0,
      "y": 39.4,
-     "cx": 32,
+     "cx": 48,
      "cy": 46,
-     "rx": 27,
-     "ry": 11,
-     "desc": "a white goal with a net"
+     "rx": 11,
+     "ry": 14,
+     "desc": "a white goal with a net",
+     "m": [
+      {
+       "cx": 14,
+       "cy": 48,
+       "rx": 8,
+       "ry": 15
+      }
+     ]
     },
     {
      "id": "referee",
