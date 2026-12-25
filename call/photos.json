@@ -47,13 +47,13 @@
      "id": "sea",
      "en": "the sea",
      "ko": "바다",
-     "x": 93,
-     "y": 46,
-     "cx": 90,
-     "cy": 38,
-     "rx": 14,
-     "ry": 8,
-     "desc": "the blue sea on the right"
+     "x": 56.6,
+     "y": 41.9,
+     "cx": 52.6,
+     "cy": 41.6,
+     "rx": 9.4,
+     "ry": 4.2,
+     "desc": "the blue sea with white waves"
     },
     {
      "id": "road",
@@ -67,7 +67,9 @@
      "ry": 16,
      "desc": "a seaside road they are running and riding on"
     }
-   ]
+   ],
+   "ans": "a hat",
+   "ans_ko": "모자"
   },
   {
    "id": "kitchen",
@@ -136,7 +138,9 @@
      "ry": 21.2,
      "desc": "a big window with raindrops"
     }
-   ]
+   ],
+   "ans": "a fish",
+   "ans_ko": "생선"
   },
   {
    "id": "beach",
@@ -205,7 +209,9 @@
      "ry": 5.3,
      "desc": "a white boat on the blue sea"
     }
-   ]
+   ],
+   "ans": "He was sleeping.",
+   "ans_ko": "자고 있었어"
   },
   {
    "id": "race",
@@ -274,7 +280,9 @@
      "ry": 12.7,
      "desc": "a pile of black tires"
     }
-   ]
+   ],
+   "ans": "a duck",
+   "ans_ko": "오리"
   },
   {
    "id": "snow",
@@ -343,7 +351,9 @@
      "ry": 30.0,
      "desc": "a tall tree covered with snow"
     }
-   ]
+   ],
+   "ans": "sunglasses",
+   "ans_ko": "선글라스"
   },
   {
    "id": "bus",
@@ -412,7 +422,9 @@
      "ry": 11.9,
      "desc": "a big water puddle on the sidewalk"
     }
-   ]
+   ],
+   "ans": "red",
+   "ans_ko": "빨간색"
   },
   {
    "id": "airport",
@@ -481,7 +493,9 @@
      "ry": 14.7,
      "desc": "a penguin standing on a chair"
     }
-   ]
+   ],
+   "ans": "on a chair",
+   "ans_ko": "의자 위"
   },
   {
    "id": "soccer",
@@ -520,10 +534,10 @@
      "ko": "골대",
      "x": 20.0,
      "y": 39.4,
-     "cx": 31.0,
-     "cy": 41.2,
-     "rx": 26.0,
-     "ry": 6.5,
+     "cx": 32,
+     "cy": 46,
+     "rx": 27,
+     "ry": 11,
      "desc": "a white goal with a net"
     },
     {
@@ -550,7 +564,9 @@
      "ry": 15.3,
      "desc": "a big dark rain cloud"
     }
-   ]
+   ],
+   "ans": "a dog",
+   "ans_ko": "개"
   },
   {
    "id": "camp",
@@ -566,7 +582,7 @@
      "x": 30.0,
      "y": 41.2,
      "cx": 33.0,
-     "cy": 44.5,
+     "cy": 46,
      "rx": 25.0,
      "ry": 17.1,
      "desc": "a green tent with an open door"
@@ -619,7 +635,9 @@
      "ry": 14.1,
      "desc": "an old red lantern on the ground"
     }
-   ]
+   ],
+   "ans": "It was taking the bread.",
+   "ans_ko": "빵을 가져가고 있었어"
   },
   {
    "id": "fishing",
@@ -688,7 +706,9 @@
      "ry": 4.1,
      "desc": "a small green island on the sea"
     }
-   ]
+   ],
+   "ans": "an old boot",
+   "ans_ko": "낡은 장화"
   },
   {
    "id": "market",
@@ -757,7 +777,9 @@
      "ry": 6.5,
      "desc": "broken eggs on the floor"
     }
-   ]
+   ],
+   "ans": "watermelons",
+   "ans_ko": "수박"
   },
   {
    "id": "farm",
@@ -826,7 +848,9 @@
      "ry": 12.4,
      "desc": "a brown chicken walking on the ground"
     }
-   ]
+   ],
+   "ans": "on the car",
+   "ans_ko": "차 위"
   },
   {
    "id": "pizza",
@@ -895,7 +919,9 @@
      "ry": 12.9,
      "desc": "a red table with flour and bowls"
     }
-   ]
+   ],
+   "ans": "dough",
+   "ans_ko": "피자 반죽"
   }
  ]
 }
