@@ -1,0 +1,73 @@
+{
+ "list": [
+  {
+   "id": "dog",
+   "title": "바닷가 길을 달리는 개",
+   "scene": "A big golden dog runs on a seaside road next to a laughing cyclist in a yellow shirt. Two more cyclists in blue and red ride behind. A straw hat is flying in the sky. The sea is on the right.",
+   "ask": "What was in the sky?",
+   "ask_ko": "하늘에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "dog",
+     "en": "a dog",
+     "ko": "개",
+     "x": 46,
+     "y": 64,
+     "cx": 46,
+     "cy": 64,
+     "rx": 19,
+     "ry": 24,
+     "desc": "a big golden dog running happily on the road"
+    },
+    {
+     "id": "hat",
+     "en": "a hat",
+     "ko": "모자",
+     "x": 45,
+     "y": 12,
+     "cx": 45,
+     "cy": 14,
+     "rx": 12,
+     "ry": 13,
+     "desc": "a straw hat flying in the air"
+    },
+    {
+     "id": "rider",
+     "en": "a man on a bike",
+     "ko": "자전거 탄 남자",
+     "x": 77,
+     "y": 34,
+     "cx": 79,
+     "cy": 52,
+     "rx": 20,
+     "ry": 42,
+     "desc": "a laughing cyclist in a yellow shirt and white helmet riding a bike next to the dog"
+    },
+    {
+     "id": "sea",
+     "en": "the sea",
+     "ko": "바다",
+     "x": 93,
+     "y": 46,
+     "cx": 90,
+     "cy": 38,
+     "rx": 14,
+     "ry": 8,
+     "desc": "the blue sea on the right"
+    },
+    {
+     "id": "road",
+     "en": "the road",
+     "ko": "길",
+     "x": 19,
+     "y": 79,
+     "cx": 28,
+     "cy": 84,
+     "rx": 38,
+     "ry": 16,
+     "desc": "a seaside road they are running and riding on"
+    }
+   ]
+  }
+ ]
+}
