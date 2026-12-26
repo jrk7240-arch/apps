@@ -77,7 +77,7 @@
     }
    ],
    "ans": "a hat",
-   "ans_ko": "모자"
+   "ans_ko": "모자","life":[["Do you like dogs?","너는 개 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you ride a bike?","너는 자전거 탈 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
   },
   {
    "id": "kitchen",
@@ -148,7 +148,7 @@
     }
    ],
    "ans": "a fish",
-   "ans_ko": "생선"
+   "ans_ko": "생선","life":[["Do you like cats?","너는 고양이 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like milk?","너는 우유 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
   },
   {
    "id": "beach",
@@ -219,7 +219,7 @@
     }
    ],
    "ans": "He was sleeping.",
-   "ans_ko": "자고 있었어"
+   "ans_ko": "자고 있었어","life":[["Do you like the beach?","너는 바닷가 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you swim?","너는 수영할 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
   },
   {
    "id": "race",
@@ -290,7 +290,7 @@
     }
    ],
    "ans": "a duck",
-   "ans_ko": "오리"
+   "ans_ko": "오리","life":[["Do you like cars?","너는 자동차 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like fast cars?","너는 빠른 차 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
   },
   {
    "id": "snow",
@@ -361,7 +361,7 @@
     }
    ],
    "ans": "sunglasses",
-   "ans_ko": "선글라스"
+   "ans_ko": "선글라스","life":[["Do you like snow?","너는 눈 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you ski?","너는 스키 탈 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
   },
   {
    "id": "bus",
@@ -432,7 +432,7 @@
     }
    ],
    "ans": "red",
-   "ans_ko": "빨간색"
+   "ans_ko": "빨간색","life":[["Do you like rainy days?","너는 비 오는 날 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like dogs?","너는 개 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
   },
   {
    "id": "airport",
@@ -503,7 +503,7 @@
     }
    ],
    "ans": "on a chair",
-   "ans_ko": "의자 위"
+   "ans_ko": "의자 위","life":[["Do you like airplanes?","너는 비행기 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you play the guitar?","너는 기타 칠 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
   },
   {
    "id": "soccer",
@@ -582,7 +582,7 @@
     }
    ],
    "ans": "a dog",
-   "ans_ko": "개"
+   "ans_ko": "개","life":[["Do you like soccer?","너는 축구 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you run fast?","너는 빨리 달릴 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
   },
   {
    "id": "camp",
@@ -653,7 +653,7 @@
     }
    ],
    "ans": "It was taking the bread.",
-   "ans_ko": "빵을 가져가고 있었어"
+   "ans_ko": "빵을 가져가고 있었어","life":[["Do you like camping?","너는 캠핑 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like the moon?","너는 달 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
   },
   {
    "id": "fishing",
@@ -724,7 +724,7 @@
     }
    ],
    "ans": "an old boot",
-   "ans_ko": "낡은 장화"
+   "ans_ko": "낡은 장화","life":[["Do you like fishing?","너는 낚시 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you catch a fish?","너는 물고기 잡을 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
   },
   {
    "id": "market",
@@ -795,7 +795,7 @@
     }
    ],
    "ans": "watermelons",
-   "ans_ko": "수박"
+   "ans_ko": "수박","life":[["Do you like watermelon?","너는 수박 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like birds?","너는 새 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
   },
   {
    "id": "farm",
@@ -866,7 +866,7 @@
     }
    ],
    "ans": "on the car",
-   "ans_ko": "차 위"
+   "ans_ko": "차 위","life":[["Do you like apples?","너는 사과 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like animals?","너는 동물 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
   },
   {
    "id": "pizza",
@@ -937,7 +937,7 @@
     }
    ],
    "ans": "dough",
-   "ans_ko": "피자 반죽"
+   "ans_ko": "피자 반죽","life":[["Do you like pizza?","너는 피자 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you cook?","너는 요리할 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
   }
  ]
 }
