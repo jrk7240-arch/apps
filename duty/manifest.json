@@ -1,8 +1,8 @@
 {
  "id": "/apps/duty/",
- "name": "근무 신청",
- "short_name": "근무 신청",
- "description": "병동 근무 신청",
+ "name": "리퀘스트 오프 신청",
+ "short_name": "리퀘스트 오프",
+ "description": "병동 리퀘스트 오프 신청",
  "lang": "ko",
  "start_url": "/apps/duty/",
  "scope": "/apps/duty/",
