@@ -147,27 +147,38 @@ def get_warn():
 
 
 # ---------- 만조·간조, 낚시지수 ----------
-def get_tide(prev, budget=60):
-    """이미 받은 날은 두고 없는 날만 받는다(예측 시각은 바뀌지 않는다). 시간이 모자라면 다음 번에 이어 받는다."""
-    old, t0, miss = (prev or {}).get("st") or {}, time.time(), 0
+def get_tide(prev, budget=60, budget_near=300):
+    """이미 받은 날은 두고 없는 날만 받는다(예측 시각은 바뀌지 않는다). 시간이 모자라면 다음 번에 이어 받는다.
+    서버가 가끔 멈추므로 막힌 칸은 뒤로 돌려 다른 칸부터 받는다. 오늘부터 사흘 안이 비어 있으면 더 오래 받는다."""
+    old, t0 = (prev or {}).get("st") or {}, time.time()
     days = [str(NOW.date() + dt.timedelta(days=i)) for i in range(-1, 11)]
     out = {c: {"name": (old.get(c) or {}).get("name", ""), "list": [r for r in (old.get(c) or {}).get("list", []) if r[0][:10] in days]} for c in TIDE}
-    for d in days:  # 가까운 날부터 모든 지점을 채운다
-        for c in TIDE:
-            if any(r[0][:10] == d for r in out[c]["list"]):
-                continue
-            if time.time() - t0 > budget:
-                miss += 1; continue
-            try:
-                for x in call("1192136/tideFcstHghLw/GetTideFcstHghLwApiService", 3, 2, type="json", numOfRows=10, obsCode=c, reqDate=d.replace("-", "")):
-                    v = list(x.values())  # 지점명, 경도, 위도, 예측일시, 예측조위값, 극치구분
-                    out[c]["name"] = v[0]
-                    out[c]["list"].append([str(v[3]).replace(" ", "T")[:16], 1 if str(v[5]) in ("1", "3") else 0])
-            except RuntimeError:
-                miss += 1
+    near = days[1:4]
+    todo = [(d, c, 0) for d in near + days[:1] + days[4:] for c in TIDE if not any(r[0][:10] == d for r in out[c]["list"])]
+    miss, end = [], t0 + budget
+    while todo:
+        now = time.time()
+        if any(d in near for d, _, _ in todo):
+            end = max(end, now + budget)  # 가까운 날을 다 채운 뒤에 먼 날 몫의 시간을 준다
+            if now - t0 > budget_near:
+                break
+        elif now > end:
+            break
+        d, c, n = todo.pop(0)
+        try:
+            for x in call("1192136/tideFcstHghLw/GetTideFcstHghLwApiService", 3, 1, type="json", numOfRows=10, obsCode=c, reqDate=d.replace("-", "")):
+                v = list(x.values())  # 지점명, 경도, 위도, 예측일시, 예측조위값, 극치구분
+                out[c]["name"] = v[0]
+                out[c]["list"].append([str(v[3]).replace(" ", "T")[:16], 1 if str(v[5]) in ("1", "3") else 0])
+        except RuntimeError:
+            if n < 9:
+                todo.insert(min(8, len(todo)), (d, c, n + 1))
+            else:
+                miss.append((d, c, n))
     for c in TIDE:
         out[c]["list"].sort()
-    print("만조·간조 못 받은 칸", miss)
+    miss += todo
+    print("만조·간조 못 받은 칸", len(miss), "/ 그 가운데 오늘부터 사흘", sum(d in near for d, _, _ in miss), "/ 걸린 초", round(time.time() - t0))
     if not any(v["list"] for v in out.values()):
         raise RuntimeError("만조·간조가 모두 비어 있음")
     return {"at": NOW.isoformat(timespec="minutes"), "st": out}
@@ -193,9 +204,9 @@ def get_fish(prev):
 
 def main(prev_path, out_path):
     try:
-        prev = json.load(open(prev_path, encoding="utf-8"))
-    except Exception:
-        prev = {}
+        prev = json.load(open(prev_path, encoding="utf-8")) if os.path.exists(prev_path) else {}
+    except ValueError:
+        print("::error::지난 자료가 깨져 있어 덮지 않고 멈춤"); return 1
     if not KEY:
         print("인증키(DATA_GO_KR_KEY)가 아직 없습니다. 아무것도 쓰지 않습니다."); return 0
     res, bad = {}, 0

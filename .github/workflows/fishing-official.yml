@@ -29,7 +29,15 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: |
           mkdir -p out
-          curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/fishing-data/official.json" -o out/prev.json || true
+          # 지난 자료를 못 읽었는데 그냥 가면 모아 둔 만조·간조를 빈 것으로 덮는다(12-26 실제로 그랬다) → 다섯 번 해 보고 안 되면 멈춘다
+          ok=""
+          for n in 1 2 3 4 5; do
+            code=0; git ls-remote --exit-code --heads origin fishing-data > /dev/null || code=$?
+            if [ "$code" = 2 ]; then echo "지난 자료 가지가 아직 없음(첫 실행)"; ok=1; break; fi
+            if [ "$code" = 0 ] && git fetch -q --depth 1 origin fishing-data && git show FETCH_HEAD:official.json > out/prev.json; then ok=1; break; fi
+            rm -f out/prev.json; sleep 5
+          done
+          if [ -z "$ok" ]; then echo "::error::지난 자료를 읽지 못해 덮지 않고 멈춤"; exit 1; fi
           python tools/fishing_official.py out/prev.json out/official.json
       - name: 결과 올리기
         run: |
