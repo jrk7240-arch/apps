@@ -938,6 +938,948 @@
    ],
    "ans": "dough",
    "ans_ko": "피자 반죽","life":[["Do you like pizza?","너는 피자 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you cook?","너는 요리할 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+  },
+  {
+   "id": "ski",
+   "title": "스키장의 바이올린",
+   "scene": "It is a sunny day on a ski slope. A man in a black suit is playing the violin on skis, and a woman in blue is looking at him. A brown deer is standing on the snow. A pink hat is on the snow, and smoke is coming from a wooden house.",
+   "ask": "What was the man playing?",
+   "ask_ko": "아저씨가 뭘 연주하고 있었어?",
+   "spots": [
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 26,
+     "y": 52,
+     "cx": 27.5,
+     "cy": 60,
+     "rx": 13.5,
+     "ry": 28,
+     "desc": "a man in a black suit playing the violin on skis"
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 63.5,
+     "y": 55,
+     "cx": 62,
+     "cy": 61,
+     "rx": 12.5,
+     "ry": 27,
+     "desc": "a woman in blue ski clothes standing on skis"
+    },
+    {
+     "id": "deer",
+     "en": "a deer",
+     "ko": "사슴",
+     "x": 88,
+     "y": 55,
+     "cx": 86.5,
+     "cy": 57,
+     "rx": 12,
+     "ry": 14,
+     "desc": "a brown deer standing on the snow"
+    },
+    {
+     "id": "hat",
+     "en": "a pink hat",
+     "ko": "분홍 모자",
+     "x": 67.5,
+     "y": 91.5,
+     "cx": 71,
+     "cy": 89,
+     "rx": 5.5,
+     "ry": 5,
+     "desc": "a pink winter hat on the snow"
+    },
+    {
+     "id": "house",
+     "en": "a house",
+     "ko": "집",
+     "x": 55,
+     "y": 25,
+     "cx": 57,
+     "cy": 24,
+     "rx": 17,
+     "ry": 9,
+     "desc": "a wooden house with snow on the roof and smoke from the chimney"
+    }
+   ],
+   "ans": "the violin",
+   "ans_ko": "바이올린",
+   "life": [["Do you like winter?","너는 겨울 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you play the violin?","너는 바이올린 켤 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+  },
+  {
+   "id": "zoo",
+   "title": "동물원의 원숭이",
+   "scene": "It is a sunny day at the zoo. A brown monkey is wearing a green cap and holding a banana. A surprised zookeeper is reaching out her hands to the monkey. A tall giraffe is behind a wooden fence. A red balloon is flying in the sky, and there is a yellow bucket on the ground.",
+   "ask": "What was the monkey holding?",
+   "ask_ko": "원숭이가 뭘 들고 있었어?",
+   "spots": [
+    {
+     "id": "monkey",
+     "en": "a monkey",
+     "ko": "원숭이",
+     "x": 63,
+     "y": 58,
+     "cx": 63,
+     "cy": 59.5,
+     "rx": 14.5,
+     "ry": 18.5,
+     "desc": "a brown monkey wearing a green cap and holding a banana"
+    },
+    {
+     "id": "giraffe",
+     "en": "a giraffe",
+     "ko": "기린",
+     "x": 73,
+     "y": 23,
+     "cx": 64.5,
+     "cy": 14.5,
+     "rx": 8,
+     "ry": 9,
+     "desc": "a tall giraffe behind the fence",
+     "m": [
+      {
+       "cx": 80,
+       "cy": 38,
+       "rx": 15,
+       "ry": 26
+      }
+     ]
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 26.5,
+     "y": 52,
+     "cx": 24.5,
+     "cy": 66,
+     "rx": 14.5,
+     "ry": 34,
+     "desc": "a surprised zookeeper woman reaching out her hands",
+     "m": [
+      {
+       "cx": 32.5,
+       "cy": 41,
+       "rx": 8,
+       "ry": 11
+      },
+      {
+       "cx": 41,
+       "cy": 54,
+       "rx": 9,
+       "ry": 7
+      }
+     ]
+    },
+    {
+     "id": "balloon",
+     "en": "a red balloon",
+     "ko": "빨간 풍선",
+     "x": 41.8,
+     "y": 16.5,
+     "cx": 38.8,
+     "cy": 12,
+     "rx": 4.5,
+     "ry": 6.8,
+     "desc": "a red balloon flying in the sky"
+    },
+    {
+     "id": "bucket",
+     "en": "a yellow bucket",
+     "ko": "노란 양동이",
+     "x": 43,
+     "y": 87,
+     "cx": 43,
+     "cy": 87,
+     "rx": 8.5,
+     "ry": 11.5,
+     "desc": "a yellow bucket on the ground"
+    }
+   ],
+   "ans": "a banana",
+   "ans_ko": "바나나",
+   "life": [["Do you like monkeys?","너는 원숭이 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like bananas?","너는 바나나 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+  },
+  {
+   "id": "train",
+   "title": "기차 안의 새",
+   "scene": "It is a train by the sea. An old man is sleeping with his mouth open, and a white bird is standing on his head. A woman with glasses is reading a big blue book. A green suitcase is on the floor. The blue sea is outside the window.",
+   "ask": "What was the woman doing?",
+   "ask_ko": "그 여자는 뭐 하고 있었어?",
+   "spots": [
+    {
+     "id": "man",
+     "en": "an old man",
+     "ko": "할아버지",
+     "x": 20,
+     "y": 52,
+     "cx": 13.5,
+     "cy": 35,
+     "rx": 8.5,
+     "ry": 9.5,
+     "desc": "an old man sleeping on the train with his mouth open",
+     "m": [
+      {
+       "cx": 27,
+       "cy": 63,
+       "rx": 22,
+       "ry": 21
+      }
+     ]
+    },
+    {
+     "id": "bird",
+     "en": "a white bird",
+     "ko": "흰 새",
+     "x": 12,
+     "y": 20,
+     "cx": 10.8,
+     "cy": 19,
+     "rx": 7.5,
+     "ry": 8,
+     "desc": "a white bird standing on the old man's head"
+    },
+    {
+     "id": "sea",
+     "en": "the sea",
+     "ko": "바다",
+     "x": 36,
+     "y": 40.5,
+     "cx": 40,
+     "cy": 40.5,
+     "rx": 16.5,
+     "ry": 6,
+     "desc": "the blue sea outside the train window"
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 84,
+     "y": 46,
+     "cx": 76,
+     "cy": 49.5,
+     "rx": 17,
+     "ry": 26,
+     "desc": "a woman reading a big blue book"
+    },
+    {
+     "id": "suitcase",
+     "en": "a green suitcase",
+     "ko": "초록 여행 가방",
+     "x": 67,
+     "y": 88,
+     "cx": 69,
+     "cy": 87,
+     "rx": 13.5,
+     "ry": 15,
+     "desc": "an old green suitcase on the floor"
+    }
+   ],
+   "ans": "She was reading a book.",
+   "ans_ko": "책을 읽고 있었어",
+   "life": [["Do you like trains?","너는 기차 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like books?","너는 책 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+  },
+  {
+   "id": "birthday",
+   "title": "케이크 소동",
+   "scene": "There is a party in a backyard. A big chocolate cake is falling off the table, and a black dog is trying to catch it. A man with a party hat is very surprised. There are three yellow balloons, and many people are standing around a wooden table.",
+   "ask": "What was falling?",
+   "ask_ko": "뭐가 떨어지고 있었어?",
+   "spots": [
+    {
+     "id": "cake",
+     "en": "a cake",
+     "ko": "케이크",
+     "x": 64,
+     "y": 48,
+     "cx": 64,
+     "cy": 49,
+     "rx": 8,
+     "ry": 10,
+     "desc": "a big chocolate cake falling off the table"
+    },
+    {
+     "id": "dog",
+     "en": "a black dog",
+     "ko": "검은 개",
+     "x": 79,
+     "y": 72,
+     "cx": 80,
+     "cy": 74,
+     "rx": 21,
+     "ry": 21.5,
+     "desc": "a black dog trying to catch the cake"
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 33,
+     "y": 38,
+     "cx": 36,
+     "cy": 51.5,
+     "rx": 13.5,
+     "ry": 43,
+     "desc": "a surprised man wearing a party hat"
+    },
+    {
+     "id": "balloons",
+     "en": "yellow balloons",
+     "ko": "노란 풍선",
+     "x": 9,
+     "y": 21,
+     "cx": 9,
+     "cy": 20,
+     "rx": 10.5,
+     "ry": 14,
+     "desc": "three yellow balloons"
+    },
+    {
+     "id": "table",
+     "en": "a table",
+     "ko": "탁자",
+     "x": 50,
+     "y": 57,
+     "cx": 51,
+     "cy": 65,
+     "rx": 13,
+     "ry": 20,
+     "desc": "a long wooden table with food on it"
+    }
+   ],
+   "ans": "a cake",
+   "ans_ko": "케이크",
+   "life": [["Do you like cake?","너는 케이크 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like parties?","너는 파티 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+  },
+  {
+   "id": "museum",
+   "title": "박물관의 공룡",
+   "scene": "It is a big museum. There are huge dinosaur bones in the middle with a red rope around them. A small brown dog is running with a long bone in its mouth. A woman is laughing and pointing at the dog. A guard is sleeping on a chair.",
+   "ask": "What was in the dog's mouth?",
+   "ask_ko": "개 입에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "dinosaur",
+     "en": "a dinosaur",
+     "ko": "공룡",
+     "x": 54,
+     "y": 33,
+     "cx": 32,
+     "cy": 18,
+     "rx": 14.5,
+     "ry": 12.5,
+     "desc": "huge dinosaur bones in the middle of the museum",
+     "m": [
+      {
+       "cx": 54,
+       "cy": 40,
+       "rx": 20,
+       "ry": 21
+      }
+     ]
+    },
+    {
+     "id": "dog",
+     "en": "a dog",
+     "ko": "개",
+     "x": 34,
+     "y": 78,
+     "cx": 35.5,
+     "cy": 79,
+     "rx": 12,
+     "ry": 12.5,
+     "desc": "a small brown dog running with a long bone in its mouth"
+    },
+    {
+     "id": "guard",
+     "en": "a guard",
+     "ko": "경비 아저씨",
+     "x": 91,
+     "y": 57,
+     "cx": 88,
+     "cy": 62,
+     "rx": 12,
+     "ry": 22,
+     "desc": "a guard in a black cap sleeping on a chair",
+     "m": [
+      {
+       "cx": 75,
+       "cy": 77,
+       "rx": 12,
+       "ry": 11
+      }
+     ]
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 8.5,
+     "y": 55,
+     "cx": 8.8,
+     "cy": 58.5,
+     "rx": 8.7,
+     "ry": 19,
+     "desc": "a woman in a green jacket pointing at the dog"
+    },
+    {
+     "id": "rope",
+     "en": "a red rope",
+     "ko": "빨간 줄",
+     "x": 29,
+     "y": 56.5,
+     "cx": 38,
+     "cy": 56,
+     "rx": 16.5,
+     "ry": 6,
+     "desc": "a red rope around the dinosaur",
+     "m": [
+      {
+       "cx": 60,
+       "cy": 56,
+       "rx": 6.5,
+       "ry": 5
+      }
+     ]
+    }
+   ],
+   "ans": "a bone",
+   "ans_ko": "뼈",
+   "life": [["Do you like dinosaurs?","너는 공룡 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like museums?","너는 박물관 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+  },
+  {
+   "id": "river",
+   "title": "배 탄 곰",
+   "scene": "It is a river in the mountains. A big brown bear is sitting in a yellow boat. A fish is jumping out of the water. A woman is taking a photo with a camera, and there is a wooden bridge behind them.",
+   "ask": "What was in the yellow boat?",
+   "ask_ko": "노란 배에 뭐가 타고 있었어?",
+   "spots": [
+    {
+     "id": "bear",
+     "en": "a bear",
+     "ko": "곰",
+     "x": 70,
+     "y": 53,
+     "cx": 69,
+     "cy": 55,
+     "rx": 12,
+     "ry": 13.5,
+     "desc": "a big brown bear sitting in the boat"
+    },
+    {
+     "id": "boat",
+     "en": "a yellow boat",
+     "ko": "노란 배",
+     "x": 56,
+     "y": 74,
+     "cx": 60,
+     "cy": 71.5,
+     "rx": 24,
+     "ry": 13.5,
+     "desc": "a small yellow boat, a kayak, on the river"
+    },
+    {
+     "id": "fish",
+     "en": "a fish",
+     "ko": "물고기",
+     "x": 32,
+     "y": 58.5,
+     "cx": 31,
+     "cy": 63,
+     "rx": 11.5,
+     "ry": 12,
+     "desc": "a big fish jumping out of the water"
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 12.5,
+     "y": 38,
+     "cx": 12.6,
+     "cy": 41,
+     "rx": 7,
+     "ry": 20,
+     "desc": "a woman taking a photo with a camera"
+    },
+    {
+     "id": "bridge",
+     "en": "a bridge",
+     "ko": "다리",
+     "x": 59,
+     "y": 24,
+     "cx": 59,
+     "cy": 24,
+     "rx": 36,
+     "ry": 8,
+     "desc": "a long wooden bridge over the river"
+    }
+   ],
+   "ans": "a bear",
+   "ans_ko": "곰",
+   "life": [["Do you like bears?","너는 곰 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you take a photo?","너는 사진 찍을 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+  },
+  {
+   "id": "library",
+   "title": "무너지는 책 더미",
+   "scene": "It is a quiet library. A man on a tall ladder is taking a book. Many books are falling down. A woman has a finger on her lips. A gray cat is sleeping on an open book, and a round clock is on the wall.",
+   "ask": "What was the cat doing?",
+   "ask_ko": "고양이는 뭐 하고 있었어?",
+   "spots": [
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 24.5,
+     "y": 37,
+     "cx": 22.5,
+     "cy": 44,
+     "rx": 9,
+     "ry": 33,
+     "desc": "a man on a tall ladder taking a book"
+    },
+    {
+     "id": "books",
+     "en": "books",
+     "ko": "책",
+     "x": 36,
+     "y": 51,
+     "cx": 39,
+     "cy": 54,
+     "rx": 12.5,
+     "ry": 18.5,
+     "desc": "many books falling down"
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 76,
+     "y": 56,
+     "cx": 76,
+     "cy": 57,
+     "rx": 8,
+     "ry": 17,
+     "desc": "a woman with a finger on her lips"
+    },
+    {
+     "id": "cat",
+     "en": "a gray cat",
+     "ko": "회색 고양이",
+     "x": 88,
+     "y": 74,
+     "cx": 85.5,
+     "cy": 75,
+     "rx": 14,
+     "ry": 8,
+     "desc": "a gray cat sleeping on an open book"
+    },
+    {
+     "id": "clock",
+     "en": "a clock",
+     "ko": "시계",
+     "x": 56.5,
+     "y": 22.5,
+     "cx": 53.6,
+     "cy": 18.8,
+     "rx": 5,
+     "ry": 6,
+     "desc": "a round clock on the wall"
+    }
+   ],
+   "ans": "It was sleeping.",
+   "ans_ko": "자고 있었어",
+   "life": [["Do you like libraries?","너는 도서관 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like quiet places?","너는 조용한 곳 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+  },
+  {
+   "id": "harbor",
+   "title": "문어 모자 어부",
+   "scene": "It is a fishing harbor in the morning. A fisherman in yellow pants is pulling a net, and an octopus is on his head. Two seagulls are standing on a blue boat. There is a white lighthouse far away and a pile of orange balls on the ground.",
+   "ask": "What was on the fisherman's head?",
+   "ask_ko": "어부 머리 위에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "fisherman",
+     "en": "a fisherman",
+     "ko": "어부",
+     "x": 32,
+     "y": 46,
+     "cx": 31,
+     "cy": 60,
+     "rx": 13.5,
+     "ry": 35,
+     "desc": "a fisherman in yellow pants pulling a net"
+    },
+    {
+     "id": "octopus",
+     "en": "an octopus",
+     "ko": "문어",
+     "x": 28,
+     "y": 14.5,
+     "cx": 29.5,
+     "cy": 21,
+     "rx": 9,
+     "ry": 11,
+     "desc": "a red octopus on the fisherman's head"
+    },
+    {
+     "id": "gull",
+     "en": "seagulls",
+     "ko": "갈매기",
+     "x": 78,
+     "y": 44,
+     "cx": 78,
+     "cy": 45.5,
+     "rx": 6,
+     "ry": 7.5,
+     "desc": "two white seagulls standing on the boat",
+     "m": [
+      {
+       "cx": 91,
+       "cy": 43.5,
+       "rx": 6.5,
+       "ry": 7
+      }
+     ]
+    },
+    {
+     "id": "boat",
+     "en": "a blue boat",
+     "ko": "파란 배",
+     "x": 60,
+     "y": 56,
+     "cx": 68,
+     "cy": 56,
+     "rx": 27,
+     "ry": 18.5,
+     "desc": "an old blue boat on the water"
+    },
+    {
+     "id": "lighthouse",
+     "en": "a lighthouse",
+     "ko": "등대",
+     "x": 61.6,
+     "y": 22,
+     "cx": 61.6,
+     "cy": 17,
+     "rx": 3.8,
+     "ry": 7.5,
+     "desc": "a white lighthouse far away"
+    }
+   ],
+   "ans": "an octopus",
+   "ans_ko": "문어",
+   "life": [["Do you like the sea?","너는 바다 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like fish?","너는 물고기 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+  },
+  {
+   "id": "desert",
+   "title": "선글라스 낀 낙타",
+   "scene": "It is a sunny desert. A camel is wearing black sunglasses. A man in a hat is drinking water from a bottle. A red car is stuck in the sand, a small cactus has a pink flower, and a colorful balloon is in the sky.",
+   "ask": "What was the man drinking?",
+   "ask_ko": "아저씨가 뭘 마시고 있었어?",
+   "spots": [
+    {
+     "id": "camel",
+     "en": "a camel",
+     "ko": "낙타",
+     "x": 26,
+     "y": 45,
+     "cx": 26,
+     "cy": 53,
+     "rx": 18,
+     "ry": 24,
+     "desc": "a brown camel wearing black sunglasses",
+     "m": [
+      {
+       "cx": 39,
+       "cy": 35,
+       "rx": 5,
+       "ry": 7
+      }
+     ]
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 60,
+     "y": 47,
+     "cx": 58.5,
+     "cy": 58,
+     "rx": 12.5,
+     "ry": 36,
+     "desc": "a man in a hat drinking water from a bottle"
+    },
+    {
+     "id": "car",
+     "en": "a red car",
+     "ko": "빨간 차",
+     "x": 82,
+     "y": 53,
+     "cx": 80.5,
+     "cy": 55,
+     "rx": 16,
+     "ry": 13,
+     "desc": "a red car, a jeep, stuck in the sand"
+    },
+    {
+     "id": "cactus",
+     "en": "a cactus",
+     "ko": "선인장",
+     "x": 18,
+     "y": 87,
+     "cx": 18,
+     "cy": 86,
+     "rx": 6.5,
+     "ry": 9,
+     "desc": "a small green cactus with a pink flower"
+    },
+    {
+     "id": "balloon",
+     "en": "a balloon",
+     "ko": "열기구",
+     "x": 82.5,
+     "y": 26,
+     "cx": 79.8,
+     "cy": 22.3,
+     "rx": 4.5,
+     "ry": 6.5,
+     "desc": "a big colorful hot-air balloon in the sky"
+    }
+   ],
+   "ans": "water",
+   "ans_ko": "물",
+   "life": [["Do you like hot days?","너는 더운 날 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like sand?","너는 모래 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+  },
+  {
+   "id": "icecream",
+   "title": "아이스크림 차",
+   "scene": "It is a summer day in a park. A pink and white ice cream truck is under a big tree. A man has dropped his ice cream on his shoe. A squirrel is eating the ice cream cone on the ground, and a woman is riding a green bike.",
+   "ask": "What was the squirrel eating?",
+   "ask_ko": "다람쥐가 뭘 먹고 있었어?",
+   "spots": [
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 42,
+     "y": 47,
+     "cx": 42,
+     "cy": 59.5,
+     "rx": 10,
+     "ry": 32,
+     "desc": "a man in a blue T-shirt looking down at his ice cream on the ground"
+    },
+    {
+     "id": "truck",
+     "en": "an ice cream truck",
+     "ko": "아이스크림 차",
+     "x": 21,
+     "y": 50,
+     "cx": 20,
+     "cy": 45,
+     "rx": 20.5,
+     "ry": 16.5,
+     "desc": "a pink and white ice cream truck"
+    },
+    {
+     "id": "squirrel",
+     "en": "a squirrel",
+     "ko": "다람쥐",
+     "x": 63,
+     "y": 86,
+     "cx": 60.5,
+     "cy": 85,
+     "rx": 9,
+     "ry": 7.5,
+     "desc": "a brown squirrel eating the ice cream cone"
+    },
+    {
+     "id": "rider",
+     "en": "a woman on a bike",
+     "ko": "자전거 탄 여자",
+     "x": 83,
+     "y": 47,
+     "cx": 85.5,
+     "cy": 55,
+     "rx": 13,
+     "ry": 20.5,
+     "desc": "a woman in a yellow shirt riding a green bike"
+    },
+    {
+     "id": "tree",
+     "en": "a big tree",
+     "ko": "큰 나무",
+     "x": 18,
+     "y": 14,
+     "cx": 25,
+     "cy": 14,
+     "rx": 24,
+     "ry": 15,
+     "desc": "a big tree with many green leaves"
+    }
+   ],
+   "ans": "ice cream",
+   "ans_ko": "아이스크림",
+   "life": [["Do you like ice cream?","너는 아이스크림 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like summer?","너는 여름 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+  },
+  {
+   "id": "garden",
+   "title": "정원의 물벼락",
+   "scene": "It is a summer day in a garden. A laughing woman is holding a green hose, and the water is hitting a man's face. A turtle is on a skateboard. There are three big sunflowers and a blue ladder under a tree.",
+   "ask": "Where was the turtle?",
+   "ask_ko": "거북이는 어디에 있었어?",
+   "spots": [
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 15.5,
+     "y": 39,
+     "cx": 17,
+     "cy": 49,
+     "rx": 10,
+     "ry": 28,
+     "desc": "a laughing woman holding a green hose"
+    },
+    {
+     "id": "man",
+     "en": "a wet man",
+     "ko": "물 맞은 아저씨",
+     "x": 51,
+     "y": 37,
+     "cx": 50.5,
+     "cy": 51,
+     "rx": 11,
+     "ry": 33,
+     "desc": "a man all wet with water on his face"
+    },
+    {
+     "id": "turtle",
+     "en": "a turtle",
+     "ko": "거북이",
+     "x": 30,
+     "y": 82.5,
+     "cx": 29,
+     "cy": 86,
+     "rx": 12,
+     "ry": 8.5,
+     "desc": "a brown turtle standing on a skateboard"
+    },
+    {
+     "id": "sunflowers",
+     "en": "sunflowers",
+     "ko": "해바라기",
+     "x": 84.5,
+     "y": 30,
+     "cx": 85,
+     "cy": 36,
+     "rx": 14.5,
+     "ry": 13,
+     "desc": "three big yellow sunflowers"
+    },
+    {
+     "id": "ladder",
+     "en": "a blue ladder",
+     "ko": "파란 사다리",
+     "x": 68,
+     "y": 35,
+     "cx": 67.5,
+     "cy": 37,
+     "rx": 5.5,
+     "ry": 20,
+     "desc": "a tall blue ladder next to the tree"
+    }
+   ],
+   "ans": "on a skateboard",
+   "ans_ko": "스케이트보드 위",
+   "life": [["Do you like flowers?","너는 꽃 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like turtles?","너는 거북이 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+  },
+  {
+   "id": "laundry",
+   "title": "바람 부는 빨랫줄",
+   "scene": "It is a windy day in a backyard. A woman is running after a white shirt in the air. A goat has red pants on its head. Clothes are hanging on a line, and a big basket is upside down on the grass.",
+   "ask": "What was on the goat's head?",
+   "ask_ko": "염소 머리에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 29,
+     "y": 43,
+     "cx": 29.5,
+     "cy": 49,
+     "rx": 14,
+     "ry": 25,
+     "desc": "a woman running after the white shirt"
+    },
+    {
+     "id": "shirt",
+     "en": "a white shirt",
+     "ko": "흰 셔츠",
+     "x": 55,
+     "y": 15,
+     "cx": 52,
+     "cy": 17.5,
+     "rx": 14.5,
+     "ry": 11.5,
+     "desc": "a white shirt flying in the wind"
+    },
+    {
+     "id": "goat",
+     "en": "a goat",
+     "ko": "염소",
+     "x": 56,
+     "y": 61,
+     "cx": 64,
+     "cy": 65,
+     "rx": 19,
+     "ry": 23.5,
+     "desc": "a goat with red pants on its head"
+    },
+    {
+     "id": "clothes",
+     "en": "clothes",
+     "ko": "빨래",
+     "x": 52,
+     "y": 38,
+     "cx": 50,
+     "cy": 38,
+     "rx": 13,
+     "ry": 9.5,
+     "desc": "clothes hanging on a line, a blue T-shirt and socks",
+     "m": [
+      {
+       "cx": 17,
+       "cy": 40,
+       "rx": 9,
+       "ry": 10
+      }
+     ]
+    },
+    {
+     "id": "basket",
+     "en": "a basket",
+     "ko": "바구니",
+     "x": 34,
+     "y": 87,
+     "cx": 33.5,
+     "cy": 85,
+     "rx": 13,
+     "ry": 11,
+     "desc": "a big wooden basket upside down on the grass"
+    }
+   ],
+   "ans": "red pants",
+   "ans_ko": "빨간 바지",
+   "life": [["Do you like windy days?","너는 바람 부는 날 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like goats?","너는 염소 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
   }
  ]
 }
