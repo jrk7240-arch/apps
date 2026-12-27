@@ -1,0 +1,32 @@
+{
+ "id": "/apps/duty/",
+ "name": "근무 신청",
+ "short_name": "근무 신청",
+ "description": "병동 근무 신청",
+ "lang": "ko",
+ "start_url": "/apps/duty/",
+ "scope": "/apps/duty/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0b4d50",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
