@@ -227,6 +227,486 @@
    ]
   },
   {
+   "id": "birthday",
+   "title": "케이크 소동",
+   "scene": "There is a party in a backyard. A big chocolate cake is falling off the table, and a black dog is trying to catch it. A man with a party hat is very surprised. There are three yellow balloons, and many people are standing around a wooden table.",
+   "ask": "What was falling?",
+   "ask_ko": "뭐가 떨어지고 있었어?",
+   "spots": [
+    {
+     "id": "cake",
+     "en": "a cake",
+     "ko": "케이크",
+     "x": 64,
+     "y": 48,
+     "cx": 64,
+     "cy": 49,
+     "rx": 8,
+     "ry": 10,
+     "desc": "a big chocolate cake falling off the table"
+    },
+    {
+     "id": "dog",
+     "en": "a black dog",
+     "ko": "검은 개",
+     "x": 79,
+     "y": 72,
+     "cx": 80,
+     "cy": 74,
+     "rx": 21,
+     "ry": 21.5,
+     "desc": "a black dog trying to catch the cake"
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 33,
+     "y": 38,
+     "cx": 36,
+     "cy": 51.5,
+     "rx": 13.5,
+     "ry": 43,
+     "desc": "a surprised man wearing a party hat"
+    },
+    {
+     "id": "balloons",
+     "en": "yellow balloons",
+     "ko": "노란 풍선",
+     "x": 9,
+     "y": 21,
+     "cx": 9,
+     "cy": 20,
+     "rx": 10.5,
+     "ry": 14,
+     "desc": "three yellow balloons"
+    },
+    {
+     "id": "table",
+     "en": "a table",
+     "ko": "탁자",
+     "x": 50,
+     "y": 57,
+     "cx": 51,
+     "cy": 65,
+     "rx": 13,
+     "ry": 20,
+     "desc": "a long wooden table with food on it"
+    }
+   ],
+   "ans": "a cake",
+   "ans_ko": "케이크",
+   "life": [
+    [
+     "Do you like cake?",
+     "너는 케이크 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like parties?",
+     "너는 파티 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the cake falling?",
+     "케이크가 왜 떨어지고 있을까?",
+     "Because …",
+     "the dog pushed it",
+     "개가 밀었어",
+     "it is too big",
+     "너무 커"
+    ],
+    [
+     "What will the dog do next?",
+     "개는 이제 어떻게 할까?",
+     "It will …",
+     "it will eat the cake",
+     "케이크를 먹을 거야",
+     "it will run away",
+     "도망갈 거야"
+    ]
+   ],
+   "film": 1
+  },
+  {
+   "id": "museum",
+   "title": "박물관의 공룡",
+   "scene": "It is a big museum. There are huge dinosaur bones in the middle with a red rope around them. A small brown dog is running with a long bone in its mouth. A woman is laughing and pointing at the dog. A guard is sleeping on a chair.",
+   "ask": "What was in the dog's mouth?",
+   "ask_ko": "개 입에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "dinosaur",
+     "en": "a dinosaur",
+     "ko": "공룡",
+     "x": 54,
+     "y": 33,
+     "cx": 32,
+     "cy": 18,
+     "rx": 14.5,
+     "ry": 12.5,
+     "desc": "huge dinosaur bones in the middle of the museum",
+     "m": [
+      {
+       "cx": 54,
+       "cy": 40,
+       "rx": 20,
+       "ry": 21
+      }
+     ]
+    },
+    {
+     "id": "dog",
+     "en": "a dog",
+     "ko": "개",
+     "x": 34,
+     "y": 78,
+     "cx": 35.5,
+     "cy": 79,
+     "rx": 12,
+     "ry": 12.5,
+     "desc": "a small brown dog running with a long bone in its mouth"
+    },
+    {
+     "id": "guard",
+     "en": "a guard",
+     "ko": "경비 아저씨",
+     "x": 91,
+     "y": 57,
+     "cx": 88,
+     "cy": 62,
+     "rx": 12,
+     "ry": 22,
+     "desc": "a guard in a black cap sleeping on a chair",
+     "m": [
+      {
+       "cx": 75,
+       "cy": 77,
+       "rx": 12,
+       "ry": 11
+      }
+     ]
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 8.5,
+     "y": 55,
+     "cx": 8.8,
+     "cy": 58.5,
+     "rx": 8.7,
+     "ry": 19,
+     "desc": "a woman in a green jacket pointing at the dog"
+    },
+    {
+     "id": "rope",
+     "en": "a red rope",
+     "ko": "빨간 줄",
+     "x": 29,
+     "y": 56.5,
+     "cx": 38,
+     "cy": 56,
+     "rx": 16.5,
+     "ry": 6,
+     "desc": "a red rope around the dinosaur",
+     "m": [
+      {
+       "cx": 60,
+       "cy": 56,
+       "rx": 6.5,
+       "ry": 5
+      }
+     ]
+    }
+   ],
+   "ans": "a bone",
+   "ans_ko": "뼈",
+   "life": [
+    [
+     "Do you like dinosaurs?",
+     "너는 공룡 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like museums?",
+     "너는 박물관 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why does the dog have a bone?",
+     "개는 왜 뼈를 물고 있을까?",
+     "Because …",
+     "it likes bones",
+     "뼈를 좋아해",
+     "it is hungry",
+     "배가 고파"
+    ],
+    [
+     "What will the guard do next?",
+     "경비 아저씨는 이제 어떻게 할까?",
+     "He will …",
+     "he will wake up",
+     "잠에서 깰 거야",
+     "he will run after the dog",
+     "개를 쫓아갈 거야"
+    ]
+   ],
+   "film": "r"
+  },
+  {
+   "id": "soccer",
+   "title": "공 물고 간 개",
+   "scene": "A dog is running away with the soccer ball. A player covered in mud is laughing. A referee is blowing a whistle. There is a goal behind them and a big dark cloud in the sky.",
+   "ask": "Who took the ball?",
+   "ask_ko": "공을 누가 가져갔어?",
+   "spots": [
+    {
+     "id": "player",
+     "en": "a dirty player",
+     "ko": "흙투성이 선수",
+     "x": 28.5,
+     "y": 58.8,
+     "cx": 29.0,
+     "cy": 66.5,
+     "rx": 14.0,
+     "ry": 20.6,
+     "desc": "a soccer player covered in mud"
+    },
+    {
+     "id": "dog",
+     "en": "a dog",
+     "ko": "개",
+     "x": 63.0,
+     "y": 72.4,
+     "cx": 65.5,
+     "cy": 74.1,
+     "rx": 13.5,
+     "ry": 14.1,
+     "desc": "a brown dog running with the ball in its mouth"
+    },
+    {
+     "id": "goal",
+     "en": "a goal",
+     "ko": "골대",
+     "x": 20.0,
+     "y": 39.4,
+     "cx": 48,
+     "cy": 46,
+     "rx": 11,
+     "ry": 14,
+     "desc": "a white goal with a net",
+     "m": [
+      {
+       "cx": 14,
+       "cy": 48,
+       "rx": 8,
+       "ry": 15
+      }
+     ]
+    },
+    {
+     "id": "referee",
+     "en": "a referee",
+     "ko": "심판",
+     "x": 82.5,
+     "y": 47.1,
+     "cx": 82.2,
+     "cy": 57.6,
+     "rx": 7.2,
+     "ry": 23.5,
+     "desc": "a referee in black blowing a whistle"
+    },
+    {
+     "id": "cloud",
+     "en": "a dark cloud",
+     "ko": "먹구름",
+     "x": 52.0,
+     "y": 15.3,
+     "cx": 53.0,
+     "cy": 15.9,
+     "rx": 35.0,
+     "ry": 15.3,
+     "desc": "a big dark rain cloud"
+    }
+   ],
+   "ans": "a dog",
+   "ans_ko": "개",
+   "life": [
+    [
+     "Do you like soccer?",
+     "너는 축구 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you run fast?",
+     "너는 빨리 달릴 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the dog taking the ball?",
+     "개는 왜 공을 가져갈까?",
+     "Because …",
+     "it wants to play",
+     "놀고 싶어",
+     "it likes the ball",
+     "공을 좋아해"
+    ],
+    [
+     "What will the players do next?",
+     "선수들은 이제 어떻게 할까?",
+     "They will …",
+     "they will run fast",
+     "빨리 뛸 거야",
+     "they will find a new ball",
+     "새 공을 찾을 거야"
+    ]
+   ],
+   "film": "r"
+  },
+  {
+   "id": "laundry",
+   "title": "바람 부는 빨랫줄",
+   "scene": "It is a windy day in a backyard. A woman is running after a white shirt in the air. A goat has red pants on its head. Clothes are hanging on a line, and a big basket is upside down on the grass.",
+   "ask": "What was on the goat's head?",
+   "ask_ko": "염소 머리에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 29,
+     "y": 43,
+     "cx": 29.5,
+     "cy": 49,
+     "rx": 14,
+     "ry": 25,
+     "desc": "a woman running after the white shirt"
+    },
+    {
+     "id": "shirt",
+     "en": "a white shirt",
+     "ko": "흰 셔츠",
+     "x": 55,
+     "y": 15,
+     "cx": 52,
+     "cy": 17.5,
+     "rx": 14.5,
+     "ry": 11.5,
+     "desc": "a white shirt flying in the wind"
+    },
+    {
+     "id": "goat",
+     "en": "a goat",
+     "ko": "염소",
+     "x": 56,
+     "y": 61,
+     "cx": 64,
+     "cy": 65,
+     "rx": 19,
+     "ry": 23.5,
+     "desc": "a goat with red pants on its head"
+    },
+    {
+     "id": "clothes",
+     "en": "clothes",
+     "ko": "빨래",
+     "x": 52,
+     "y": 38,
+     "cx": 50,
+     "cy": 38,
+     "rx": 13,
+     "ry": 9.5,
+     "desc": "clothes hanging on a line, a blue T-shirt and socks",
+     "m": [
+      {
+       "cx": 17,
+       "cy": 40,
+       "rx": 9,
+       "ry": 10
+      }
+     ]
+    },
+    {
+     "id": "basket",
+     "en": "a basket",
+     "ko": "바구니",
+     "x": 34,
+     "y": 87,
+     "cx": 33.5,
+     "cy": 85,
+     "rx": 13,
+     "ry": 11,
+     "desc": "a big wooden basket upside down on the grass"
+    }
+   ],
+   "ans": "red pants",
+   "ans_ko": "빨간 바지",
+   "life": [
+    [
+     "Do you like windy days?",
+     "너는 바람 부는 날 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like goats?",
+     "너는 염소 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why does the goat have the pants?",
+     "염소는 왜 바지를 가지고 있을까?",
+     "Because …",
+     "the wind blew them",
+     "바람에 날아왔어",
+     "it wants to play",
+     "놀고 싶어"
+    ],
+    [
+     "What will the woman do next?",
+     "아주머니는 이제 어떻게 할까?",
+     "She will …",
+     "she will catch the shirt",
+     "셔츠를 잡을 거야",
+     "she will run to the goat",
+     "염소에게 뛰어갈 거야"
+    ]
+   ],
+   "film": 1
+  },
+  {
    "id": "beach",
    "title": "모래성 해변",
    "scene": "It is a sunny day at the beach. There is a big sandcastle and a red crab on a towel. A man is sleeping near a blue umbrella, and a white boat is on the sea.",
@@ -768,123 +1248,6 @@
      "비행기를 탈 거야",
      "it will dance",
      "춤을 출 거야"
-    ]
-   ]
-  },
-  {
-   "id": "soccer",
-   "title": "공 물고 간 개",
-   "scene": "A dog is running away with the soccer ball. A player covered in mud is laughing. A referee is blowing a whistle. There is a goal behind them and a big dark cloud in the sky.",
-   "ask": "Who took the ball?",
-   "ask_ko": "공을 누가 가져갔어?",
-   "spots": [
-    {
-     "id": "player",
-     "en": "a dirty player",
-     "ko": "흙투성이 선수",
-     "x": 28.5,
-     "y": 58.8,
-     "cx": 29.0,
-     "cy": 66.5,
-     "rx": 14.0,
-     "ry": 20.6,
-     "desc": "a soccer player covered in mud"
-    },
-    {
-     "id": "dog",
-     "en": "a dog",
-     "ko": "개",
-     "x": 63.0,
-     "y": 72.4,
-     "cx": 65.5,
-     "cy": 74.1,
-     "rx": 13.5,
-     "ry": 14.1,
-     "desc": "a brown dog running with the ball in its mouth"
-    },
-    {
-     "id": "goal",
-     "en": "a goal",
-     "ko": "골대",
-     "x": 20.0,
-     "y": 39.4,
-     "cx": 48,
-     "cy": 46,
-     "rx": 11,
-     "ry": 14,
-     "desc": "a white goal with a net",
-     "m": [
-      {
-       "cx": 14,
-       "cy": 48,
-       "rx": 8,
-       "ry": 15
-      }
-     ]
-    },
-    {
-     "id": "referee",
-     "en": "a referee",
-     "ko": "심판",
-     "x": 82.5,
-     "y": 47.1,
-     "cx": 82.2,
-     "cy": 57.6,
-     "rx": 7.2,
-     "ry": 23.5,
-     "desc": "a referee in black blowing a whistle"
-    },
-    {
-     "id": "cloud",
-     "en": "a dark cloud",
-     "ko": "먹구름",
-     "x": 52.0,
-     "y": 15.3,
-     "cx": 53.0,
-     "cy": 15.9,
-     "rx": 35.0,
-     "ry": 15.3,
-     "desc": "a big dark rain cloud"
-    }
-   ],
-   "ans": "a dog",
-   "ans_ko": "개",
-   "life": [
-    [
-     "Do you like soccer?",
-     "너는 축구 좋아해?",
-     "yes, I do",
-     "응, 그래",
-     "no, I do not",
-     "아니, 안 그래"
-    ],
-    [
-     "Can you run fast?",
-     "너는 빨리 달릴 수 있어?",
-     "yes, I can",
-     "응, 할 수 있어",
-     "no, I cannot",
-     "아니, 못 해"
-    ]
-   ],
-   "grow": [
-    [
-     "Why is the dog taking the ball?",
-     "개는 왜 공을 가져갈까?",
-     "Because …",
-     "it wants to play",
-     "놀고 싶어",
-     "it likes the ball",
-     "공을 좋아해"
-    ],
-    [
-     "What will the players do next?",
-     "선수들은 이제 어떻게 할까?",
-     "They will …",
-     "they will run fast",
-     "빨리 뛸 거야",
-     "they will find a new ball",
-     "새 공을 찾을 거야"
     ]
    ]
   },
@@ -1791,248 +2154,6 @@
    ]
   },
   {
-   "id": "birthday",
-   "title": "케이크 소동",
-   "scene": "There is a party in a backyard. A big chocolate cake is falling off the table, and a black dog is trying to catch it. A man with a party hat is very surprised. There are three yellow balloons, and many people are standing around a wooden table.",
-   "ask": "What was falling?",
-   "ask_ko": "뭐가 떨어지고 있었어?",
-   "spots": [
-    {
-     "id": "cake",
-     "en": "a cake",
-     "ko": "케이크",
-     "x": 64,
-     "y": 48,
-     "cx": 64,
-     "cy": 49,
-     "rx": 8,
-     "ry": 10,
-     "desc": "a big chocolate cake falling off the table"
-    },
-    {
-     "id": "dog",
-     "en": "a black dog",
-     "ko": "검은 개",
-     "x": 79,
-     "y": 72,
-     "cx": 80,
-     "cy": 74,
-     "rx": 21,
-     "ry": 21.5,
-     "desc": "a black dog trying to catch the cake"
-    },
-    {
-     "id": "man",
-     "en": "a man",
-     "ko": "남자",
-     "x": 33,
-     "y": 38,
-     "cx": 36,
-     "cy": 51.5,
-     "rx": 13.5,
-     "ry": 43,
-     "desc": "a surprised man wearing a party hat"
-    },
-    {
-     "id": "balloons",
-     "en": "yellow balloons",
-     "ko": "노란 풍선",
-     "x": 9,
-     "y": 21,
-     "cx": 9,
-     "cy": 20,
-     "rx": 10.5,
-     "ry": 14,
-     "desc": "three yellow balloons"
-    },
-    {
-     "id": "table",
-     "en": "a table",
-     "ko": "탁자",
-     "x": 50,
-     "y": 57,
-     "cx": 51,
-     "cy": 65,
-     "rx": 13,
-     "ry": 20,
-     "desc": "a long wooden table with food on it"
-    }
-   ],
-   "ans": "a cake",
-   "ans_ko": "케이크",
-   "life": [
-    [
-     "Do you like cake?",
-     "너는 케이크 좋아해?",
-     "yes, I do",
-     "응, 그래",
-     "no, I do not",
-     "아니, 안 그래"
-    ],
-    [
-     "Do you like parties?",
-     "너는 파티 좋아해?",
-     "yes, I do",
-     "응, 그래",
-     "no, I do not",
-     "아니, 안 그래"
-    ]
-   ],
-   "grow": [
-    [
-     "Why is the cake falling?",
-     "케이크가 왜 떨어지고 있을까?",
-     "Because …",
-     "the dog pushed it",
-     "개가 밀었어",
-     "it is too big",
-     "너무 커"
-    ],
-    [
-     "What will the dog do next?",
-     "개는 이제 어떻게 할까?",
-     "It will …",
-     "it will eat the cake",
-     "케이크를 먹을 거야",
-     "it will run away",
-     "도망갈 거야"
-    ]
-   ]
-  },
-  {
-   "id": "museum",
-   "title": "박물관의 공룡",
-   "scene": "It is a big museum. There are huge dinosaur bones in the middle with a red rope around them. A small brown dog is running with a long bone in its mouth. A woman is laughing and pointing at the dog. A guard is sleeping on a chair.",
-   "ask": "What was in the dog's mouth?",
-   "ask_ko": "개 입에 뭐가 있었어?",
-   "spots": [
-    {
-     "id": "dinosaur",
-     "en": "a dinosaur",
-     "ko": "공룡",
-     "x": 54,
-     "y": 33,
-     "cx": 32,
-     "cy": 18,
-     "rx": 14.5,
-     "ry": 12.5,
-     "desc": "huge dinosaur bones in the middle of the museum",
-     "m": [
-      {
-       "cx": 54,
-       "cy": 40,
-       "rx": 20,
-       "ry": 21
-      }
-     ]
-    },
-    {
-     "id": "dog",
-     "en": "a dog",
-     "ko": "개",
-     "x": 34,
-     "y": 78,
-     "cx": 35.5,
-     "cy": 79,
-     "rx": 12,
-     "ry": 12.5,
-     "desc": "a small brown dog running with a long bone in its mouth"
-    },
-    {
-     "id": "guard",
-     "en": "a guard",
-     "ko": "경비 아저씨",
-     "x": 91,
-     "y": 57,
-     "cx": 88,
-     "cy": 62,
-     "rx": 12,
-     "ry": 22,
-     "desc": "a guard in a black cap sleeping on a chair",
-     "m": [
-      {
-       "cx": 75,
-       "cy": 77,
-       "rx": 12,
-       "ry": 11
-      }
-     ]
-    },
-    {
-     "id": "woman",
-     "en": "a woman",
-     "ko": "여자",
-     "x": 8.5,
-     "y": 55,
-     "cx": 8.8,
-     "cy": 58.5,
-     "rx": 8.7,
-     "ry": 19,
-     "desc": "a woman in a green jacket pointing at the dog"
-    },
-    {
-     "id": "rope",
-     "en": "a red rope",
-     "ko": "빨간 줄",
-     "x": 29,
-     "y": 56.5,
-     "cx": 38,
-     "cy": 56,
-     "rx": 16.5,
-     "ry": 6,
-     "desc": "a red rope around the dinosaur",
-     "m": [
-      {
-       "cx": 60,
-       "cy": 56,
-       "rx": 6.5,
-       "ry": 5
-      }
-     ]
-    }
-   ],
-   "ans": "a bone",
-   "ans_ko": "뼈",
-   "life": [
-    [
-     "Do you like dinosaurs?",
-     "너는 공룡 좋아해?",
-     "yes, I do",
-     "응, 그래",
-     "no, I do not",
-     "아니, 안 그래"
-    ],
-    [
-     "Do you like museums?",
-     "너는 박물관 좋아해?",
-     "yes, I do",
-     "응, 그래",
-     "no, I do not",
-     "아니, 안 그래"
-    ]
-   ],
-   "grow": [
-    [
-     "Why does the dog have a bone?",
-     "개는 왜 뼈를 물고 있을까?",
-     "Because …",
-     "it likes bones",
-     "뼈를 좋아해",
-     "it is hungry",
-     "배가 고파"
-    ],
-    [
-     "What will the guard do next?",
-     "경비 아저씨는 이제 어떻게 할까?",
-     "He will …",
-     "he will wake up",
-     "잠에서 깰 거야",
-     "he will run after the dog",
-     "개를 쫓아갈 거야"
-    ]
-   ]
-  },
-  {
    "id": "river",
    "title": "배 탄 곰",
    "scene": "It is a river in the mountains. A big brown bear is sitting in a yellow boat. A fish is jumping out of the water. A woman is taking a photo with a camera, and there is a wooden bridge behind them.",
@@ -2699,123 +2820,6 @@
      "아주 빨리 갈 거야",
      "it will fall down",
      "떨어질 거야"
-    ]
-   ]
-  },
-  {
-   "id": "laundry",
-   "title": "바람 부는 빨랫줄",
-   "scene": "It is a windy day in a backyard. A woman is running after a white shirt in the air. A goat has red pants on its head. Clothes are hanging on a line, and a big basket is upside down on the grass.",
-   "ask": "What was on the goat's head?",
-   "ask_ko": "염소 머리에 뭐가 있었어?",
-   "spots": [
-    {
-     "id": "woman",
-     "en": "a woman",
-     "ko": "여자",
-     "x": 29,
-     "y": 43,
-     "cx": 29.5,
-     "cy": 49,
-     "rx": 14,
-     "ry": 25,
-     "desc": "a woman running after the white shirt"
-    },
-    {
-     "id": "shirt",
-     "en": "a white shirt",
-     "ko": "흰 셔츠",
-     "x": 55,
-     "y": 15,
-     "cx": 52,
-     "cy": 17.5,
-     "rx": 14.5,
-     "ry": 11.5,
-     "desc": "a white shirt flying in the wind"
-    },
-    {
-     "id": "goat",
-     "en": "a goat",
-     "ko": "염소",
-     "x": 56,
-     "y": 61,
-     "cx": 64,
-     "cy": 65,
-     "rx": 19,
-     "ry": 23.5,
-     "desc": "a goat with red pants on its head"
-    },
-    {
-     "id": "clothes",
-     "en": "clothes",
-     "ko": "빨래",
-     "x": 52,
-     "y": 38,
-     "cx": 50,
-     "cy": 38,
-     "rx": 13,
-     "ry": 9.5,
-     "desc": "clothes hanging on a line, a blue T-shirt and socks",
-     "m": [
-      {
-       "cx": 17,
-       "cy": 40,
-       "rx": 9,
-       "ry": 10
-      }
-     ]
-    },
-    {
-     "id": "basket",
-     "en": "a basket",
-     "ko": "바구니",
-     "x": 34,
-     "y": 87,
-     "cx": 33.5,
-     "cy": 85,
-     "rx": 13,
-     "ry": 11,
-     "desc": "a big wooden basket upside down on the grass"
-    }
-   ],
-   "ans": "red pants",
-   "ans_ko": "빨간 바지",
-   "life": [
-    [
-     "Do you like windy days?",
-     "너는 바람 부는 날 좋아해?",
-     "yes, I do",
-     "응, 그래",
-     "no, I do not",
-     "아니, 안 그래"
-    ],
-    [
-     "Do you like goats?",
-     "너는 염소 좋아해?",
-     "yes, I do",
-     "응, 그래",
-     "no, I do not",
-     "아니, 안 그래"
-    ]
-   ],
-   "grow": [
-    [
-     "Why does the goat have the pants?",
-     "염소는 왜 바지를 가지고 있을까?",
-     "Because …",
-     "the wind blew them",
-     "바람에 날아왔어",
-     "it wants to play",
-     "놀고 싶어"
-    ],
-    [
-     "What will the woman do next?",
-     "아주머니는 이제 어떻게 할까?",
-     "She will …",
-     "she will catch the shirt",
-     "셔츠를 잡을 거야",
-     "she will run to the goat",
-     "염소에게 뛰어갈 거야"
     ]
    ]
   }
