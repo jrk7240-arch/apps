@@ -77,7 +77,45 @@
     }
    ],
    "ans": "a hat",
-   "ans_ko": "모자","life":[["Do you like dogs?","너는 개 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you ride a bike?","너는 자전거 탈 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+   "ans_ko": "모자",
+   "life": [
+    [
+     "Do you like dogs?",
+     "너는 개 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you ride a bike?",
+     "너는 자전거 탈 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the dog so happy?",
+     "개가 왜 저렇게 신났을까?",
+     "Because …",
+     "it likes to run",
+     "달리는 걸 좋아해",
+     "it is with friends",
+     "친구들이랑 있어"
+    ],
+    [
+     "Where will the hat go?",
+     "모자는 어디로 날아갈까?",
+     "It will …",
+     "it will fall down",
+     "아래로 떨어질 거야",
+     "it will go to the sea",
+     "바다로 갈 거야"
+    ]
+   ]
   },
   {
    "id": "kitchen",
@@ -148,7 +186,45 @@
     }
    ],
    "ans": "a fish",
-   "ans_ko": "생선","life":[["Do you like cats?","너는 고양이 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like milk?","너는 우유 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "ans_ko": "생선",
+   "life": [
+    [
+     "Do you like cats?",
+     "너는 고양이 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like milk?",
+     "너는 우유 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the cat on the table?",
+     "고양이가 왜 식탁 위에 있을까?",
+     "Because …",
+     "it is hungry",
+     "배가 고파",
+     "it wants the fish",
+     "생선이 먹고 싶어"
+    ],
+    [
+     "What will the cat do next?",
+     "고양이는 이제 어떻게 할까?",
+     "It will …",
+     "it will run away",
+     "도망갈 거야",
+     "it will eat the fish",
+     "생선을 먹을 거야"
+    ]
+   ]
   },
   {
    "id": "beach",
@@ -219,7 +295,45 @@
     }
    ],
    "ans": "He was sleeping.",
-   "ans_ko": "자고 있었어","life":[["Do you like the beach?","너는 바닷가 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you swim?","너는 수영할 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+   "ans_ko": "자고 있었어",
+   "life": [
+    [
+     "Do you like the beach?",
+     "너는 바닷가 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you swim?",
+     "너는 수영할 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the man sleeping?",
+     "아저씨는 왜 자고 있을까?",
+     "Because …",
+     "he is very tired",
+     "아주 피곤해",
+     "it is warm there",
+     "거기가 따뜻해"
+    ],
+    [
+     "What will the crab do next?",
+     "게는 이제 어떻게 할까?",
+     "It will …",
+     "it will go to the sea",
+     "바다로 갈 거야",
+     "it will touch his foot",
+     "아저씨 발을 건드릴 거야"
+    ]
+   ]
   },
   {
    "id": "race",
@@ -290,7 +404,45 @@
     }
    ],
    "ans": "a duck",
-   "ans_ko": "오리","life":[["Do you like cars?","너는 자동차 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like fast cars?","너는 빠른 차 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "ans_ko": "오리",
+   "life": [
+    [
+     "Do you like cars?",
+     "너는 자동차 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like fast cars?",
+     "너는 빠른 차 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the man changing the wheel?",
+     "아저씨는 왜 바퀴를 갈고 있을까?",
+     "Because …",
+     "the wheel is old",
+     "바퀴가 낡았어",
+     "the wheel is broken",
+     "바퀴가 고장 났어"
+    ],
+    [
+     "What will the duck do next?",
+     "오리는 이제 어떻게 할까?",
+     "It will …",
+     "it will walk away",
+     "걸어갈 거야",
+     "it will ride the car",
+     "차를 탈 거야"
+    ]
+   ]
   },
   {
    "id": "snow",
@@ -361,7 +513,45 @@
     }
    ],
    "ans": "sunglasses",
-   "ans_ko": "선글라스","life":[["Do you like snow?","너는 눈 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you ski?","너는 스키 탈 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+   "ans_ko": "선글라스",
+   "life": [
+    [
+     "Do you like snow?",
+     "너는 눈 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you ski?",
+     "너는 스키 탈 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the skier laughing?",
+     "스키 타는 사람은 왜 웃고 있을까?",
+     "Because …",
+     "it is fun",
+     "재미있어",
+     "the snow is soft",
+     "눈이 폭신해"
+    ],
+    [
+     "What will the dog do next?",
+     "개는 이제 어떻게 할까?",
+     "It will …",
+     "it will help him",
+     "도와줄 거야",
+     "it will play in the snow",
+     "눈에서 놀 거야"
+    ]
+   ]
   },
   {
    "id": "bus",
@@ -432,7 +622,45 @@
     }
    ],
    "ans": "red",
-   "ans_ko": "빨간색","life":[["Do you like rainy days?","너는 비 오는 날 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like dogs?","너는 개 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "ans_ko": "빨간색",
+   "life": [
+    [
+     "Do you like rainy days?",
+     "너는 비 오는 날 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like dogs?",
+     "너는 개 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the dog wearing a raincoat?",
+     "개는 왜 비옷을 입었을까?",
+     "Because …",
+     "it is raining",
+     "비가 와",
+     "it is cold",
+     "추워"
+    ],
+    [
+     "What will the man do next?",
+     "아저씨는 이제 어떻게 할까?",
+     "He will …",
+     "he will take the bus",
+     "버스를 탈 거야",
+     "he will walk home",
+     "집까지 걸어갈 거야"
+    ]
+   ]
   },
   {
    "id": "airport",
@@ -503,7 +731,45 @@
     }
    ],
    "ans": "on a chair",
-   "ans_ko": "의자 위","life":[["Do you like airplanes?","너는 비행기 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you play the guitar?","너는 기타 칠 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+   "ans_ko": "의자 위",
+   "life": [
+    [
+     "Do you like airplanes?",
+     "너는 비행기 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you play the guitar?",
+     "너는 기타 칠 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the penguin at the airport?",
+     "펭귄은 왜 공항에 있을까?",
+     "Because …",
+     "it wants to fly",
+     "날고 싶어",
+     "it is going home",
+     "집에 가는 길이야"
+    ],
+    [
+     "What will the penguin do next?",
+     "펭귄은 이제 어떻게 할까?",
+     "It will …",
+     "it will take a plane",
+     "비행기를 탈 거야",
+     "it will dance",
+     "춤을 출 거야"
+    ]
+   ]
   },
   {
    "id": "soccer",
@@ -582,7 +848,45 @@
     }
    ],
    "ans": "a dog",
-   "ans_ko": "개","life":[["Do you like soccer?","너는 축구 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you run fast?","너는 빨리 달릴 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+   "ans_ko": "개",
+   "life": [
+    [
+     "Do you like soccer?",
+     "너는 축구 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you run fast?",
+     "너는 빨리 달릴 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the dog taking the ball?",
+     "개는 왜 공을 가져갈까?",
+     "Because …",
+     "it wants to play",
+     "놀고 싶어",
+     "it likes the ball",
+     "공을 좋아해"
+    ],
+    [
+     "What will the players do next?",
+     "선수들은 이제 어떻게 할까?",
+     "They will …",
+     "they will run fast",
+     "빨리 뛸 거야",
+     "they will find a new ball",
+     "새 공을 찾을 거야"
+    ]
+   ]
   },
   {
    "id": "camp",
@@ -653,7 +957,45 @@
     }
    ],
    "ans": "It was taking the bread.",
-   "ans_ko": "빵을 가져가고 있었어","life":[["Do you like camping?","너는 캠핑 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like the moon?","너는 달 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "ans_ko": "빵을 가져가고 있었어",
+   "life": [
+    [
+     "Do you like camping?",
+     "너는 캠핑 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like the moon?",
+     "너는 달 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the raccoon taking the bread?",
+     "너구리는 왜 빵을 가져갈까?",
+     "Because …",
+     "it is hungry",
+     "배가 고파",
+     "it has a baby",
+     "아기가 있어"
+    ],
+    [
+     "What will the raccoon do next?",
+     "너구리는 이제 어떻게 할까?",
+     "It will …",
+     "it will run away",
+     "도망갈 거야",
+     "it will eat the bread",
+     "빵을 먹을 거야"
+    ]
+   ]
   },
   {
    "id": "fishing",
@@ -724,7 +1066,45 @@
     }
    ],
    "ans": "an old boot",
-   "ans_ko": "낡은 장화","life":[["Do you like fishing?","너는 낚시 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you catch a fish?","너는 물고기 잡을 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+   "ans_ko": "낡은 장화",
+   "life": [
+    [
+     "Do you like fishing?",
+     "너는 낚시 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you catch a fish?",
+     "너는 물고기 잡을 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is there a boot in the sea?",
+     "바다에 왜 장화가 있을까?",
+     "Because …",
+     "somebody lost it",
+     "누가 잃어버렸어",
+     "it is very old",
+     "아주 낡았어"
+    ],
+    [
+     "What will the man do next?",
+     "아저씨는 이제 어떻게 할까?",
+     "He will …",
+     "he will try again",
+     "다시 해 볼 거야",
+     "he will go home",
+     "집에 갈 거야"
+    ]
+   ]
   },
   {
    "id": "market",
@@ -795,7 +1175,45 @@
     }
    ],
    "ans": "watermelons",
-   "ans_ko": "수박","life":[["Do you like watermelon?","너는 수박 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like birds?","너는 새 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "ans_ko": "수박",
+   "life": [
+    [
+     "Do you like watermelon?",
+     "너는 수박 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like birds?",
+     "너는 새 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the parrot in the store?",
+     "앵무새는 왜 가게에 있을까?",
+     "Because …",
+     "it likes fruit",
+     "과일을 좋아해",
+     "it lives there",
+     "거기 살아"
+    ],
+    [
+     "What will the woman do next?",
+     "아주머니는 이제 어떻게 할까?",
+     "She will …",
+     "she will see the eggs",
+     "달걀을 볼 거야",
+     "she will clean the floor",
+     "바닥을 닦을 거야"
+    ]
+   ]
   },
   {
    "id": "farm",
@@ -866,7 +1284,45 @@
     }
    ],
    "ans": "on the car",
-   "ans_ko": "차 위","life":[["Do you like apples?","너는 사과 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like animals?","너는 동물 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "ans_ko": "차 위",
+   "life": [
+    [
+     "Do you like apples?",
+     "너는 사과 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like animals?",
+     "너는 동물 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the goat on the car?",
+     "염소는 왜 차 위에 있을까?",
+     "Because …",
+     "it likes high places",
+     "높은 곳을 좋아해",
+     "it wants the apples",
+     "사과가 먹고 싶어"
+    ],
+    [
+     "What will the farmer do next?",
+     "농부는 이제 어떻게 할까?",
+     "He will …",
+     "he will call the goat",
+     "염소를 부를 거야",
+     "he will give it an apple",
+     "사과를 줄 거야"
+    ]
+   ]
   },
   {
    "id": "pizza",
@@ -937,7 +1393,45 @@
     }
    ],
    "ans": "dough",
-   "ans_ko": "피자 반죽","life":[["Do you like pizza?","너는 피자 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you cook?","너는 요리할 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+   "ans_ko": "피자 반죽",
+   "life": [
+    [
+     "Do you like pizza?",
+     "너는 피자 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you cook?",
+     "너는 요리할 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the dough on his head?",
+     "반죽이 왜 머리 위에 있을까?",
+     "Because …",
+     "it fell down",
+     "떨어졌어",
+     "he threw it too high",
+     "너무 높이 던졌어"
+    ],
+    [
+     "What will the cat do next?",
+     "고양이는 이제 어떻게 할까?",
+     "It will …",
+     "it will eat the pizza",
+     "피자를 먹을 거야",
+     "it will sleep",
+     "잠을 잘 거야"
+    ]
+   ]
   },
   {
    "id": "ski",
@@ -1009,7 +1503,44 @@
    ],
    "ans": "the violin",
    "ans_ko": "바이올린",
-   "life": [["Do you like winter?","너는 겨울 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you play the violin?","너는 바이올린 켤 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+   "life": [
+    [
+     "Do you like winter?",
+     "너는 겨울 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you play the violin?",
+     "너는 바이올린 켤 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is he playing the violin there?",
+     "왜 거기서 바이올린을 켜고 있을까?",
+     "Because …",
+     "he likes music",
+     "음악을 좋아해",
+     "he wants to be famous",
+     "유명해지고 싶어"
+    ],
+    [
+     "What will the deer do next?",
+     "사슴은 이제 어떻게 할까?",
+     "It will …",
+     "it will listen to music",
+     "음악을 들을 거야",
+     "it will wear the hat",
+     "모자를 쓸 거야"
+    ]
+   ]
   },
   {
    "id": "zoo",
@@ -1103,7 +1634,44 @@
    ],
    "ans": "a banana",
    "ans_ko": "바나나",
-   "life": [["Do you like monkeys?","너는 원숭이 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like bananas?","너는 바나나 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like monkeys?",
+     "너는 원숭이 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like bananas?",
+     "너는 바나나 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why does the monkey have a cap?",
+     "원숭이는 왜 모자를 가지고 있을까?",
+     "Because …",
+     "it took the cap",
+     "모자를 가져갔어",
+     "it looks cool",
+     "멋져 보여"
+    ],
+    [
+     "What will the monkey do next?",
+     "원숭이는 이제 어떻게 할까?",
+     "It will …",
+     "it will eat the banana",
+     "바나나를 먹을 거야",
+     "it will climb a tree",
+     "나무에 올라갈 거야"
+    ]
+   ]
   },
   {
    "id": "train",
@@ -1183,7 +1751,44 @@
    ],
    "ans": "She was reading a book.",
    "ans_ko": "책을 읽고 있었어",
-   "life": [["Do you like trains?","너는 기차 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like books?","너는 책 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like trains?",
+     "너는 기차 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like books?",
+     "너는 책 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the bird on his head?",
+     "새는 왜 할아버지 머리 위에 있을까?",
+     "Because …",
+     "it is tired",
+     "피곤해",
+     "his hair is soft",
+     "머리카락이 폭신해"
+    ],
+    [
+     "What will the old man do next?",
+     "할아버지는 이제 어떻게 할까?",
+     "He will …",
+     "he will wake up",
+     "잠에서 깰 거야",
+     "he will be surprised",
+     "깜짝 놀랄 거야"
+    ]
+   ]
   },
   {
    "id": "birthday",
@@ -1255,7 +1860,44 @@
    ],
    "ans": "a cake",
    "ans_ko": "케이크",
-   "life": [["Do you like cake?","너는 케이크 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like parties?","너는 파티 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like cake?",
+     "너는 케이크 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like parties?",
+     "너는 파티 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the cake falling?",
+     "케이크가 왜 떨어지고 있을까?",
+     "Because …",
+     "the dog pushed it",
+     "개가 밀었어",
+     "it is too big",
+     "너무 커"
+    ],
+    [
+     "What will the dog do next?",
+     "개는 이제 어떻게 할까?",
+     "It will …",
+     "it will eat the cake",
+     "케이크를 먹을 거야",
+     "it will run away",
+     "도망갈 거야"
+    ]
+   ]
   },
   {
    "id": "museum",
@@ -1351,7 +1993,44 @@
    ],
    "ans": "a bone",
    "ans_ko": "뼈",
-   "life": [["Do you like dinosaurs?","너는 공룡 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like museums?","너는 박물관 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like dinosaurs?",
+     "너는 공룡 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like museums?",
+     "너는 박물관 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why does the dog have a bone?",
+     "개는 왜 뼈를 물고 있을까?",
+     "Because …",
+     "it likes bones",
+     "뼈를 좋아해",
+     "it is hungry",
+     "배가 고파"
+    ],
+    [
+     "What will the guard do next?",
+     "경비 아저씨는 이제 어떻게 할까?",
+     "He will …",
+     "he will wake up",
+     "잠에서 깰 거야",
+     "he will run after the dog",
+     "개를 쫓아갈 거야"
+    ]
+   ]
   },
   {
    "id": "river",
@@ -1423,7 +2102,44 @@
    ],
    "ans": "a bear",
    "ans_ko": "곰",
-   "life": [["Do you like bears?","너는 곰 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Can you take a photo?","너는 사진 찍을 수 있어?","yes, I can","응, 할 수 있어","no, I cannot","아니, 못 해"]]
+   "life": [
+    [
+     "Do you like bears?",
+     "너는 곰 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you take a photo?",
+     "너는 사진 찍을 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the bear in the boat?",
+     "곰은 왜 배에 타고 있을까?",
+     "Because …",
+     "it likes fish",
+     "물고기를 좋아해",
+     "it is tired",
+     "피곤해"
+    ],
+    [
+     "What will the bear do next?",
+     "곰은 이제 어떻게 할까?",
+     "It will …",
+     "it will catch the fish",
+     "물고기를 잡을 거야",
+     "it will say hello",
+     "인사할 거야"
+    ]
+   ]
   },
   {
    "id": "library",
@@ -1495,7 +2211,44 @@
    ],
    "ans": "It was sleeping.",
    "ans_ko": "자고 있었어",
-   "life": [["Do you like libraries?","너는 도서관 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like quiet places?","너는 조용한 곳 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like libraries?",
+     "너는 도서관 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like quiet places?",
+     "너는 조용한 곳 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why are the books falling down?",
+     "책이 왜 떨어지고 있을까?",
+     "Because …",
+     "he took a big book",
+     "큰 책을 꺼냈어",
+     "there are too many books",
+     "책이 너무 많아"
+    ],
+    [
+     "What will the cat do next?",
+     "고양이는 이제 어떻게 할까?",
+     "It will …",
+     "it will wake up",
+     "잠에서 깰 거야",
+     "it will run away",
+     "도망갈 거야"
+    ]
+   ]
   },
   {
    "id": "harbor",
@@ -1575,7 +2328,44 @@
    ],
    "ans": "an octopus",
    "ans_ko": "문어",
-   "life": [["Do you like the sea?","너는 바다 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like fish?","너는 물고기 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like the sea?",
+     "너는 바다 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like fish?",
+     "너는 물고기 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the octopus on his head?",
+     "문어는 왜 아저씨 머리 위에 있을까?",
+     "Because …",
+     "it came from the net",
+     "그물에서 나왔어",
+     "it likes the man",
+     "아저씨를 좋아해"
+    ],
+    [
+     "What will the octopus do next?",
+     "문어는 이제 어떻게 할까?",
+     "It will …",
+     "it will go to the sea",
+     "바다로 갈 거야",
+     "it will hold his head",
+     "머리를 꽉 잡을 거야"
+    ]
+   ]
   },
   {
    "id": "desert",
@@ -1655,7 +2445,44 @@
    ],
    "ans": "water",
    "ans_ko": "물",
-   "life": [["Do you like hot days?","너는 더운 날 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like sand?","너는 모래 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like hot days?",
+     "너는 더운 날 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like sand?",
+     "너는 모래 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the camel wearing sunglasses?",
+     "낙타는 왜 선글라스를 썼을까?",
+     "Because …",
+     "the sun is strong",
+     "햇빛이 강해",
+     "it looks cool",
+     "멋져 보여"
+    ],
+    [
+     "What will the man do next?",
+     "아저씨는 이제 어떻게 할까?",
+     "He will …",
+     "he will push the car",
+     "차를 밀 거야",
+     "he will ride the camel",
+     "낙타를 탈 거야"
+    ]
+   ]
   },
   {
    "id": "icecream",
@@ -1727,7 +2554,44 @@
    ],
    "ans": "ice cream",
    "ans_ko": "아이스크림",
-   "life": [["Do you like ice cream?","너는 아이스크림 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like summer?","너는 여름 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like ice cream?",
+     "너는 아이스크림 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like summer?",
+     "너는 여름 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why did he drop his ice cream?",
+     "아저씨는 왜 아이스크림을 떨어뜨렸을까?",
+     "Because …",
+     "the sun was hot",
+     "햇볕이 뜨거웠어",
+     "he saw the squirrel",
+     "다람쥐를 봤어"
+    ],
+    [
+     "What will the man do next?",
+     "아저씨는 이제 어떻게 할까?",
+     "He will …",
+     "he will buy a new one",
+     "새로 살 거야",
+     "he will clean his shoe",
+     "신발을 닦을 거야"
+    ]
+   ]
   },
   {
    "id": "garden",
@@ -1799,7 +2663,44 @@
    ],
    "ans": "on a skateboard",
    "ans_ko": "스케이트보드 위",
-   "life": [["Do you like flowers?","너는 꽃 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like turtles?","너는 거북이 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like flowers?",
+     "너는 꽃 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like turtles?",
+     "너는 거북이 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the woman laughing?",
+     "아주머니는 왜 웃고 있을까?",
+     "Because …",
+     "his face is wet",
+     "아저씨 얼굴이 젖었어",
+     "it is a fun game",
+     "재미있는 놀이야"
+    ],
+    [
+     "What will the turtle do next?",
+     "거북이는 이제 어떻게 할까?",
+     "It will …",
+     "it will go very fast",
+     "아주 빨리 갈 거야",
+     "it will fall down",
+     "떨어질 거야"
+    ]
+   ]
   },
   {
    "id": "laundry",
@@ -1879,7 +2780,44 @@
    ],
    "ans": "red pants",
    "ans_ko": "빨간 바지",
-   "life": [["Do you like windy days?","너는 바람 부는 날 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"],["Do you like goats?","너는 염소 좋아해?","yes, I do","응, 그래","no, I do not","아니, 안 그래"]]
+   "life": [
+    [
+     "Do you like windy days?",
+     "너는 바람 부는 날 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like goats?",
+     "너는 염소 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why does the goat have the pants?",
+     "염소는 왜 바지를 가지고 있을까?",
+     "Because …",
+     "the wind blew them",
+     "바람에 날아왔어",
+     "it wants to play",
+     "놀고 싶어"
+    ],
+    [
+     "What will the woman do next?",
+     "아주머니는 이제 어떻게 할까?",
+     "She will …",
+     "she will catch the shirt",
+     "셔츠를 잡을 거야",
+     "she will run to the goat",
+     "염소에게 뛰어갈 거야"
+    ]
+   ]
   }
  ]
 }
