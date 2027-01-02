@@ -2822,6 +2822,1434 @@
      "떨어질 거야"
     ]
    ]
+  },
+  {
+   "id": "baseball",
+   "title": "야구장의 젖소",
+   "scene": "It is a sunny day at a baseball stadium. A big black and white cow is eating the grass on the field. A player in a red helmet is holding a bat, and he is very surprised. A white ball is flying in the sky. A brown glove is on the ground, and there are two tall lights behind the player.",
+   "ask": "What was the cow eating?",
+   "ask_ko": "젖소가 뭘 먹고 있었어?",
+   "spots": [
+    {
+     "id": "cow",
+     "en": "a cow",
+     "ko": "젖소",
+     "x": 62.1,
+     "y": 51.0,
+     "cx": 68.5,
+     "cy": 56.2,
+     "rx": 17.5,
+     "ry": 15.6,
+     "desc": "a big black and white cow eating the grass"
+    },
+    {
+     "id": "player",
+     "en": "a player",
+     "ko": "야구 선수",
+     "x": 19.3,
+     "y": 44.1,
+     "cx": 21.7,
+     "cy": 59.6,
+     "rx": 13.8,
+     "ry": 37.5,
+     "desc": "a surprised baseball player in a red helmet holding a bat"
+    },
+    {
+     "id": "ball",
+     "en": "a white ball",
+     "ko": "하얀 공",
+     "x": 79.2,
+     "y": 20.1,
+     "cx": 75.5,
+     "cy": 17.1,
+     "rx": 2.9,
+     "ry": 3.3,
+     "desc": "a white baseball flying in the sky"
+    },
+    {
+     "id": "glove",
+     "en": "a glove",
+     "ko": "글러브",
+     "x": 54.6,
+     "y": 84.5,
+     "cx": 54.5,
+     "cy": 90.8,
+     "rx": 6.4,
+     "ry": 5.1,
+     "desc": "a brown baseball glove on the ground"
+    },
+    {
+     "id": "lights",
+     "en": "big lights",
+     "ko": "큰 조명",
+     "x": 6.8,
+     "y": 16.2,
+     "cx": 6.8,
+     "cy": 9.7,
+     "rx": 5.4,
+     "ry": 5.1,
+     "desc": "two tall towers with big lights",
+     "m": [
+      {
+       "cx": 33.8,
+       "cy": 15.5,
+       "rx": 4.2,
+       "ry": 4.4
+      }
+     ]
+    }
+   ],
+   "ans": "grass",
+   "ans_ko": "풀",
+   "life": [
+    [
+     "Do you like baseball?",
+     "너는 야구 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you catch a ball?",
+     "너는 공 잡을 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the cow on the field?",
+     "젖소가 왜 야구장에 있을까?",
+     "Because …",
+     "it is hungry",
+     "배가 고파",
+     "it likes baseball",
+     "야구를 좋아해"
+    ],
+    [
+     "What will the player do next?",
+     "선수는 이제 어떻게 할까?",
+     "He will …",
+     "he will hit the ball",
+     "공을 칠 거야",
+     "he will call the farmer",
+     "농부 아저씨를 부를 거야"
+    ]
+   ]
+  },
+  {
+   "id": "basketball",
+   "title": "골대에서 자는 고양이",
+   "scene": "It is a basketball gym. An orange cat is sleeping in the net of the basketball hoop. A player in blue is jumping with a ball in his hand, and he is surprised to see the cat. An old man with gray hair is blowing a whistle. There are three green bottles on the floor.",
+   "ask": "Where was the cat sleeping?",
+   "ask_ko": "고양이는 어디에서 자고 있었어?",
+   "spots": [
+    {
+     "id": "cat",
+     "en": "an orange cat",
+     "ko": "주황색 고양이",
+     "x": 69.6,
+     "y": 25.0,
+     "cx": 65.0,
+     "cy": 25.3,
+     "rx": 11.9,
+     "ry": 13.6,
+     "desc": "an orange cat sleeping in the net of the hoop"
+    },
+    {
+     "id": "player",
+     "en": "a player",
+     "ko": "농구 선수",
+     "x": 37.9,
+     "y": 46.1,
+     "cx": 39.4,
+     "cy": 57.4,
+     "rx": 14.9,
+     "ry": 32.0,
+     "desc": "a tall basketball player in blue who is jumping"
+    },
+    {
+     "id": "ball",
+     "en": "a ball",
+     "ko": "공",
+     "x": 35.4,
+     "y": 22.1,
+     "cx": 30.8,
+     "cy": 25.8,
+     "rx": 3.9,
+     "ry": 4.7,
+     "desc": "an orange basketball in the player's hand"
+    },
+    {
+     "id": "man",
+     "en": "an old man",
+     "ko": "할아버지",
+     "x": 13.8,
+     "y": 55.9,
+     "cx": 16.2,
+     "cy": 65.7,
+     "rx": 10.2,
+     "ry": 29.4,
+     "desc": "an old man with gray hair blowing a whistle"
+    },
+    {
+     "id": "bottles",
+     "en": "green bottles",
+     "ko": "초록 병",
+     "x": 61.7,
+     "y": 89.7,
+     "cx": 49.9,
+     "cy": 90.0,
+     "rx": 9.0,
+     "ry": 6.7,
+     "desc": "three green water bottles on the floor"
+    }
+   ],
+   "ans": "in the net",
+   "ans_ko": "골대 그물 안",
+   "life": [
+    [
+     "Do you like basketball?",
+     "너는 농구 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you jump high?",
+     "너는 높이 뛸 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the cat in the net?",
+     "고양이가 왜 그물 안에 있을까?",
+     "Because …",
+     "it is a good bed",
+     "좋은 침대야",
+     "it is hiding",
+     "숨어 있어"
+    ],
+    [
+     "What will the player do next?",
+     "선수는 이제 어떻게 할까?",
+     "He will …",
+     "he will stop the game",
+     "경기를 멈출 거야",
+     "he will help the cat",
+     "고양이를 도와줄 거야"
+    ]
+   ]
+  },
+  {
+   "id": "pool",
+   "title": "수영장의 물개",
+   "scene": "It is a big swimming pool. A gray seal is swimming next to a man in a yellow cap, and the man is very surprised. A woman in a red T-shirt is sitting on a tall white chair and laughing. A pink ring is on the water, and there is a ladder on the left.",
+   "ask": "Who was swimming next to the man?",
+   "ask_ko": "아저씨 옆에서 누가 수영하고 있었어?",
+   "spots": [
+    {
+     "id": "seal",
+     "en": "a seal",
+     "ko": "물개",
+     "x": 31.2,
+     "y": 68.1,
+     "cx": 31.5,
+     "cy": 67.9,
+     "rx": 12.3,
+     "ry": 9.4,
+     "desc": "a gray seal swimming fast"
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 53.3,
+     "y": 58.0,
+     "cx": 56.9,
+     "cy": 57.6,
+     "rx": 13.8,
+     "ry": 8.4,
+     "desc": "a surprised man in a yellow swimming cap"
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 86.7,
+     "y": 21.1,
+     "cx": 79.0,
+     "cy": 25.8,
+     "rx": 5.2,
+     "ry": 10.2,
+     "desc": "a laughing woman in a red T-shirt on a tall white chair"
+    },
+    {
+     "id": "ring",
+     "en": "a pink ring",
+     "ko": "분홍 튜브",
+     "x": 88.7,
+     "y": 55.1,
+     "cx": 88.7,
+     "cy": 54.0,
+     "rx": 11.2,
+     "ry": 6.0,
+     "desc": "a big pink swim ring on the water"
+    },
+    {
+     "id": "ladder",
+     "en": "a ladder",
+     "ko": "사다리",
+     "x": 7.7,
+     "y": 60.3,
+     "cx": 7.8,
+     "cy": 64.7,
+     "rx": 9.7,
+     "ry": 18.9,
+     "desc": "a silver pool ladder",
+     "m": [
+      {
+       "cx": 38.0,
+       "cy": 34.7,
+       "rx": 3.0,
+       "ry": 4.4
+      }
+     ]
+    }
+   ],
+   "ans": "a seal",
+   "ans_ko": "물개",
+   "life": [
+    [
+     "Can you swim?",
+     "너는 수영할 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ],
+    [
+     "Do you like the water?",
+     "너는 물 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the seal in the pool?",
+     "물개가 왜 수영장에 있을까?",
+     "Because …",
+     "it wants to play",
+     "놀고 싶어",
+     "it likes the man",
+     "아저씨를 좋아해"
+    ],
+    [
+     "What will the seal do next?",
+     "물개는 이제 어떻게 할까?",
+     "It will …",
+     "it will win the race",
+     "시합에서 이길 거야",
+     "it will jump out of the water",
+     "물 밖으로 뛰어오를 거야"
+    ]
+   ]
+  },
+  {
+   "id": "bowling",
+   "title": "볼링장의 토끼",
+   "scene": "It is a bowling alley. A green ball is rolling to a gray rabbit, and white pins are standing behind the rabbit. A man in an orange T-shirt is sitting on the floor because he fell down. A woman is holding a big cup of popcorn. They are both laughing.",
+   "ask": "What was in front of the pins?",
+   "ask_ko": "핀 앞에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "rabbit",
+     "en": "a rabbit",
+     "ko": "토끼",
+     "x": 57.7,
+     "y": 43.1,
+     "cx": 51.2,
+     "cy": 42.9,
+     "rx": 5.3,
+     "ry": 5.2,
+     "desc": "a big gray rabbit sitting in front of the pins"
+    },
+    {
+     "id": "ball",
+     "en": "a green ball",
+     "ko": "초록 공",
+     "x": 57.7,
+     "y": 57.6,
+     "cx": 52.5,
+     "cy": 57.0,
+     "rx": 3.6,
+     "ry": 4.3,
+     "desc": "a green bowling ball rolling to the rabbit"
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 15.8,
+     "y": 64.7,
+     "cx": 13.8,
+     "cy": 65.9,
+     "rx": 14.7,
+     "ry": 26.5,
+     "desc": "a laughing man in an orange T-shirt sitting on the floor",
+     "m": [
+      {
+       "cx": 38.1,
+       "cy": 80.9,
+       "rx": 23.9,
+       "ry": 10.2
+      }
+     ]
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 87.5,
+     "y": 41.2,
+     "cx": 83.7,
+     "cy": 52.7,
+     "rx": 13.7,
+     "ry": 40.6,
+     "desc": "a laughing woman holding a big cup of popcorn"
+    },
+    {
+     "id": "pins",
+     "en": "white pins",
+     "ko": "하얀 핀",
+     "x": 50.2,
+     "y": 31.6,
+     "cx": 50.2,
+     "cy": 36.2,
+     "rx": 5.6,
+     "ry": 2.9,
+     "desc": "white bowling pins standing in a row",
+     "m": [
+      {
+       "cx": 23.3,
+       "cy": 36.4,
+       "rx": 4.9,
+       "ry": 2.7
+      },
+      {
+       "cx": 36.1,
+       "cy": 36.4,
+       "rx": 4.9,
+       "ry": 2.7
+      },
+      {
+       "cx": 63.8,
+       "cy": 36.4,
+       "rx": 5.1,
+       "ry": 2.7
+      },
+      {
+       "cx": 9.4,
+       "cy": 36.4,
+       "rx": 4.7,
+       "ry": 2.7
+      }
+     ]
+    }
+   ],
+   "ans": "a rabbit",
+   "ans_ko": "토끼",
+   "life": [
+    [
+     "Do you like popcorn?",
+     "너는 팝콘 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like bowling?",
+     "너는 볼링 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why did the man fall down?",
+     "아저씨는 왜 넘어졌을까?",
+     "Because …",
+     "the floor is wet",
+     "바닥이 젖었어",
+     "he saw the rabbit",
+     "토끼를 봤어"
+    ],
+    [
+     "What will the rabbit do next?",
+     "토끼는 이제 어떻게 할까?",
+     "It will …",
+     "it will jump over the ball",
+     "공을 뛰어넘을 거야",
+     "it will run away",
+     "도망갈 거야"
+    ]
+   ]
+  },
+  {
+   "id": "moon",
+   "title": "달에 간 돼지",
+   "scene": "It is on the moon. An astronaut in a white suit is walking a pink pig. The pig is wearing a glass helmet, and it is jumping very high. The blue Earth is in the black sky. There is an orange flag on the left and a moon car far behind.",
+   "ask": "What was the pig wearing?",
+   "ask_ko": "돼지가 뭘 쓰고 있었어?",
+   "spots": [
+    {
+     "id": "astronaut",
+     "en": "an astronaut",
+     "ko": "우주 비행사",
+     "x": 35.4,
+     "y": 62.7,
+     "cx": 37.0,
+     "cy": 61.0,
+     "rx": 13.0,
+     "ry": 28.3,
+     "desc": "an astronaut in a white suit holding a long leash"
+    },
+    {
+     "id": "pig",
+     "en": "a pig",
+     "ko": "돼지",
+     "x": 82.1,
+     "y": 34.3,
+     "cx": 78.1,
+     "cy": 34.3,
+     "rx": 16.0,
+     "ry": 18.9,
+     "desc": "a pink pig in a glass helmet jumping high"
+    },
+    {
+     "id": "earth",
+     "en": "the Earth",
+     "ko": "지구",
+     "x": 22.3,
+     "y": 20.6,
+     "cx": 22.3,
+     "cy": 20.6,
+     "rx": 12.1,
+     "ry": 14.2,
+     "desc": "the round blue Earth in the black sky"
+    },
+    {
+     "id": "car",
+     "en": "a moon car",
+     "ko": "달 자동차",
+     "x": 60.4,
+     "y": 49.8,
+     "cx": 60.4,
+     "cy": 57.6,
+     "rx": 9.7,
+     "ry": 6.5,
+     "desc": "a white moon car with four wheels"
+    },
+    {
+     "id": "flag",
+     "en": "an orange flag",
+     "ko": "주황색 깃발",
+     "x": 9.3,
+     "y": 51.0,
+     "cx": 10.0,
+     "cy": 50.3,
+     "rx": 9.1,
+     "ry": 11.0,
+     "desc": "a plain orange flag on a pole"
+    }
+   ],
+   "ans": "a helmet",
+   "ans_ko": "헬멧",
+   "life": [
+    [
+     "Do you like space?",
+     "너는 우주 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like the moon?",
+     "너는 달 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the pig so high?",
+     "돼지가 왜 저렇게 높이 떴을까?",
+     "Because …",
+     "it is light on the moon",
+     "달에서는 가벼워",
+     "it is very happy",
+     "아주 신났어"
+    ],
+    [
+     "What will the astronaut do next?",
+     "우주 비행사는 이제 어떻게 할까?",
+     "He will …",
+     "he will ride the car",
+     "차를 탈 거야",
+     "he will jump, too",
+     "같이 뛸 거야"
+    ]
+   ]
+  },
+  {
+   "id": "station",
+   "title": "우주선 안의 점심",
+   "scene": "It is inside a spaceship. An astronaut in blue is flying in the air and trying to catch his noodles. A gray cat is upside down in the air, and three red apples are flying, too. The blue Earth is outside the big round window.",
+   "ask": "What was outside the window?",
+   "ask_ko": "창문 밖에 뭐가 있었어?",
+   "spots": [
+    {
+     "id": "astronaut",
+     "en": "an astronaut",
+     "ko": "우주 비행사",
+     "x": 61.7,
+     "y": 49.0,
+     "cx": 56.2,
+     "cy": 47.5,
+     "rx": 17.4,
+     "ry": 24.7,
+     "desc": "a laughing astronaut in blue flying in the air",
+     "m": [
+      {
+       "cx": 79.2,
+       "cy": 60.5,
+       "rx": 18.8,
+       "ry": 14.4
+      },
+      {
+       "cx": 41.6,
+       "cy": 60.4,
+       "rx": 17.0,
+       "ry": 10.1
+      }
+     ]
+    },
+    {
+     "id": "noodles",
+     "en": "noodles",
+     "ko": "국수",
+     "x": 19.3,
+     "y": 67.6,
+     "cx": 13.3,
+     "cy": 61.5,
+     "rx": 11.1,
+     "ry": 17.0,
+     "desc": "long noodles flying in the air",
+     "m": [
+      {
+       "cx": 30.8,
+       "cy": 77.9,
+       "rx": 17.4,
+       "ry": 12.1
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "en": "a gray cat",
+     "ko": "회색 고양이",
+     "x": 75.0,
+     "y": 20.6,
+     "cx": 76.8,
+     "cy": 24.7,
+     "rx": 21.8,
+     "ry": 20.4,
+     "desc": "a gray cat upside down in the air"
+    },
+    {
+     "id": "window",
+     "en": "a window",
+     "ko": "창문",
+     "x": 24.2,
+     "y": 29.4,
+     "cx": 24.3,
+     "cy": 27.3,
+     "rx": 20.2,
+     "ry": 26.6,
+     "desc": "a big round window, and the blue Earth is outside"
+    },
+    {
+     "id": "apples",
+     "en": "red apples",
+     "ko": "빨간 사과",
+     "x": 72.7,
+     "y": 79.9,
+     "cx": 60.5,
+     "cy": 79.9,
+     "rx": 9.5,
+     "ry": 10.4,
+     "desc": "three red apples flying in the air"
+    }
+   ],
+   "ans": "the Earth",
+   "ans_ko": "지구",
+   "life": [
+    [
+     "Do you like noodles?",
+     "너는 국수 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like apples?",
+     "너는 사과 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why are the noodles flying?",
+     "국수가 왜 날아다닐까?",
+     "Because …",
+     "they are in space",
+     "우주에 있어",
+     "he threw them",
+     "아저씨가 던졌어"
+    ],
+    [
+     "What will the cat do next?",
+     "고양이는 이제 어떻게 할까?",
+     "It will …",
+     "it will eat the noodles",
+     "국수를 먹을 거야",
+     "it will play with an apple",
+     "사과를 가지고 놀 거야"
+    ]
+   ]
+  },
+  {
+   "id": "pyramid",
+   "title": "아이스크림 먹는 미라",
+   "scene": "It is a hot desert. There is a big old pyramid. A mummy is sitting on a chair and holding an ice cream. A woman in a hat is holding a brush, and she is very surprised. A gray donkey is standing next to her, and there is a blue umbrella behind them.",
+   "ask": "What was the mummy holding?",
+   "ask_ko": "미라가 뭘 들고 있었어?",
+   "spots": [
+    {
+     "id": "pyramid",
+     "en": "a pyramid",
+     "ko": "피라미드",
+     "x": 25.0,
+     "y": 23.0,
+     "cx": 27.9,
+     "cy": 25.0,
+     "rx": 30.3,
+     "ry": 19.4,
+     "desc": "a very big old stone pyramid"
+    },
+    {
+     "id": "mummy",
+     "en": "a mummy",
+     "ko": "미라",
+     "x": 81.2,
+     "y": 57.8,
+     "cx": 80.8,
+     "cy": 54.8,
+     "rx": 13.8,
+     "ry": 21.1,
+     "desc": "a mummy sitting on a chair with an ice cream",
+     "m": [
+      {
+       "cx": 68.8,
+       "cy": 79.7,
+       "rx": 16.5,
+       "ry": 19.1
+      }
+     ]
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 46.8,
+     "y": 41.2,
+     "cx": 47.4,
+     "cy": 54.7,
+     "rx": 11.3,
+     "ry": 38.6,
+     "desc": "a surprised woman in a hat holding a brush"
+    },
+    {
+     "id": "donkey",
+     "en": "a donkey",
+     "ko": "당나귀",
+     "x": 16.7,
+     "y": 53.4,
+     "cx": 20.3,
+     "cy": 61.3,
+     "rx": 15.7,
+     "ry": 27.6,
+     "desc": "a small gray donkey"
+    },
+    {
+     "id": "umbrella",
+     "en": "a blue umbrella",
+     "ko": "파란 파라솔",
+     "x": 66.4,
+     "y": 29.6,
+     "cx": 66.4,
+     "cy": 40.5,
+     "rx": 8.5,
+     "ry": 9.1,
+     "desc": "a big blue umbrella in the sand"
+    }
+   ],
+   "ans": "an ice cream",
+   "ans_ko": "아이스크림",
+   "life": [
+    [
+     "Do you like ice cream?",
+     "너는 아이스크림 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like old things?",
+     "너는 옛날 물건 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the mummy eating ice cream?",
+     "미라가 왜 아이스크림을 먹을까?",
+     "Because …",
+     "it is very hot",
+     "아주 더워",
+     "it slept for a long time",
+     "아주 오래 잤어"
+    ],
+    [
+     "What will the woman do next?",
+     "아주머니는 이제 어떻게 할까?",
+     "She will …",
+     "she will run away",
+     "도망갈 거야",
+     "she will take a photo",
+     "사진을 찍을 거야"
+    ]
+   ]
+  },
+  {
+   "id": "dig",
+   "title": "공룡알을 품은 닭",
+   "scene": "It is a hot, dry place with many rocks. A brown chicken is sitting on a very big white egg. There is a big dinosaur head with long teeth on the left. A man with glasses is holding a small brush and looking at the chicken. A green truck and a white tent are far behind.",
+   "ask": "What was the chicken sitting on?",
+   "ask_ko": "닭이 뭘 깔고 앉아 있었어?",
+   "spots": [
+    {
+     "id": "chicken",
+     "en": "a chicken",
+     "ko": "닭",
+     "x": 46.7,
+     "y": 48.0,
+     "cx": 47.8,
+     "cy": 48.8,
+     "rx": 12.3,
+     "ry": 13.9,
+     "desc": "a brown chicken sitting on the egg"
+    },
+    {
+     "id": "egg",
+     "en": "a big egg",
+     "ko": "커다란 알",
+     "x": 49.4,
+     "y": 75.0,
+     "cx": 49.4,
+     "cy": 72.8,
+     "rx": 19.3,
+     "ry": 17.3,
+     "desc": "a very big white egg in the ground"
+    },
+    {
+     "id": "dinosaur",
+     "en": "a dinosaur",
+     "ko": "공룡 뼈",
+     "x": 17.9,
+     "y": 29.4,
+     "cx": 17.1,
+     "cy": 42.9,
+     "rx": 18.3,
+     "ry": 15.5,
+     "desc": "a big dinosaur head of old bones with long teeth"
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 77.1,
+     "y": 42.2,
+     "cx": 80.6,
+     "cy": 43.3,
+     "rx": 17.7,
+     "ry": 31.8,
+     "desc": "a man with glasses holding a small brush"
+    },
+    {
+     "id": "truck",
+     "en": "a green truck",
+     "ko": "초록 트럭",
+     "x": 89.3,
+     "y": 9.8,
+     "cx": 89.2,
+     "cy": 17.3,
+     "rx": 11.9,
+     "ry": 6.8,
+     "desc": "an old green truck far behind"
+    }
+   ],
+   "ans": "a big egg",
+   "ans_ko": "커다란 알",
+   "life": [
+    [
+     "Do you like dinosaurs?",
+     "너는 공룡 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like eggs?",
+     "너는 달걀 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the chicken on the egg?",
+     "닭이 왜 알 위에 앉아 있을까?",
+     "Because …",
+     "it is her baby",
+     "자기 아기야",
+     "the egg is warm",
+     "알이 따뜻해"
+    ],
+    [
+     "What will come out of the egg?",
+     "알에서 뭐가 나올까?",
+     "It will …",
+     "it will be a dinosaur",
+     "공룡일 거야",
+     "it will be a big chicken",
+     "커다란 닭일 거야"
+    ]
+   ]
+  },
+  {
+   "id": "castle",
+   "title": "자전거 탄 기사",
+   "scene": "There is a big old castle on a green hill. A knight is riding a pink bike, and he is going to fall. A white horse is watching him. A big green frog with a gold crown is sitting on the road, and there is a stone bridge over the river.",
+   "ask": "What was the knight riding?",
+   "ask_ko": "기사가 뭘 타고 있었어?",
+   "spots": [
+    {
+     "id": "knight",
+     "en": "a knight",
+     "ko": "기사",
+     "x": 80.0,
+     "y": 39.2,
+     "cx": 78.2,
+     "cy": 36.4,
+     "rx": 15.5,
+     "ry": 19.8,
+     "desc": "a knight in silver clothes riding a pink bike",
+     "m": [
+      {
+       "cx": 71.7,
+       "cy": 65.3,
+       "rx": 17.4,
+       "ry": 23.7
+      }
+     ]
+    },
+    {
+     "id": "horse",
+     "en": "a white horse",
+     "ko": "하얀 말",
+     "x": 15.8,
+     "y": 49.0,
+     "cx": 21.2,
+     "cy": 53.7,
+     "rx": 17.8,
+     "ry": 28.3,
+     "desc": "a white horse watching the knight"
+    },
+    {
+     "id": "frog",
+     "en": "a frog",
+     "ko": "개구리",
+     "x": 41.7,
+     "y": 83.8,
+     "cx": 42.2,
+     "cy": 81.1,
+     "rx": 12.7,
+     "ry": 13.4,
+     "desc": "a big green frog with a gold crown"
+    },
+    {
+     "id": "castle",
+     "en": "a castle",
+     "ko": "성",
+     "x": 32.1,
+     "y": 22.1,
+     "cx": 33.7,
+     "cy": 19.2,
+     "rx": 26.0,
+     "ry": 13.6,
+     "desc": "a big old stone castle on the hill"
+    },
+    {
+     "id": "bridge",
+     "en": "a bridge",
+     "ko": "다리",
+     "x": 46.7,
+     "y": 42.4,
+     "cx": 51.8,
+     "cy": 43.2,
+     "rx": 14.6,
+     "ry": 6.2,
+     "desc": "an old stone bridge over the river"
+    }
+   ],
+   "ans": "a pink bike",
+   "ans_ko": "분홍색 자전거",
+   "life": [
+    [
+     "Can you ride a bike?",
+     "너는 자전거 탈 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ],
+    [
+     "Do you like horses?",
+     "너는 말 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the knight on a bike?",
+     "기사가 왜 자전거를 탈까?",
+     "Because …",
+     "the horse is tired",
+     "말이 지쳤어",
+     "the bike is fast",
+     "자전거가 빨라"
+    ],
+    [
+     "What will the knight do next?",
+     "기사는 이제 어떻게 할까?",
+     "He will …",
+     "he will fall down",
+     "넘어질 거야",
+     "he will ride the horse",
+     "말을 탈 거야"
+    ]
+   ]
+  },
+  {
+   "id": "carwash",
+   "title": "코끼리 세차장",
+   "scene": "It is a sunny day in front of a house. An elephant is washing a yellow car with water from its long nose. A wet man is holding a pink sponge and laughing. A black cat is watching from the roof, and there is a blue bucket full of bubbles.",
+   "ask": "Who was washing the car with its nose?",
+   "ask_ko": "누가 코로 차를 씻고 있었어?",
+   "spots": [
+    {
+     "id": "elephant",
+     "en": "an elephant",
+     "ko": "코끼리",
+     "x": 14.2,
+     "y": 43.1,
+     "cx": 20.0,
+     "cy": 46.1,
+     "rx": 21.4,
+     "ry": 30.9,
+     "desc": "a big gray elephant washing the car with its long nose",
+     "m": [
+      {
+       "cx": 41.7,
+       "cy": 30.0,
+       "rx": 17.8,
+       "ry": 14.1
+      }
+     ]
+    },
+    {
+     "id": "car",
+     "en": "a yellow car",
+     "ko": "노란 차",
+     "x": 50.0,
+     "y": 57.8,
+     "cx": 60.6,
+     "cy": 60.4,
+     "rx": 30.9,
+     "ry": 25.0,
+     "desc": "a small yellow car covered with soap bubbles"
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 93.2,
+     "y": 45.6,
+     "cx": 90.8,
+     "cy": 53.5,
+     "rx": 9.9,
+     "ry": 28.7,
+     "desc": "a laughing wet man holding a pink sponge"
+    },
+    {
+     "id": "cat",
+     "en": "a black cat",
+     "ko": "검은 고양이",
+     "x": 76.2,
+     "y": 13.2,
+     "cx": 83.5,
+     "cy": 14.4,
+     "rx": 5.4,
+     "ry": 5.4,
+     "desc": "a black cat watching from the roof"
+    },
+    {
+     "id": "bucket",
+     "en": "a blue bucket",
+     "ko": "파란 양동이",
+     "x": 17.8,
+     "y": 84.5,
+     "cx": 17.8,
+     "cy": 82.7,
+     "rx": 7.3,
+     "ry": 9.3,
+     "desc": "a blue bucket full of soap bubbles"
+    }
+   ],
+   "ans": "an elephant",
+   "ans_ko": "코끼리",
+   "life": [
+    [
+     "Do you like elephants?",
+     "너는 코끼리 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you wash a car?",
+     "너는 차 닦을 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the elephant helping the man?",
+     "코끼리가 왜 아저씨를 도와줄까?",
+     "Because …",
+     "they are friends",
+     "둘이 친구야",
+     "the car is very dirty",
+     "차가 아주 더러워"
+    ],
+    [
+     "What will the elephant do next?",
+     "코끼리는 이제 어떻게 할까?",
+     "It will …",
+     "it will wash the man",
+     "아저씨를 씻길 거야",
+     "it will wash the cat",
+     "고양이를 씻길 거야"
+    ]
+   ]
+  },
+  {
+   "id": "plane",
+   "title": "비행기 탄 양",
+   "scene": "It is inside an airplane. A white sheep is sitting next to a man in a gray suit. The man is very surprised. A smiling woman with a red scarf is giving orange juice to the sheep. There are white clouds outside the window.",
+   "ask": "Who was sitting next to the man?",
+   "ask_ko": "아저씨 옆에 누가 앉아 있었어?",
+   "spots": [
+    {
+     "id": "sheep",
+     "en": "a sheep",
+     "ko": "양",
+     "x": 51.0,
+     "y": 67.6,
+     "cx": 47.2,
+     "cy": 67.6,
+     "rx": 16.6,
+     "ry": 28.1,
+     "desc": "a white sheep sitting on a blue chair with a seat belt"
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 33.8,
+     "y": 58.8,
+     "cx": 27.6,
+     "cy": 56.6,
+     "rx": 16.1,
+     "ry": 29.6,
+     "desc": "a surprised man in a gray suit",
+     "m": [
+      {
+       "cx": 17.5,
+       "cy": 84.6,
+       "rx": 18.7,
+       "ry": 18.1
+      }
+     ]
+    },
+    {
+     "id": "woman",
+     "en": "a woman",
+     "ko": "여자",
+     "x": 85.0,
+     "y": 43.1,
+     "cx": 83.3,
+     "cy": 53.9,
+     "rx": 13.8,
+     "ry": 50.4,
+     "desc": "a smiling woman with a red scarf",
+     "m": [
+      {
+       "cx": 79.1,
+       "cy": 19.0,
+       "rx": 8.1,
+       "ry": 11.1
+      }
+     ]
+    },
+    {
+     "id": "juice",
+     "en": "orange juice",
+     "ko": "오렌지 주스",
+     "x": 65.1,
+     "y": 46.1,
+     "cx": 65.1,
+     "cy": 53.6,
+     "rx": 3.2,
+     "ry": 4.7,
+     "desc": "a glass of orange juice for the sheep"
+    },
+    {
+     "id": "window",
+     "en": "a window",
+     "ko": "창문",
+     "x": 6.2,
+     "y": 43.1,
+     "cx": 8.4,
+     "cy": 45.4,
+     "rx": 7.9,
+     "ry": 14.2,
+     "desc": "a small window, and white clouds are outside"
+    }
+   ],
+   "ans": "a sheep",
+   "ans_ko": "양",
+   "life": [
+    [
+     "Do you like airplanes?",
+     "너는 비행기 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Do you like orange juice?",
+     "너는 오렌지 주스 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the sheep on the airplane?",
+     "양이 왜 비행기를 탔을까?",
+     "Because …",
+     "it is going home",
+     "집에 가는 길이야",
+     "it wants to see the clouds",
+     "구름이 보고 싶어"
+    ],
+    [
+     "What will the man do next?",
+     "아저씨는 이제 어떻게 할까?",
+     "He will …",
+     "he will say hello",
+     "인사할 거야",
+     "he will change seats",
+     "자리를 바꿀 거야"
+    ]
+   ]
+  },
+  {
+   "id": "steamtrain",
+   "title": "기관사가 된 개",
+   "scene": "It is an old train station. A big dog in a black hat is driving a black train. A man in a brown coat is running after the train with his hand up. His red suitcase is open, and his socks and shirts are flying out. A big round clock is above him.",
+   "ask": "Who was driving the train?",
+   "ask_ko": "누가 기차를 몰고 있었어?",
+   "spots": [
+    {
+     "id": "dog",
+     "en": "a dog",
+     "ko": "개",
+     "x": 91.0,
+     "y": 38.2,
+     "cx": 82.9,
+     "cy": 39.1,
+     "rx": 5.1,
+     "ry": 10.4,
+     "desc": "a big dog in a black hat driving the train"
+    },
+    {
+     "id": "train",
+     "en": "a black train",
+     "ko": "검은 기차",
+     "x": 58.3,
+     "y": 44.1,
+     "cx": 69.3,
+     "cy": 59.8,
+     "rx": 33.3,
+     "ry": 34.1,
+     "desc": "a big old black train with white smoke",
+     "m": [
+      {
+       "cx": 86.0,
+       "cy": 45.1,
+       "rx": 15.4,
+       "ry": 31.5
+      }
+     ]
+    },
+    {
+     "id": "man",
+     "en": "a man",
+     "ko": "남자",
+     "x": 27.1,
+     "y": 52.9,
+     "cx": 30.4,
+     "cy": 59.6,
+     "rx": 14.7,
+     "ry": 27.5,
+     "desc": "a man in a brown coat running after the train"
+    },
+    {
+     "id": "suitcase",
+     "en": "a red suitcase",
+     "ko": "빨간 가방",
+     "x": 9.2,
+     "y": 72.7,
+     "cx": 9.6,
+     "cy": 68.5,
+     "rx": 9.4,
+     "ry": 9.5,
+     "desc": "an open red suitcase with socks and shirts flying out"
+    },
+    {
+     "id": "clock",
+     "en": "a clock",
+     "ko": "시계",
+     "x": 22.7,
+     "y": 25.7,
+     "cx": 22.7,
+     "cy": 20.8,
+     "rx": 8.4,
+     "ry": 9.9,
+     "desc": "a big round clock above the man"
+    }
+   ],
+   "ans": "a dog",
+   "ans_ko": "개",
+   "life": [
+    [
+     "Do you like trains?",
+     "너는 기차 좋아해?",
+     "yes, I do",
+     "응, 그래",
+     "no, I do not",
+     "아니, 안 그래"
+    ],
+    [
+     "Can you run fast?",
+     "너는 빨리 달릴 수 있어?",
+     "yes, I can",
+     "응, 할 수 있어",
+     "no, I cannot",
+     "아니, 못 해"
+    ]
+   ],
+   "grow": [
+    [
+     "Why is the man running?",
+     "아저씨는 왜 뛰고 있을까?",
+     "Because …",
+     "he is late",
+     "늦었어",
+     "the dog took his train",
+     "개가 기차를 가져갔어"
+    ],
+    [
+     "What will the dog do next?",
+     "개는 이제 어떻게 할까?",
+     "It will …",
+     "it will stop the train",
+     "기차를 세울 거야",
+     "it will go very fast",
+     "아주 빨리 갈 거야"
+    ]
+   ]
   }
  ]
 }
